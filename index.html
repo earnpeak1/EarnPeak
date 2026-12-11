@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>EarnPeak</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#060914">
+<meta name="theme-color" content="#050b2a">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#060914;--c1:#7c5cff;--c2:#00e0ff;--c3:#b6ff3b;--t:#eef1ff;--m:#8d95b8;--g:rgba(255,255,255,.06);--b:rgba(255,255,255,.1)}
+:root{--bg:#050b2a;--c1:#1e6bff;--c2:#4db3ff;--c3:#ffc928;--t:#eef1ff;--m:#8d95b8;--g:rgba(255,255,255,.06);--b:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{font:15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
 .aur{position:fixed;inset:0;z-index:-1;overflow:hidden}
@@ -20,11 +20,11 @@ body{font:15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg)
 .view{animation:up .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 h1,h2{font-weight:800;letter-spacing:-.5px}.m{color:var(--m);font-size:13px}
-.grad{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite}
+.grad{background:linear-gradient(90deg,#fff,#8cc4ff,#ffc928);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite}
 @keyframes sh{to{background-position:200%}}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.lg svg{width:34px;height:34px;filter:drop-shadow(0 0 10px var(--c2))}
-.btn{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px 18px;font:700 15px inherit;font-family:inherit;color:#05060f;background:linear-gradient(110deg,var(--c1),var(--c2),var(--c3));background-size:200%;cursor:pointer;width:100%;transition:transform .15s}
+.btn{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px 18px;font:700 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(110deg,#1e6bff,#2d9bff);background-size:200%;cursor:pointer;width:100%;transition:transform .15s}
 .btn:active{transform:scale(.96)}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);transform:translateX(-100%);animation:sw 3s infinite}
 @keyframes sw{to{transform:translateX(100%)}}
 .btn.s{width:auto;padding:9px 14px;font-size:13px;border-radius:12px}.btn.o{background:var(--g);color:var(--t);border:1px solid var(--b)}.btn.o::after{display:none}
@@ -32,42 +32,68 @@ input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px sol
 input:focus,textarea:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(0,224,255,.12)}option{color:#000}
 .seg{display:flex;background:var(--g);border:1px solid var(--b);border-radius:16px;padding:4px;margin-bottom:14px}
 .seg b{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:600;color:var(--m);cursor:pointer;transition:.3s}
-.seg b.on{background:linear-gradient(110deg,var(--c1),var(--c2));color:#05060f}
-.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(124,92,255,.35),rgba(0,224,255,.12));text-align:center;padding:26px 16px}
+.seg b.on{background:linear-gradient(110deg,var(--c1),var(--c2));color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b2a8a,#1747d6 60%,#0d63ff);text-align:center;padding:26px 16px}
 .hero .big{font-size:38px;font-weight:800;margin:4px 0}
 .fs{position:absolute;width:16px;height:16px;fill:var(--c3);opacity:.5;animation:fl 6s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-14px) rotate(25deg);opacity:1}}
 .row{display:flex;gap:10px}.row>*{flex:1}
 .wc{border-radius:20px;padding:14px;border:1px solid var(--b);background:var(--g)}.wc b{display:block;font-size:20px;margin-top:4px}
 .job{display:flex;align-items:center;gap:12px;animation:up .5s backwards}
-.job .ib{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#05060f}
+.job .ib{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
 .job .x{flex:1;min-width:0}.job .x b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-weight:800;color:var(--c3);font-size:14px}
-.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;background:rgba(14,18,40,.8);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:26px;padding:6px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;background:rgba(8,18,60,.85);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:26px;padding:6px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:20px;font-size:11px;color:var(--m);cursor:pointer;transition:.3s}
-.nav a.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#05060f;font-weight:700;transform:translateY(-4px)}
+.nav a.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;transform:translateY(-4px)}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:flex-end;animation:fi .3s}
-.md>div{background:#0d1130;width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 18px 30px;border:1px solid var(--b);animation:sl .4s cubic-bezier(.2,.8,.2,1)}
+.md>div{background:#0a1440;width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 18px 30px;border:1px solid var(--b);animation:sl .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes sl{from{transform:translateY(100%)}}@keyframes fi{from{opacity:0}}
 .stars{display:flex;justify-content:center;gap:8px;margin:10px 0 16px}
 .stars svg{width:42px;height:42px;stroke:var(--c3);fill:none;stroke-width:1.5;cursor:pointer;transition:.25s}
 .stars svg.on{fill:var(--c3);filter:drop-shadow(0 0 10px var(--c3));animation:pop .4s}
 @keyframes pop{50%{transform:scale(1.35) rotate(12deg)}}
-.tg{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#10153a;border:1px solid var(--c2);padding:12px 18px;border-radius:16px;z-index:20;animation:up .3s}
+.tg{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0a1440;border:1px solid var(--c2);padding:12px 18px;border-radius:16px;z-index:20;animation:up .3s}
 .auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;max-width:440px;margin:auto}
 .auth .lg{justify-content:center;font-size:30px;margin-bottom:6px}.auth .lg svg{width:56px;height:56px;animation:fl 4s infinite}
 .tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--b)}.tx:last-child{border:0}
 .cp{position:relative;margin-bottom:10px}.cb,.dl{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid var(--b);border-radius:14px;padding:13px 14px;cursor:pointer}
 .dl{margin-bottom:10px;cursor:default;color:var(--c2);font-weight:700;min-width:74px;justify-content:center}
-.cl{position:absolute;left:0;right:0;top:100%;z-index:6;background:#0d1130;border:1px solid var(--b);border-radius:14px;padding:8px;margin-top:4px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:up .25s}.cl[hidden]{display:none}
+.cl{position:absolute;left:0;right:0;top:100%;z-index:6;background:#0a1440;border:1px solid var(--b);border-radius:14px;padding:8px;margin-top:4px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:up .25s}.cl[hidden]{display:none}
 #cx2{max-height:200px;overflow:auto}.co{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;cursor:pointer}.co:hover{background:var(--g)}
+.gd{color:var(--c3)}.lg span{letter-spacing:-.5px}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.sc{position:relative;overflow:hidden;border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;min-height:100px;border:1px solid rgba(255,255,255,.18);animation:up .5s backwards}
+.sc .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.2);flex:none}
+.sc span{font-size:14px;opacity:.9;display:block}.sc b{font-size:30px;display:block}
+.sc .bg{position:absolute;right:-8px;bottom:-12px;width:96px;height:96px;opacity:.2;stroke-width:1.2}
+.sc.b{background:linear-gradient(120deg,#0a4fd6,#1fa0ff)}.sc.g{background:linear-gradient(120deg,#047a5e,#12c28a)}.sc.p{background:linear-gradient(120deg,#6a1fd6,#a45bff)}.sc.o{background:linear-gradient(120deg,#c97a05,#f7b32b)}
+.sc.gb{background:linear-gradient(120deg,#062a3a,#07383a);border-color:#16d49a}.sc.rb{background:linear-gradient(120deg,#2a0f2a,#401032);border-color:#ff3b6b}
+.bn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-radius:24px;padding:22px;margin-bottom:14px;background:linear-gradient(110deg,#0b1a6b,#1639c9 55%,#0d63ff);border:1px solid rgba(120,160,255,.35)}
+.bn h1{font-size:clamp(22px,4vw,32px)}.bn .bag{width:130px;height:96px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4));animation:fl 5s ease-in-out infinite}
+.dt{border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 18px;background:rgba(0,0,40,.35)}.dt b{display:block}
+.sb{position:fixed;left:0;top:0;bottom:0;width:260px;padding:20px 16px;z-index:20;background:linear-gradient(180deg,#071348,#050b2a 60%,#08184f);border-right:1px solid var(--b);transform:translateX(-100%);transition:transform .3s;display:flex;flex-direction:column;gap:14px;overflow:auto}.sb.open{transform:none}
+.sb nav{display:flex;flex-direction:column;gap:6px}.sb nav a{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:16px;color:#cfd8ff;cursor:pointer;transition:.25s;font-weight:600}.sb nav a:hover{background:var(--g)}
+.sb nav a.on{background:linear-gradient(110deg,#1e6bff,#2d9bff);color:#fff;box-shadow:0 8px 24px rgba(30,107,255,.45)}
+.crown{margin-top:auto;text-align:center;border:1px solid rgba(255,201,40,.6);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.crown .ic{width:30px;height:30px}
+.lo{color:#ff4d6d!important;border-color:rgba(255,77,109,.6)!important;display:flex;gap:10px;align-items:center;justify-content:center}
+.mn{padding:16px 16px 40px;max-width:1100px;margin:auto}.me{display:flex;gap:10px;align-items:center}.av2{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1e6bff,#4db3ff);display:grid;place-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2be28a;margin-right:5px}
+.seg.pl{overflow-x:auto}.seg.pl b{flex:none;display:flex;gap:8px;align-items:center;padding:10px 16px}.seg.pl .ic{width:18px;height:18px}
+@media(min-width:900px){.sb{transform:none}.mn{margin-left:260px;max-width:none;padding:20px 28px}.mb{display:none}}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 .sk{height:70px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,var(--g),rgba(255,255,255,.12),var(--g));background-size:200%;animation:sh 1.2s linear infinite}
 </style></head><body>
 <div class="aur"><i></i><i></i><i></i></div>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#00e0ff"/><stop offset="1" stop-color="#b6ff3b"/></linearGradient></defs>
-<symbol id="i-logo" viewBox="0 0 48 48"><path d="M3 41L19 14l8 13 5-7 13 21z" fill="url(#gg)" stroke="none"/><path d="M34 4l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#b6ff3b" stroke="none"/></symbol>
+<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#00e0ff"/><stop offset="1" stop-color="#b6ff3b"/></linearGradient><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#5a2bd8"/></linearGradient></defs>
+<symbol id="i-logo" viewBox="0 0 48 48"><g fill="url(#gd2)" stroke="none"><rect x="4" y="30" width="7" height="14" rx="1.500"/><rect x="14" y="24" width="7" height="20" rx="1.500"/><rect x="24" y="17" width="7" height="27" rx="1.500"/></g><path d="M5 22l12-9 8 5 16-13M33 5h8v8" fill="none" stroke="url(#gd2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bag" viewBox="0 0 160 120"><g stroke="none"><path d="M52 22l-8-16h36l-8 16c26 12 40 34 40 58 0 18-18 28-52 28S8 98 8 80c0-24 16-46 44-58z" fill="url(#pg)"/><rect x="44" y="20" width="44" height="8" rx="4" fill="url(#gd2)"/><text x="52" y="90" font-size="50" font-weight="800" fill="url(#gd2)" font-family="Arial">$</text><ellipse cx="126" cy="102" rx="26" ry="9" fill="url(#gd2)"/><ellipse cx="126" cy="92" rx="26" ry="9" fill="#ffd95a"/><ellipse cx="126" cy="82" rx="26" ry="9" fill="url(#gd2)"/></g></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.500 4L12 4l4.500 8L21 8l-2 11H5z" fill="url(#gd2)" stroke="none"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v3a1 1 0 0 0 1 1h2l6 4V6L6 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/></symbol>
+<symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></symbol>
@@ -103,7 +129,7 @@ const list=q=>{cx.innerHTML=CT.filter(c=>c[1].toLowerCase().includes(q.toLowerCa
 show();list('');cb.onclick=()=>{cl.hidden=!cl.hidden;if(!cl.hidden)cs.focus()};cs.oninput=()=>list(cs.value);
 cx.onclick=e=>{const d=e.target.closest('.co');if(!d)return;CC=CT.find(c=>c[0]==d.dataset.c);cl.hidden=true;show()}}
 function authView(){const ref=new URLSearchParams(location.search).get('ref')||'';
-app.innerHTML=`<div class="auth view"><div class="lg grad">${I('logo')} EarnPeak</div><p class="m" style="text-align:center;margin-bottom:22px">Complete tasks. Rate apps. Reach the peak.</p>
+app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><p class="m" style="text-align:center;margin-bottom:22px">Complete tasks. Rate apps. Reach the peak.</p>
 <div class="seg"><b data-m="login" class="${mode=='login'?'on':''}">Login</b><b data-m="signup" class="${mode=='signup'?'on':''}">Sign up</b></div>
 <div class="card">${mode=='signup'?'<input id="n" placeholder="Username" maxlength="20" autocomplete="off">':''}<input id="e" type="email" placeholder="Email">${mode=='signup'?`<div style="display:flex;gap:8px"><div class="dl" id="dl"></div><input id="ph" type="tel" placeholder="Phone number"></div><div class="cp"><div class="cb" id="cb"></div><div class="cl" id="cl" hidden><input id="cs" placeholder="Search country"><div id="cx2"></div></div></div>`:''}<input id="p" type="password" placeholder="Password (6+)">
 ${mode=='signup'?`<input id="p2" type="password" placeholder="Confirm password"><input id="r" placeholder="Invite code (optional)" value="${ref.toUpperCase()}">`:''}
@@ -116,17 +142,15 @@ if(r){const c=await D.doc('codes/'+r).get();if(c.exists)by=c.data().uid}
 const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:0,status:e.toLowerCase()==ADMIN?'approved':'pending',paid:false,at});b.set(D.doc('codes/'+code),{uid:u});
 await b.commit();boom()}}catch(x){toast(x.message.replace('Firebase: ',''))}}}
 function gateV(){const m={pending:['Account under review','Please wait for admin approval. The app opens as soon as you are approved.'],rejected:['Account rejected','Your account was not approved.'],blocked:['Account blocked','Your account is blocked. Contact the admin.']}[U.status]||['Account under review','Please wait for admin approval.'];
-app.innerHTML=`<div class="auth view"><div class="lg grad">${I('logo')} EarnPeak</div><div class="card" style="text-align:center"><h2>${m[0]}</h2><p class="m" style="margin:8px 0 14px">${m[1]}</p><button class="btn o" id="lo">Logout</button></div></div>`;$('#lo').onclick=()=>A.signOut()}
+app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><div class="card" style="text-align:center"><h2>${m[0]}</h2><p class="m" style="margin:8px 0 14px">${m[1]}</p><button class="btn o" id="lo">Logout</button></div></div>`;$('#lo').onclick=()=>A.signOut()}
 A.onAuthStateChanged(async u=>{if(unsub)unsub();if(!u){UID=U=null;gated=false;return authView()}UID=u.uid;
 try{const c=await D.doc('settings/config').get();if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500}=c.data())}catch(e){}
 unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;const first=!U,was=gated;U=s.data();gated=!(ADM()||U.status=='approved');if(gated)return gateV();if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
 function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet']];
 return`<div class="nav">${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
-function go(t,quiet){tab=t;const V={home,earn,team,wallet}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg grad">${I('logo')} EarnPeak</div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
+function go(t,quiet){tab=t;const V={home,earn,team,wallet}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
 if(quiet)$('#v').style.animation='none';V();$('#lo').onclick=()=>A.signOut();document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
-function home(){const tot=U.wallet;$('#v').innerHTML=`<div class="card hero">${[10,80,20,70,50].map((l,i)=>`<svg class="fs" style="left:${l}%;top:${[15,25,70,60,8][i]}%;animation-delay:${i*.8}s"><use href="#i-star"/></svg>`).join('')}
-<span class="m">Total balance</span><div class="big grad" id="tb">Rs 0</div><span class="m">Hi ${U.name.split(' ')[0]}, keep climbing</span></div><div id="an"></div>
-<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div></div>
+function home(){const tot=U.wallet;$('#v').innerHTML=`<div class="bn"><div><h1>Welcome back, ${E(U.name.split(' ')[0])}!</h1><p style="color:#cfe0ff">Your balance</p><div class="gd" id="tb" style="font-size:36px;font-weight:800">Rs 0</div></div>${I('bag','bag')}</div><div id="an"></div><div class="gr" style="margin-bottom:14px"><div class="sc b"><div class="ico">${I('wallet')}</div><div><span>Main wallet</span><b>${R(U.wallet)}</b></div>${I('wallet','bg')}</div><div class="sc p"><div class="ico">${I('team')}</div><div><span>Invite code</span><b style="font-size:22px">${U.code}</b></div>${I('team','bg')}</div></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">How you earn</h2>
 ${[['task','Finish tasks','Rewards go to your Main wallet'],['star','Rate apps','Install, use and review honestly. Paid after review'],['team','Invite friends','Direct commission + daily % of their rating earnings']].map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib">${I(x[0])}</div><div class="x"><b>${x[1]}</b><span class="m">${x[2]}</span></div></div>`).join('')}</div>
 <button class="btn" onclick="go('earn')">Start earning</button>`;cu($('#tb'),tot);D.collection('ann').orderBy('at','desc').limit(3).get().then(q=>{$('#an').innerHTML=q.docs.map(d=>`<div class="card" style="border-color:var(--c2)"><b>${E(d.data().t)}</b><p class="m">${E(d.data().m)}</p></div>`).join('')}).catch(()=>{})}
@@ -149,7 +173,7 @@ function team(){const link=location.origin+location.pathname+'?ref='+U.code;$('#
 <div class="job" style="margin-bottom:10px"><div class="ib">${I('wallet')}</div><div class="x"><b>Direct commission</b><span class="m">${R(DIRECT)} to your Main wallet when a friend joins and is approved</span></div></div>
 <div class="job"><div class="ib">${I('star')}</div><div class="x"><b>Daily rating commission</b><span class="m">${PCT}% of your friends' approved rating earnings each day</span></div></div></div>`;
 $('#cp').onclick=()=>{navigator.clipboard.writeText(link);toast('Link copied')};$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('Join EarnPeak and earn: '+link));D.collection('users').where('refBy','==',UID).get().then(q=>{$('#fc').textContent=q.size+' friends joined'}).catch(()=>{})}
-async function wallet(){$('#v').innerHTML=`<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div></div>
+async function wallet(){$('#v').innerHTML=`<div class="sc gb" style="margin-bottom:14px"><div class="ico">${I('wallet')}</div><div><span>Main wallet</span><b>${R(U.wallet)}</b></div>${I('wallet','bg')}</div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">Withdraw</h2><input id="wa2" type="number" placeholder="Amount (min ${MINW})"><input id="ac" placeholder="JazzCash / Easypaisa number"><button class="btn" id="wd">Request withdraw</button></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:6px">History</h2><div id="th" class="m">Loading...</div></div>`;
 $('#wd').onclick=async()=>{const w='wallet',a=+$('#wa2').value,ac=$('#ac').value.trim();if(a<MINW||a>U[w]||!ac)return toast('Check amount and account');
