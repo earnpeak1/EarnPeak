@@ -83,7 +83,8 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
-const ADMIN="umardrazofficial01@gmail.com",DIRECT=20,PCT=10,SIGNUP=10,MINW=500;
+const ADMIN="umardrazofficial01@gmail.com";const ADM=()=>U&&(U.email||"").toLowerCase()==ADMIN,E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,gated=false,ast="stats";
 firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
@@ -111,27 +112,28 @@ if(mode=='signup')cpInit();document.querySelectorAll('.seg b').forEach(b=>b.oncl
 $('#go').onclick=async()=>{const e=$('#e').value.trim(),p=$('#p').value;try{
 if(mode=='login')await A.signInWithEmailAndPassword(e,p);else{const n=$('#n').value.trim(),r=$('#r').value.trim().toUpperCase(),ph=$('#ph').value.replace(/\D/g,'').replace(/^0+/,''),p2=$('#p2').value;if(!/^\w{3,20}$/.test(n))return toast('Username: 3-20 letters, numbers or _');if(ph.length<7||ph.length>12)return toast('Enter a valid phone number');if(p.length<6)return toast('Password must be 6+ characters');if(p!==p2)return toast('Passwords do not match');
 const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code='EP'+u.slice(0,6).toUpperCase();let by=null;
-if(r){const q=await D.collection('users').where('code','==',r).limit(1).get();if(!q.empty)by=q.docs[0].id}
-const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:SIGNUP,refs:0,at});
-b.set(D.collection('tx').doc(),{uid:u,t:'Welcome bonus (Rating wallet)',a:SIGNUP,at});
-if(by){b.update(D.doc('users/'+by),{wallet:FV.increment(DIRECT),refs:FV.increment(1)});b.set(D.collection('tx').doc(),{uid:by,t:'Direct referral commission',a:DIRECT,at})}
+if(r){const c=await D.doc('codes/'+r).get();if(c.exists)by=c.data().uid}
+const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:0,status:e.toLowerCase()==ADMIN?'approved':'pending',paid:false,at});b.set(D.doc('codes/'+code),{uid:u});
 await b.commit();boom()}}catch(x){toast(x.message.replace('Firebase: ',''))}}}
-A.onAuthStateChanged(u=>{if(unsub)unsub();if(!u){UID=U=null;return authView()}UID=u.uid;
-unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;const first=!U;U=s.data();if(first)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
-function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet']];if(U.email==ADMIN)t.push(['admin','shield','Admin']);
+function gateV(){const m={pending:['Account under review','Please wait for admin approval. The app opens as soon as you are approved.'],rejected:['Account rejected','Your account was not approved.'],blocked:['Account blocked','Your account is blocked. Contact the admin.']}[U.status]||['Account under review','Please wait for admin approval.'];
+app.innerHTML=`<div class="auth view"><div class="lg grad">${I('logo')} EarnPeak</div><div class="card" style="text-align:center"><h2>${m[0]}</h2><p class="m" style="margin:8px 0 14px">${m[1]}</p><button class="btn o" id="lo">Logout</button></div></div>`;$('#lo').onclick=()=>A.signOut()}
+A.onAuthStateChanged(async u=>{if(unsub)unsub();if(!u){UID=U=null;gated=false;return authView()}UID=u.uid;
+try{const c=await D.doc('settings/config').get();if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500}=c.data())}catch(e){}
+unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;const first=!U,was=gated;U=s.data();gated=!(ADM()||U.status=='approved');if(gated)return gateV();if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
+function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet']];if(ADM())t.push(['admin','shield','Admin']);
 return`<div class="nav">${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
 function go(t,quiet){tab=t;const V={home,earn,team,wallet,admin}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg grad">${I('logo')} EarnPeak</div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
 if(quiet)$('#v').style.animation='none';V();$('#lo').onclick=()=>A.signOut();document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
-function home(){const tot=U.wallet+U.rwallet;$('#v').innerHTML=`<div class="card hero">${[10,80,20,70,50].map((l,i)=>`<svg class="fs" style="left:${l}%;top:${[15,25,70,60,8][i]}%;animation-delay:${i*.8}s"><use href="#i-star"/></svg>`).join('')}
-<span class="m">Total balance</span><div class="big grad" id="tb">Rs 0</div><span class="m">Hi ${U.name.split(' ')[0]}, keep climbing</span></div>
-<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div><div class="wc"><span class="m">Rating wallet</span><b style="color:var(--c3)">${R(U.rwallet)}</b></div></div>
+function home(){const tot=U.wallet;$('#v').innerHTML=`<div class="card hero">${[10,80,20,70,50].map((l,i)=>`<svg class="fs" style="left:${l}%;top:${[15,25,70,60,8][i]}%;animation-delay:${i*.8}s"><use href="#i-star"/></svg>`).join('')}
+<span class="m">Total balance</span><div class="big grad" id="tb">Rs 0</div><span class="m">Hi ${U.name.split(' ')[0]}, keep climbing</span></div><div id="an"></div>
+<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">How you earn</h2>
-${[['task','Finish tasks','Rewards go to your Main wallet'],['star','Rate apps','Install, use and review. Rewards go to the Rating wallet'],['team','Invite friends','Direct commission + daily % of their rating earnings']].map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib">${I(x[0])}</div><div class="x"><b>${x[1]}</b><span class="m">${x[2]}</span></div></div>`).join('')}</div>
-<button class="btn" onclick="go('earn')">Start earning</button>`;cu($('#tb'),tot)}
+${[['task','Finish tasks','Rewards go to your Main wallet'],['star','Rate apps','Install, use and review honestly. Paid after review'],['team','Invite friends','Direct commission + daily % of their rating earnings']].map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib">${I(x[0])}</div><div class="x"><b>${x[1]}</b><span class="m">${x[2]}</span></div></div>`).join('')}</div>
+<button class="btn" onclick="go('earn')">Start earning</button>`;cu($('#tb'),tot);D.collection('ann').orderBy('at','desc').limit(3).get().then(q=>{$('#an').innerHTML=q.docs.map(d=>`<div class="card" style="border-color:var(--c2)"><b>${E(d.data().t)}</b><p class="m">${E(d.data().m)}</p></div>`).join('')}).catch(()=>{})}
 async function earn(){$('#v').innerHTML=`<div class="seg"><b data-s="task" class="${sub=='task'?'on':''}">Tasks</b><b data-s="rate" class="${sub=='rate'?'on':''}">Rate Apps</b></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;
 document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{sub=b.dataset.s;earn()});let J=[];
 try{const q=await D.collection('jobs').where('on','==',true).get();J=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}if(!J.length)J=DEMO;
-const L=J.filter(j=>j.type==sub);$('#jl').innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.07}s"><div class="ib">${I(sub=='rate'?'star':'task')}</div><div class="x"><b>${j.title}</b><span class="pill">${R(j.reward)}</span> <span class="m">${sub=='rate'?'Rating wallet':'Main wallet'}</span></div><button class="btn s" data-i="${j.id}">Start</button></div>`).join('')||'<p class="m">No jobs right now.</p>';
+const L=J.filter(j=>j.type==sub);$('#jl').innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.07}s"><div class="ib">${I(sub=='rate'?'star':'task')}</div><div class="x"><b>${j.title}</b><span class="pill">${R(j.reward)}</span> <span class="m">${sub=='rate'?'Paid after review':'Main wallet'}</span></div><button class="btn s" data-i="${j.id}">Start</button></div>`).join('')||'<p class="m">No jobs right now.</p>';
 document.querySelectorAll('#jl button').forEach(b=>b.onclick=()=>modal(J.find(j=>j.id==b.dataset.i)))}
 function modal(j){let st=0;const m=document.createElement('div');m.className='md';const rate=j.type=='rate';
 m.innerHTML=`<div><h2>${j.title}</h2><p class="m">Reward ${R(j.reward)}. ${rate?'Install and use the app, then give your own honest rating and review.':'Complete the task and add proof.'}</p>
@@ -141,25 +143,60 @@ m.querySelectorAll('.stars svg').forEach(s=>s.onclick=()=>{st=+s.dataset.i;m.que
 $('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=rate?$('#rv').value.trim():'',pf=$('#pf').value.trim();
 if(rate&&(!st||rv.length<15))return toast('Pick stars and write a real review');if(!pf)return toast('Add proof link');
 await D.collection('subs').add({uid:UID,name:U.name,jid:j.id,title:j.title,type:j.type,reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}}
-function team(){const link=location.origin+location.pathname+'?ref='+U.code;$('#v').innerHTML=`<div class="card hero"><span class="m">Your invite code</span><div class="big grad">${U.code}</div><span class="m">${U.refs} friends joined</span></div>
+function team(){const link=location.origin+location.pathname+'?ref='+U.code;$('#v').innerHTML=`<div class="card hero"><span class="m">Your invite code</span><div class="big grad">${U.code}</div><span class="m" id="fc">Friends joined</span></div>
 <div class="row" style="margin-bottom:14px"><button class="btn" id="cp" style="display:flex;gap:8px;justify-content:center">${I('copy')} Copy link</button><button class="btn o" id="wa">WhatsApp</button></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">Two ways to earn</h2>
-<div class="job" style="margin-bottom:10px"><div class="ib">${I('wallet')}</div><div class="x"><b>Direct commission</b><span class="m">${R(DIRECT)} to your Main wallet when a friend signs up</span></div></div>
-<div class="job"><div class="ib">${I('star')}</div><div class="x"><b>Daily rating commission</b><span class="m">${PCT}% of your friends' approved rating earnings each day, to your Rating wallet</span></div></div></div>`;
-$('#cp').onclick=()=>{navigator.clipboard.writeText(link);toast('Link copied')};$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('Join EarnPeak and earn: '+link))}
-async function wallet(){$('#v').innerHTML=`<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div><div class="wc"><span class="m">Rating wallet</span><b style="color:var(--c3)">${R(U.rwallet)}</b></div></div>
-<div class="card"><h2 style="font-size:17px;margin-bottom:10px">Withdraw</h2><select id="ws"><option value="wallet">Main wallet</option><option value="rwallet">Rating wallet</option></select><input id="wa2" type="number" placeholder="Amount (min ${MINW})"><input id="ac" placeholder="JazzCash / Easypaisa number"><button class="btn" id="wd">Request withdraw</button></div>
+<div class="job" style="margin-bottom:10px"><div class="ib">${I('wallet')}</div><div class="x"><b>Direct commission</b><span class="m">${R(DIRECT)} to your Main wallet when a friend joins and is approved</span></div></div>
+<div class="job"><div class="ib">${I('star')}</div><div class="x"><b>Daily rating commission</b><span class="m">${PCT}% of your friends' approved rating earnings each day</span></div></div></div>`;
+$('#cp').onclick=()=>{navigator.clipboard.writeText(link);toast('Link copied')};$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('Join EarnPeak and earn: '+link));D.collection('users').where('refBy','==',UID).get().then(q=>{$('#fc').textContent=q.size+' friends joined'}).catch(()=>{})}
+async function wallet(){$('#v').innerHTML=`<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div></div>
+<div class="card"><h2 style="font-size:17px;margin-bottom:10px">Withdraw</h2><input id="wa2" type="number" placeholder="Amount (min ${MINW})"><input id="ac" placeholder="JazzCash / Easypaisa number"><button class="btn" id="wd">Request withdraw</button></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:6px">History</h2><div id="th" class="m">Loading...</div></div>`;
-$('#wd').onclick=async()=>{const w=$('#ws').value,a=+$('#wa2').value,ac=$('#ac').value.trim();if(a<MINW||a>U[w]||!ac)return toast('Check amount and account');
-const b=D.batch();b.update(D.doc('users/'+UID),{[w]:FV.increment(-a)});b.set(D.collection('withdraws').doc(),{uid:UID,w,a,ac,status:'pending',at:FV.serverTimestamp()});
+$('#wd').onclick=async()=>{const w='wallet',a=+$('#wa2').value,ac=$('#ac').value.trim();if(a<MINW||a>U[w]||!ac)return toast('Check amount and account');
+const b=D.batch();b.update(D.doc('users/'+UID),{[w]:FV.increment(-a)});b.set(D.collection('withdraws').doc(),{uid:UID,name:U.name,w,a,ac,status:'pending',at:FV.serverTimestamp()});
 b.set(D.collection('tx').doc(),{uid:UID,t:'Withdraw request',a:-a,at:FV.serverTimestamp()});await b.commit();toast('Request sent')};
 try{const q=await D.collection('tx').where('uid','==',UID).orderBy('at','desc').limit(25).get();$('#th').outerHTML=`<div>${q.docs.map(d=>{const x=d.data();return`<div class="tx"><span>${x.t}</span><b style="color:${x.a<0?'#ff6b8a':'var(--c3)'}">${x.a<0?'-':'+'}${R(Math.abs(x.a))}</b></div>`}).join('')||'<span class="m">No transactions yet</span>'}</div>`}catch(e){$('#th').textContent='Could not load (create the Firestore index from the console link)'}}
-async function admin(){$('#v').innerHTML='<div class="sk"></div>';const q=await D.collection('subs').where('status','==','pending').limit(30).get();
-$('#v').innerHTML=q.docs.map(d=>{const s=d.data();return`<div class="card"><b>${s.title}</b> <span class="pill">${R(s.reward)}</span><p class="m">${s.name} ${s.stars?'| '+s.stars+' stars':''}</p><p class="m">${s.review||''}</p><p class="m" style="word-break:break-all">${s.proof}</p>
-<div class="row" style="margin-top:8px"><button class="btn s" data-a="${d.id}">Approve</button><button class="btn o s" data-r="${d.id}">Reject</button></div></div>`}).join('')||'<p class="m">Nothing pending.</p>';
-document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await D.doc('subs/'+b.dataset.r).update({status:'rejected'});admin()});
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const sd=q.docs.find(x=>x.id==b.dataset.a),s=sd.data(),f=s.type=='rate'?'rwallet':'wallet',at=FV.serverTimestamp(),bt=D.batch();
-bt.update(sd.ref,{status:'approved'});bt.update(D.doc('users/'+s.uid),{[f]:FV.increment(s.reward)});bt.set(D.collection('tx').doc(),{uid:s.uid,t:'Approved: '+s.title,a:s.reward,at});
-if(s.type=='rate'){const u=(await D.doc('users/'+s.uid).get()).data();if(u.refBy){const c=+(s.reward*PCT/100).toFixed(2);bt.update(D.doc('users/'+u.refBy),{rwallet:FV.increment(c)});bt.set(D.collection('tx').doc(),{uid:u.refBy,t:'Daily rating commission from '+u.name,a:c,at})}}
-await bt.commit();toast('Approved');admin()})}
+const tx=(b,uid,t,a)=>b.set(D.collection('tx').doc(),{uid,t,a,at:FV.serverTimestamp()}),av=h=>$('#av').innerHTML=h;
+async function setSt(id,u,st,m){const bt=D.batch(),d={status:st};
+if(st=='approved'&&!u.paid){d.paid=true;if(SIGNUP>0){d.rwallet=FV.increment(SIGNUP);tx(bt,'b_'+id,'Signup bonus',SIGNUP)}if(u.refBy&&DIRECT>0){bt.update(D.doc('users/'+u.refBy),{wallet:FV.increment(DIRECT)});tx(bt,u.refBy,'Referral commission: '+u.name,DIRECT)}}
+bt.update(D.doc('users/'+id),d);await bt.commit();toast('Account '+st);if(m)m.remove();admin()}
+async function ued(id){const ref=D.doc('users/'+id),u=(await ref.get()).data();let up='';if(u.refBy){const x=await D.doc('users/'+u.refBy).get();up=x.exists?x.data().code:''}
+const m=document.createElement('div');m.className='md';m.innerHTML=`<div style="max-height:90vh;overflow:auto"><h2>${E(u.name)}</h2><p class="m">${E(u.email)} | ${E(u.phone)} | ${E(u.country)}<br>Code ${E(u.code)} | ${E(u.status)}</p>
+<div class="row" style="margin:10px 0"><div class="wc"><span class="m">Main</span><b>${R(u.wallet)}</b></div><div class="wc"><span class="m">Backend</span><b style="color:var(--c3)">${R(u.rwallet)}</b></div></div>
+<input id="ba" type="number" placeholder="Amount"><input id="bn" placeholder="Note (optional)"><div class="row" style="flex-wrap:wrap;margin-bottom:12px">${['Main +','Main -','Backend +','Backend -','Backend to Main'].map((x,i)=>`<button class="btn o s" data-b="${i}">${x}</button>`).join('')}</div>
+<h2 style="font-size:16px;margin-bottom:8px">Profile</h2><input id="pn" value="${E(u.name)}"><input id="pp" value="${E(u.phone)}"><input id="pc" value="${E(u.country)}"><input id="pu" placeholder="Upline invite code" value="${E(up)}"><button class="btn s" id="ps" style="margin-bottom:12px">Save profile</button>
+<div class="row" style="flex-wrap:wrap">${['approved','rejected','blocked'].map(x=>`<button class="btn o s" data-s="${x}">${x}</button>`).join('')}</div><button class="btn o" id="pr" style="margin-top:10px">Send password reset email</button><button class="btn o" id="xx" style="margin-top:8px">Close</button></div>`;document.body.appendChild(m);
+$('#xx').onclick=()=>m.remove();$('#pr').onclick=()=>A.sendPasswordResetEmail(u.email).then(()=>toast('Reset email sent'));
+m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>setSt(id,u,b.dataset.s,m));
+m.querySelectorAll('[data-b]').forEach(b=>b.onclick=async()=>{const a=+$('#ba').value,i=+b.dataset.b,n=$('#bn').value||'Admin',bt=D.batch();if(!(a>0))return toast('Enter amount');
+if(i==4){if(a>u.rwallet)return toast('Not enough backend balance');bt.update(ref,{rwallet:FV.increment(-a),wallet:FV.increment(a)});tx(bt,id,'Payout: '+n,a)}
+else{const f=i<2?'wallet':'rwallet',g=i%2?-1:1;bt.update(ref,{[f]:FV.increment(a*g)});tx(bt,f=='wallet'?id:'b_'+id,'Admin: '+n,a*g)}
+await bt.commit();toast('Done');m.remove();ued(id)});
+$('#ps').onclick=async()=>{const d={name:$('#pn').value.trim(),phone:$('#pp').value.trim(),country:$('#pc').value.trim()},c=$('#pu').value.trim().toUpperCase();
+if(c!=up){if(!c)d.refBy=null;else{const x=await D.doc('codes/'+c).get();if(!x.exists||x.data().uid==id)return toast('Invalid upline code');d.refBy=x.data().uid}}
+await ref.update(d);toast('Saved');m.remove()}}
+const AV={
+stats:async()=>{const us=(await D.collection('users').get()).docs.map(d=>d.data()),sum=f=>us.reduce((a,u)=>a+(u[f]||0),0),[s1,w1]=await Promise.all([D.collection('subs').where('status','==','pending').get(),D.collection('withdraws').where('status','==','pending').get()]);
+av(`<div class="row" style="flex-wrap:wrap">${[['Users',us.length],['Pending accounts',us.filter(u=>u.status=='pending').length],['Pending tasks',s1.size],['Pending withdrawals',w1.size],['User main wallets',R(sum('wallet'))],['Backend wallets',R(sum('rwallet'))]].map(x=>`<div class="wc" style="flex:1 1 44%"><span class="m">${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`)},
+users:async()=>{const ds=(await D.collection('users').orderBy('at','desc').limit(200).get()).docs;av(`<input id="us" placeholder="Search name, email, phone or code"><div id="ul"></div>`);
+const L=t=>{$('#ul').innerHTML=ds.filter(d=>JSON.stringify([d.data().name,d.data().email,d.data().phone,d.data().code]).toLowerCase().includes(t.toLowerCase())).map(d=>{const u=d.data();return`<div class="card job" data-u="${d.id}" style="cursor:pointer"><div class="x"><b>${E(u.name)}</b><span class="m">${E(u.email)}</span></div><div style="text-align:right"><span class="pill">${R(u.wallet)}</span><br><span class="m">${E(u.status)}</span></div></div>`}).join('')||'<p class="m">No users</p>';document.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>ued(c.dataset.u))};L('');$('#us').oninput=e=>L(e.target.value)},
+acc:async()=>{const q=await D.collection('users').where('status','==','pending').get();av(q.docs.map(d=>{const u=d.data();return`<div class="card"><b>${E(u.name)}</b><p class="m">${E(u.email)} | ${E(u.phone)} | ${E(u.country)}</p><div class="row"><button class="btn s" data-y="${d.id}">Approve</button><button class="btn o s" data-n="${d.id}">Reject</button></div></div>`}).join('')||'<p class="m">No pending accounts.</p>');
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>setSt(b.dataset.y,q.docs.find(x=>x.id==b.dataset.y).data(),'approved'));document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setSt(b.dataset.n,{},'rejected'))},
+subs:async()=>{const q=await D.collection('subs').where('status','==','pending').limit(30).get();
+av(q.docs.map(d=>{const s=d.data();return`<div class="card"><b>${E(s.title)}</b> <span class="pill">${R(s.reward)}</span><p class="m">${E(s.name)} ${s.stars?'| '+s.stars+' stars':''}</p><p class="m">${E(s.review)}</p><p class="m" style="word-break:break-all">${String(s.proof).startsWith('http')?`<a style="color:var(--c2)" target="_blank" rel="noopener" href="${E(s.proof)}">${E(s.proof)}</a>`:E(s.proof)}</p><div class="row" style="margin-top:8px"><button class="btn s" data-y="${d.id}">Approve</button><button class="btn o s" data-n="${d.id}">Reject</button></div></div>`}).join('')||'<p class="m">Nothing pending.</p>');
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{await D.doc('subs/'+b.dataset.n).update({status:'rejected'});admin()});
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=async()=>{const sd=q.docs.find(x=>x.id==b.dataset.y),s=sd.data(),rt=s.type=='rate',bt=D.batch();bt.update(sd.ref,{status:'approved'});bt.update(D.doc('users/'+s.uid),{[rt?'rwallet':'wallet']:FV.increment(s.reward)});tx(bt,rt?'b_'+s.uid:s.uid,'Approved: '+s.title,s.reward);
+if(rt){const u=(await D.doc('users/'+s.uid).get()).data(),c=+(s.reward*PCT/100).toFixed(2);if(u.refBy&&c>0){bt.update(D.doc('users/'+u.refBy),{rwallet:FV.increment(c)});tx(bt,'b_'+u.refBy,'Rating commission from '+u.name,c)}}
+await bt.commit();toast('Approved');admin()})},
+wd:async()=>{const q=await D.collection('withdraws').where('status','==','pending').limit(40).get();av(q.docs.map(d=>{const w=d.data();return`<div class="card"><b>${E(w.name)}</b> <span class="pill">${R(w.a)}</span><p class="m">${E(w.ac)}</p><div class="row"><button class="btn s" data-y="${d.id}">Approve (paid)</button><button class="btn o s" data-n="${d.id}">Reject + refund</button></div></div>`}).join('')||'<p class="m">No pending withdrawals.</p>');
+const g=i=>q.docs.find(x=>x.id==i);document.querySelectorAll('[data-y]').forEach(b=>b.onclick=async()=>{await g(b.dataset.y).ref.update({status:'approved'});toast('Approved');admin()});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{const d=g(b.dataset.n),w=d.data(),bt=D.batch();bt.update(d.ref,{status:'rejected'});bt.update(D.doc('users/'+w.uid),{wallet:FV.increment(w.a)});tx(bt,w.uid,'Withdraw refunded',w.a);await bt.commit();toast('Refunded');admin()})},
+ann:async()=>{const q=await D.collection('ann').orderBy('at','desc').limit(20).get();av(`<div class="card"><input id="at" placeholder="Title"><textarea id="am" rows="3" placeholder="Message"></textarea><button class="btn" id="ap">Publish announcement</button></div>`+q.docs.map(d=>`<div class="card"><b>${E(d.data().t)}</b><p class="m">${E(d.data().m)}</p><button class="btn o s" data-d="${d.id}">Delete</button></div>`).join(''));
+$('#ap').onclick=async()=>{const t=$('#at').value.trim(),m=$('#am').value.trim();if(!t||!m)return toast('Fill both');await D.collection('ann').add({t,m,at:FV.serverTimestamp()});toast('Published');admin()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{await D.doc('ann/'+b.dataset.d).delete();admin()})},
+set:()=>{av(`<div class="card">${[['direct','Direct referral commission (Rs)',DIRECT],['pct','Daily rating commission (%)',PCT],['signup','Signup bonus to backend wallet (Rs)',SIGNUP],['minw','Minimum withdraw (Rs)',MINW]].map(x=>`<span class="m">${x[1]}</span><input id="c_${x[0]}" type="number" value="${x[2]}">`).join('')}<button class="btn" id="cs2">Save settings</button></div>`);
+$('#cs2').onclick=async()=>{const c={};['direct','pct','signup','minw'].forEach(k=>c[k]=+$('#c_'+k).value||0);await D.doc('settings/config').set(c);({direct:DIRECT,pct:PCT,signup:SIGNUP,minw:MINW}=c);toast('Saved')}}};
+async function admin(){const T=[['stats','Stats'],['users','Users'],['acc','Accounts'],['subs','Tasks'],['wd','Withdraw'],['ann','Announce'],['set','Settings']];
+$('#v').innerHTML=`<div class="seg" style="overflow-x:auto">${T.map(x=>`<b style="flex:none;padding:10px 14px" data-k="${x[0]}" class="${ast==x[0]?'on':''}">${x[1]}</b>`).join('')}</div><div id="av"><div class="sk"></div></div>`;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ast=b.dataset.k;admin()});try{await AV[ast]()}catch(e){av('<p class="m">Error: '+E(e.message)+'</p>')}}
 </script></body></html>
