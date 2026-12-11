@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EarnPeak</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060914">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060914;--c1:#7c5cff;--c2:#00e0ff;--c3:#b6ff3b;--t:#eef1ff;--m:#8d95b8;--g:rgba(255,255,255,.06);--b:rgba(255,255,255,.1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh;overflow-x:hidden}
+.aur{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aur i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.35;animation:dr 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){background:var(--c1);top:-25vmax;left:-15vmax}
+.aur i:nth-child(2){background:var(--c2);bottom:-30vmax;right:-20vmax;animation-delay:-6s}
+.aur i:nth-child(3){background:var(--c3);width:30vmax;height:30vmax;top:40%;left:50%;opacity:.12;animation-delay:-11s}
+@keyframes dr{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:520px;margin:auto;padding:18px 16px 120px}
+.card{background:var(--g);border:1px solid var(--b);border-radius:22px;padding:16px;backdrop-filter:blur(18px);margin-bottom:14px}
+.view{animation:up .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h1,h2{font-weight:800;letter-spacing:-.5px}.m{color:var(--m);font-size:13px}
+.grad{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:200%}}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.lg svg{width:34px;height:34px;filter:drop-shadow(0 0 10px var(--c2))}
+.btn{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px 18px;font:700 15px inherit;font-family:inherit;color:#05060f;background:linear-gradient(110deg,var(--c1),var(--c2),var(--c3));background-size:200%;cursor:pointer;width:100%;transition:transform .15s}
+.btn:active{transform:scale(.96)}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);transform:translateX(-100%);animation:sw 3s infinite}
+@keyframes sw{to{transform:translateX(100%)}}
+.btn.s{width:auto;padding:9px 14px;font-size:13px;border-radius:12px}.btn.o{background:var(--g);color:var(--t);border:1px solid var(--b)}.btn.o::after{display:none}
+input,textarea,select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--b);border-radius:14px;padding:13px 14px;color:var(--t);font:inherit;margin-bottom:10px;outline:0;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(0,224,255,.12)}option{color:#000}
+.seg{display:flex;background:var(--g);border:1px solid var(--b);border-radius:16px;padding:4px;margin-bottom:14px}
+.seg b{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:600;color:var(--m);cursor:pointer;transition:.3s}
+.seg b.on{background:linear-gradient(110deg,var(--c1),var(--c2));color:#05060f}
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,rgba(124,92,255,.35),rgba(0,224,255,.12));text-align:center;padding:26px 16px}
+.hero .big{font-size:38px;font-weight:800;margin:4px 0}
+.fs{position:absolute;width:16px;height:16px;fill:var(--c3);opacity:.5;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(25deg);opacity:1}}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.wc{border-radius:20px;padding:14px;border:1px solid var(--b);background:var(--g)}.wc b{display:block;font-size:20px;margin-top:4px}
+.job{display:flex;align-items:center;gap:12px;animation:up .5s backwards}
+.job .ib{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#05060f}
+.job .x{flex:1;min-width:0}.job .x b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-weight:800;color:var(--c3);font-size:14px}
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;background:rgba(14,18,40,.8);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:26px;padding:6px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:20px;font-size:11px;color:var(--m);cursor:pointer;transition:.3s}
+.nav a.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#05060f;font-weight:700;transform:translateY(-4px)}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:flex-end;animation:fi .3s}
+.md>div{background:#0d1130;width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 18px 30px;border:1px solid var(--b);animation:sl .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateY(100%)}}@keyframes fi{from{opacity:0}}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0 16px}
+.stars svg{width:42px;height:42px;stroke:var(--c3);fill:none;stroke-width:1.5;cursor:pointer;transition:.25s}
+.stars svg.on{fill:var(--c3);filter:drop-shadow(0 0 10px var(--c3));animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35) rotate(12deg)}}
+.tg{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#10153a;border:1px solid var(--c2);padding:12px 18px;border-radius:16px;z-index:20;animation:up .3s}
+.auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:20px;max-width:440px;margin:auto}
+.auth .lg{justify-content:center;font-size:30px;margin-bottom:6px}.auth .lg svg{width:56px;height:56px;animation:fl 4s infinite}
+.tx{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--b)}.tx:last-child{border:0}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
+.sk{height:70px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,var(--g),rgba(255,255,255,.12),var(--g));background-size:200%;animation:sh 1.2s linear infinite}
+</style></head><body>
+<div class="aur"><i></i><i></i><i></i></div>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#00e0ff"/><stop offset="1" stop-color="#b6ff3b"/></linearGradient></defs>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M3 41L19 14l8 13 5-7 13 21z" fill="url(#gg)" stroke="none"/><path d="M34 4l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#b6ff3b" stroke="none"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></symbol>
+<symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c3 0 4.500 2 4.500 5"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.500" cy="14.500" r="1.200"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol>
+</svg>
+<div id="app"></div><canvas id="cv"></canvas>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
+const ADMIN="umardrazofficial01@gmail.com",DIRECT=20,PCT=10,SIGNUP=10,MINW=500;
+firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
+const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
+let U=null,UID=null,tab='home',sub='task',unsub=null,mode='login';
+const DEMO=[{id:'d1',type:'task',title:'Watch a 30s promo',reward:5,url:''},{id:'d2',type:'task',title:'Follow our channel',reward:8,url:''},
+{id:'d3',type:'rate',title:'FitTrack - Fitness App',reward:25,url:''},{id:'d4',type:'rate',title:'QuickNotes - Notes App',reward:18,url:''}];
+function toast(m){const t=document.createElement('div');t.className='tg';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function cu(el,v){const s=performance.now();(function f(n){const p=Math.min((n-s)/900,1);el.textContent=R(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+function boom(){const c=$('#cv'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const P=[...Array(60)].map(()=>({x:c.width/2,y:c.height/1.5,vx:(Math.random()-.5)*12,vy:-Math.random()*14-3,r:Math.random()*5+3,h:Math.random()*360}));
+(function f(k){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;x.fillStyle=`hsl(${p.h},95%,62%)`;x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i%2?p.r/2:p.r;x.lineTo(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)}x.fill()});if(k<70)requestAnimationFrame(()=>f(k+1));else x.clearRect(0,0,c.width,c.height)})(0)}
+function authView(){const ref=new URLSearchParams(location.search).get('ref')||'';
+app.innerHTML=`<div class="auth view"><div class="lg grad">${I('logo')} EarnPeak</div><p class="m" style="text-align:center;margin-bottom:22px">Complete tasks. Rate apps. Reach the peak.</p>
+<div class="seg"><b data-m="login" class="${mode=='login'?'on':''}">Login</b><b data-m="signup" class="${mode=='signup'?'on':''}">Sign up</b></div>
+<div class="card">${mode=='signup'?'<input id="n" placeholder="Full name">':''}<input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password (6+)">
+${mode=='signup'?`<input id="r" placeholder="Invite code (optional)" value="${ref.toUpperCase()}">`:''}
+<button class="btn" id="go">${mode=='login'?'Login':'Create account'}</button></div></div>`;
+document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+$('#go').onclick=async()=>{const e=$('#e').value.trim(),p=$('#p').value;try{
+if(mode=='login')await A.signInWithEmailAndPassword(e,p);else{const n=$('#n').value.trim(),r=$('#r').value.trim().toUpperCase();if(!n)return toast('Enter your name');
+const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code='EP'+u.slice(0,6).toUpperCase();let by=null;
+if(r){const q=await D.collection('users').where('code','==',r).limit(1).get();if(!q.empty)by=q.docs[0].id}
+const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,code,refBy:by,wallet:0,rwallet:SIGNUP,refs:0,at});
+b.set(D.collection('tx').doc(),{uid:u,t:'Welcome bonus (Rating wallet)',a:SIGNUP,at});
+if(by){b.update(D.doc('users/'+by),{wallet:FV.increment(DIRECT),refs:FV.increment(1)});b.set(D.collection('tx').doc(),{uid:by,t:'Direct referral commission',a:DIRECT,at})}
+await b.commit();boom()}}catch(x){toast(x.message.replace('Firebase: ',''))}}}
+A.onAuthStateChanged(u=>{if(unsub)unsub();if(!u){UID=U=null;return authView()}UID=u.uid;
+unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;const first=!U;U=s.data();if(first)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
+function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet']];if(U.email==ADMIN)t.push(['admin','shield','Admin']);
+return`<div class="nav">${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
+function go(t,quiet){tab=t;const V={home,earn,team,wallet,admin}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg grad">${I('logo')} EarnPeak</div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
+if(quiet)$('#v').style.animation='none';V();$('#lo').onclick=()=>A.signOut();document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
+function home(){const tot=U.wallet+U.rwallet;$('#v').innerHTML=`<div class="card hero">${[10,80,20,70,50].map((l,i)=>`<svg class="fs" style="left:${l}%;top:${[15,25,70,60,8][i]}%;animation-delay:${i*.8}s"><use href="#i-star"/></svg>`).join('')}
+<span class="m">Total balance</span><div class="big grad" id="tb">Rs 0</div><span class="m">Hi ${U.name.split(' ')[0]}, keep climbing</span></div>
+<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div><div class="wc"><span class="m">Rating wallet</span><b style="color:var(--c3)">${R(U.rwallet)}</b></div></div>
+<div class="card"><h2 style="font-size:17px;margin-bottom:10px">How you earn</h2>
+${[['task','Finish tasks','Rewards go to your Main wallet'],['star','Rate apps','Install, use and review. Rewards go to the Rating wallet'],['team','Invite friends','Direct commission + daily % of their rating earnings']].map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib">${I(x[0])}</div><div class="x"><b>${x[1]}</b><span class="m">${x[2]}</span></div></div>`).join('')}</div>
+<button class="btn" onclick="go('earn')">Start earning</button>`;cu($('#tb'),tot)}
+async function earn(){$('#v').innerHTML=`<div class="seg"><b data-s="task" class="${sub=='task'?'on':''}">Tasks</b><b data-s="rate" class="${sub=='rate'?'on':''}">Rate Apps</b></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;
+document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{sub=b.dataset.s;earn()});let J=[];
+try{const q=await D.collection('jobs').where('on','==',true).get();J=q.docs.map(d=>({id:d.id,...d.data()}))}catch(e){}if(!J.length)J=DEMO;
+const L=J.filter(j=>j.type==sub);$('#jl').innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.07}s"><div class="ib">${I(sub=='rate'?'star':'task')}</div><div class="x"><b>${j.title}</b><span class="pill">${R(j.reward)}</span> <span class="m">${sub=='rate'?'Rating wallet':'Main wallet'}</span></div><button class="btn s" data-i="${j.id}">Start</button></div>`).join('')||'<p class="m">No jobs right now.</p>';
+document.querySelectorAll('#jl button').forEach(b=>b.onclick=()=>modal(J.find(j=>j.id==b.dataset.i)))}
+function modal(j){let st=0;const m=document.createElement('div');m.className='md';const rate=j.type=='rate';
+m.innerHTML=`<div><h2>${j.title}</h2><p class="m">Reward ${R(j.reward)}. ${rate?'Install and use the app, then give your own honest rating and review.':'Complete the task and add proof.'}</p>
+${rate?`<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><textarea id="rv" rows="3" placeholder="Your review (min 15 characters)"></textarea>`:'<div style="height:10px"></div>'}
+<input id="pf" placeholder="Proof screenshot link"><button class="btn" id="sb">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
+m.querySelectorAll('.stars svg').forEach(s=>s.onclick=()=>{st=+s.dataset.i;m.querySelectorAll('.stars svg').forEach(x=>x.classList.toggle('on',+x.dataset.i<=st))});
+$('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=rate?$('#rv').value.trim():'',pf=$('#pf').value.trim();
+if(rate&&(!st||rv.length<15))return toast('Pick stars and write a real review');if(!pf)return toast('Add proof link');
+await D.collection('subs').add({uid:UID,name:U.name,jid:j.id,title:j.title,type:j.type,reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}}
+function team(){const link=location.origin+location.pathname+'?ref='+U.code;$('#v').innerHTML=`<div class="card hero"><span class="m">Your invite code</span><div class="big grad">${U.code}</div><span class="m">${U.refs} friends joined</span></div>
+<div class="row" style="margin-bottom:14px"><button class="btn" id="cp" style="display:flex;gap:8px;justify-content:center">${I('copy')} Copy link</button><button class="btn o" id="wa">WhatsApp</button></div>
+<div class="card"><h2 style="font-size:17px;margin-bottom:10px">Two ways to earn</h2>
+<div class="job" style="margin-bottom:10px"><div class="ib">${I('wallet')}</div><div class="x"><b>Direct commission</b><span class="m">${R(DIRECT)} to your Main wallet when a friend signs up</span></div></div>
+<div class="job"><div class="ib">${I('star')}</div><div class="x"><b>Daily rating commission</b><span class="m">${PCT}% of your friends' approved rating earnings each day, to your Rating wallet</span></div></div></div>`;
+$('#cp').onclick=()=>{navigator.clipboard.writeText(link);toast('Link copied')};$('#wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('Join EarnPeak and earn: '+link))}
+async function wallet(){$('#v').innerHTML=`<div class="row" style="margin-bottom:14px"><div class="wc"><span class="m">Main wallet</span><b>${R(U.wallet)}</b></div><div class="wc"><span class="m">Rating wallet</span><b style="color:var(--c3)">${R(U.rwallet)}</b></div></div>
+<div class="card"><h2 style="font-size:17px;margin-bottom:10px">Withdraw</h2><select id="ws"><option value="wallet">Main wallet</option><option value="rwallet">Rating wallet</option></select><input id="wa2" type="number" placeholder="Amount (min ${MINW})"><input id="ac" placeholder="JazzCash / Easypaisa number"><button class="btn" id="wd">Request withdraw</button></div>
+<div class="card"><h2 style="font-size:17px;margin-bottom:6px">History</h2><div id="th" class="m">Loading...</div></div>`;
+$('#wd').onclick=async()=>{const w=$('#ws').value,a=+$('#wa2').value,ac=$('#ac').value.trim();if(a<MINW||a>U[w]||!ac)return toast('Check amount and account');
+const b=D.batch();b.update(D.doc('users/'+UID),{[w]:FV.increment(-a)});b.set(D.collection('withdraws').doc(),{uid:UID,w,a,ac,status:'pending',at:FV.serverTimestamp()});
+b.set(D.collection('tx').doc(),{uid:UID,t:'Withdraw request',a:-a,at:FV.serverTimestamp()});await b.commit();toast('Request sent')};
+try{const q=await D.collection('tx').where('uid','==',UID).orderBy('at','desc').limit(25).get();$('#th').outerHTML=`<div>${q.docs.map(d=>{const x=d.data();return`<div class="tx"><span>${x.t}</span><b style="color:${x.a<0?'#ff6b8a':'var(--c3)'}">${x.a<0?'-':'+'}${R(Math.abs(x.a))}</b></div>`}).join('')||'<span class="m">No transactions yet</span>'}</div>`}catch(e){$('#th').textContent='Could not load (create the Firestore index from the console link)'}}
+async function admin(){$('#v').innerHTML='<div class="sk"></div>';const q=await D.collection('subs').where('status','==','pending').limit(30).get();
+$('#v').innerHTML=q.docs.map(d=>{const s=d.data();return`<div class="card"><b>${s.title}</b> <span class="pill">${R(s.reward)}</span><p class="m">${s.name} ${s.stars?'| '+s.stars+' stars':''}</p><p class="m">${s.review||''}</p><p class="m" style="word-break:break-all">${s.proof}</p>
+<div class="row" style="margin-top:8px"><button class="btn s" data-a="${d.id}">Approve</button><button class="btn o s" data-r="${d.id}">Reject</button></div></div>`}).join('')||'<p class="m">Nothing pending.</p>';
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await D.doc('subs/'+b.dataset.r).update({status:'rejected'});admin()});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const sd=q.docs.find(x=>x.id==b.dataset.a),s=sd.data(),f=s.type=='rate'?'rwallet':'wallet',at=FV.serverTimestamp(),bt=D.batch();
+bt.update(sd.ref,{status:'approved'});bt.update(D.doc('users/'+s.uid),{[f]:FV.increment(s.reward)});bt.set(D.collection('tx').doc(),{uid:s.uid,t:'Approved: '+s.title,a:s.reward,at});
+if(s.type=='rate'){const u=(await D.doc('users/'+s.uid).get()).data();if(u.refBy){const c=+(s.reward*PCT/100).toFixed(2);bt.update(D.doc('users/'+u.refBy),{rwallet:FV.increment(c)});bt.set(D.collection('tx').doc(),{uid:u.refBy,t:'Daily rating commission from '+u.name,a:c,at})}}
+await bt.commit();toast('Approved');admin()})}
+</script></body></html>
