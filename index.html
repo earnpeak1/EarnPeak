@@ -23,7 +23,7 @@ h1,h2{font-weight:800;letter-spacing:-.5px}.m{color:var(--m);font-size:13px}
 .grad{background:linear-gradient(90deg,#fff,#8cc4ff,#ffc928);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sh 5s linear infinite}
 @keyframes sh{to{background-position:200%}}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.lg svg{width:34px;height:34px;filter:drop-shadow(0 0 10px var(--c2))}
+.lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}.lg svg{width:40px;height:40px;filter:drop-shadow(0 0 10px var(--c2))}
 .btn{position:relative;overflow:hidden;border:0;border-radius:16px;padding:14px 18px;font:700 15px inherit;font-family:inherit;color:#fff;background:linear-gradient(110deg,#1e6bff,#2d9bff);background-size:200%;cursor:pointer;width:100%;transition:transform .15s}
 .btn:active{transform:scale(.96)}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);transform:translateX(-100%);animation:sw 3s infinite}
 @keyframes sw{to{transform:translateX(100%)}}
@@ -44,8 +44,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 
 .job .x{flex:1;min-width:0}.job .x b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-weight:800;color:var(--c3);font-size:14px}
 .nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;background:rgba(8,18,60,.85);backdrop-filter:blur(20px);border:1px solid var(--b);border-radius:26px;padding:6px;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 16px;border-radius:20px;font-size:11px;color:var(--m);cursor:pointer;transition:.3s}
-.nav a.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font-weight:700;transform:translateY(-4px)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 13px;border-radius:20px;font-size:11px;color:var(--m);cursor:pointer;transition:.3s}
+.nav a.on{color:#fff;font-weight:700}.nav a{position:relative;z-index:1}.nav .ind{position:absolute;top:6px;bottom:6px;border-radius:20px;background:linear-gradient(135deg,#1e6bff,#4db3ff);box-shadow:0 6px 20px rgba(30,107,255,.5);transition:left .45s cubic-bezier(.3,1.3,.5,1),width .45s;z-index:0}.nav a.on .ic,.sb nav a.on .ic{animation:bn .5s}@keyframes bn{40%{transform:scale(1.35) rotate(-10deg)}}
 .md{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:flex-end;animation:fi .3s}
 .md>div{background:#0a1440;width:100%;max-width:520px;margin:auto auto 0;border-radius:28px 28px 0 0;padding:22px 18px 30px;border:1px solid var(--b);animation:sl .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes sl{from{transform:translateY(100%)}}@keyframes fi{from{opacity:0}}
@@ -61,7 +61,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 
 .dl{margin-bottom:10px;cursor:default;color:var(--c2);font-weight:700;min-width:74px;justify-content:center}
 .cl{position:absolute;left:0;right:0;top:100%;z-index:6;background:#0a1440;border:1px solid var(--b);border-radius:14px;padding:8px;margin-top:4px;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:up .25s}.cl[hidden]{display:none}
 #cx2{max-height:200px;overflow:auto}.co{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;cursor:pointer}.co:hover{background:var(--g)}
-.gd{color:var(--c3)}.lg span{letter-spacing:-.5px}
+.gd{color:var(--c3)}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .sc{position:relative;overflow:hidden;border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;min-height:100px;border:1px solid rgba(255,255,255,.18);animation:up .5s backwards}
 .sc .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.2);flex:none}
@@ -74,7 +74,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--c2);box-shadow:0 0 0 
 .dt{border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 18px;background:rgba(0,0,40,.35)}.dt b{display:block}
 .sb{position:fixed;left:0;top:0;bottom:0;width:260px;padding:20px 16px;z-index:20;background:linear-gradient(180deg,#071348,#050b2a 60%,#08184f);border-right:1px solid var(--b);transform:translateX(-100%);transition:transform .3s;display:flex;flex-direction:column;gap:14px;overflow:auto}.sb.open{transform:none}
 .sb nav{display:flex;flex-direction:column;gap:6px}.sb nav a{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:16px;color:#cfd8ff;cursor:pointer;transition:.25s;font-weight:600}.sb nav a:hover{background:var(--g)}
-.sb nav a.on{background:linear-gradient(110deg,#1e6bff,#2d9bff);color:#fff;box-shadow:0 8px 24px rgba(30,107,255,.45)}
+.sb nav a.on{color:#fff}.sb nav a{position:relative;z-index:1}.sb nav{position:relative}#sl{display:flex;flex-direction:column;gap:6px}.sind{position:absolute;left:0;right:0;border-radius:16px;background:linear-gradient(110deg,#1e6bff,#2d9bff);box-shadow:0 8px 24px rgba(30,107,255,.45);transition:top .45s cubic-bezier(.3,1.3,.5,1),height .3s;z-index:0}
 .crown{margin-top:auto;text-align:center;border:1px solid rgba(255,201,40,.6);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}.crown .ic{width:30px;height:30px}
 .lo{color:#ff4d6d!important;border-color:rgba(255,77,109,.6)!important;display:flex;gap:10px;align-items:center;justify-content:center}
 .mn{padding:16px 16px 40px;max-width:1100px;margin:auto}.me{display:flex;gap:10px;align-items:center}.av2{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#1e6bff,#4db3ff);display:grid;place-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2be28a;margin-right:5px}
@@ -84,7 +84,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 .sk{height:70px;border-radius:20px;margin-bottom:12px;background:linear-gradient(90deg,var(--g),rgba(255,255,255,.12),var(--g));background-size:200%;animation:sh 1.2s linear infinite}
 </style></head><body>
 <div class="aur"><i></i><i></i><i></i></div>
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".6" stop-color="#00e0ff"/><stop offset="1" stop-color="#b6ff3b"/></linearGradient><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#5a2bd8"/></linearGradient></defs>
 <symbol id="i-logo" viewBox="0 0 48 48"><g fill="url(#gd2)" stroke="none"><rect x="4" y="30" width="7" height="14" rx="1.500"/><rect x="14" y="24" width="7" height="20" rx="1.500"/><rect x="24" y="17" width="7" height="27" rx="1.500"/></g><path d="M5 22l12-9 8 5 16-13M33 5h8v8" fill="none" stroke="url(#gd2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-bag" viewBox="0 0 160 120"><g stroke="none"><path d="M52 22l-8-16h36l-8 16c26 12 40 34 40 58 0 18-18 28-52 28S8 98 8 80c0-24 16-46 44-58z" fill="url(#pg)"/><rect x="44" y="20" width="44" height="8" rx="4" fill="url(#gd2)"/><text x="52" y="90" font-size="50" font-weight="800" fill="url(#gd2)" font-family="Arial">$</text><ellipse cx="126" cy="102" rx="26" ry="9" fill="url(#gd2)"/><ellipse cx="126" cy="92" rx="26" ry="9" fill="#ffd95a"/><ellipse cx="126" cy="82" rx="26" ry="9" fill="url(#gd2)"/></g></symbol>
@@ -110,7 +110,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com";const ADM=()=>U&&(U.email||"").toLowerCase()==ADMIN,E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,gated=false,ast="stats";
+let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,gated=false,ast="stats",FREE=3,PAY="",pI=null;
 firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
@@ -133,23 +133,23 @@ app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<span>Earn<b c
 <div class="seg"><b data-m="login" class="${mode=='login'?'on':''}">Login</b><b data-m="signup" class="${mode=='signup'?'on':''}">Sign up</b></div>
 <div class="card">${mode=='signup'?'<input id="n" placeholder="Username" maxlength="20" autocomplete="off">':''}<input id="e" type="email" placeholder="Email">${mode=='signup'?`<div style="display:flex;gap:8px"><div class="dl" id="dl"></div><input id="ph" type="tel" placeholder="Phone number"></div><div class="cp"><div class="cb" id="cb"></div><div class="cl" id="cl" hidden><input id="cs" placeholder="Search country"><div id="cx2"></div></div></div>`:''}<input id="p" type="password" placeholder="Password (6+)">
 ${mode=='signup'?`<input id="p2" type="password" placeholder="Confirm password"><input id="r" placeholder="Invite code (optional)" value="${ref.toUpperCase()}">`:''}
-<button class="btn" id="go">${mode=='login'?'Login':'Create account'}</button></div></div>`;
-if(mode=='signup')cpInit();document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+<button class="btn" id="go">${mode=='login'?'Login':'Create account'}</button>${mode=='login'?'<button class="btn o" id="fp" style="margin-top:8px">Forgot password</button>':''}</div></div>`;
+if(mode=='signup')cpInit();else $('#fp').onclick=()=>{const e=$('#e').value.trim();if(!e)return toast('Enter your email first');A.sendPasswordResetEmail(e).then(()=>toast('Reset link sent to your email')).catch(x=>toast(x.message.replace('Firebase: ','')))};document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
 $('#go').onclick=async()=>{const e=$('#e').value.trim(),p=$('#p').value;try{
 if(mode=='login')await A.signInWithEmailAndPassword(e,p);else{const n=$('#n').value.trim(),r=$('#r').value.trim().toUpperCase(),ph=$('#ph').value.replace(/\D/g,'').replace(/^0+/,''),p2=$('#p2').value;if(!/^\w{3,20}$/.test(n))return toast('Username: 3-20 letters, numbers or _');if(ph.length<7||ph.length>12)return toast('Enter a valid phone number');if(p.length<6)return toast('Password must be 6+ characters');if(p!==p2)return toast('Passwords do not match');
-const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code='EP'+u.slice(0,6).toUpperCase();let by=null;
+const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code=n.toUpperCase();let by=null;{const ex=await D.doc('codes/'+code).get();if(ex.exists){await c.user.delete();return toast('Username already taken, choose another')}}
 if(r){const c=await D.doc('codes/'+r).get();if(c.exists)by=c.data().uid}
 const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:0,status:e.toLowerCase()==ADMIN?'approved':'pending',paid:false,at});b.set(D.doc('codes/'+code),{uid:u});
 await b.commit();boom()}}catch(x){toast(x.message.replace('Firebase: ',''))}}}
 function gateV(){const m={pending:['Account under review','Please wait for admin approval. The app opens as soon as you are approved.'],rejected:['Account rejected','Your account was not approved.'],blocked:['Account blocked','Your account is blocked. Contact the admin.']}[U.status]||['Account under review','Please wait for admin approval.'];
 app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><div class="card" style="text-align:center"><h2>${m[0]}</h2><p class="m" style="margin:8px 0 14px">${m[1]}</p><button class="btn o" id="lo">Logout</button></div></div>`;$('#lo').onclick=()=>A.signOut()}
 A.onAuthStateChanged(async u=>{if(unsub)unsub();if(!u){UID=U=null;gated=false;return authView()}UID=u.uid;
-try{const c=await D.doc('settings/config').get();if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500}=c.data())}catch(e){}
+try{const c=await D.doc('settings/config').get();if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,free:FREE=3,pay:PAY=''}=c.data())}catch(e){}
 unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists)return;const first=!U,was=gated;U=s.data();gated=!(ADM()||U.status=='approved');if(gated)return gateV();if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
-function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet']];
-return`<div class="nav">${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
-function go(t,quiet){tab=t;const V={home,earn,team,wallet}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
-if(quiet)$('#v').style.animation='none';V();$('#lo').onclick=()=>A.signOut();document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
+function nav(){const t=[['home','home','Home'],['earn','task','Earn'],['team','team','Team'],['wallet','wallet','Wallet'],['vip','crown','VIP']];
+return`<div class="nav"><i class="ind" id="ind"></i>${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
+function go(t,quiet){tab=t;const V={home,earn,team,wallet,vip}[t];app.innerHTML=`<div class="wrap"><div class="top"><div class="lg">${I('logo')}<span>Earn<b class="gd">Peak</b></span></div><button class="btn o s" id="lo" style="display:flex;gap:6px;align-items:center">${I('out')}</button></div><div class="view" id="v"></div></div>${nav()}`;
+if(quiet)$('#v').style.animation='none';V();$('#lo').onclick=()=>A.signOut();document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t));slide()}
 function home(){const tot=U.wallet;$('#v').innerHTML=`<div class="bn"><div><h1>Welcome back, ${E(U.name.split(' ')[0])}!</h1><p style="color:#cfe0ff">Your balance</p><div class="gd" id="tb" style="font-size:36px;font-weight:800">Rs 0</div></div>${I('bag','bag')}</div><div id="an"></div><div class="gr" style="margin-bottom:14px"><div class="sc b"><div class="ico">${I('wallet')}</div><div><span>Main wallet</span><b>${R(U.wallet)}</b></div>${I('wallet','bg')}</div><div class="sc p"><div class="ico">${I('team')}</div><div><span>Invite code</span><b style="font-size:22px">${U.code}</b></div>${I('team','bg')}</div></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">How you earn</h2>
 ${[['task','Finish tasks','Rewards go to your Main wallet'],['star','Rate apps','Install, use and review honestly. Paid after review'],['team','Invite friends','Direct commission + daily % of their rating earnings']].map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib">${I(x[0])}</div><div class="x"><b>${x[1]}</b><span class="m">${x[2]}</span></div></div>`).join('')}</div>
@@ -166,7 +166,14 @@ ${rate?`<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i
 m.querySelectorAll('.stars svg').forEach(s=>s.onclick=()=>{st=+s.dataset.i;m.querySelectorAll('.stars svg').forEach(x=>x.classList.toggle('on',+x.dataset.i<=st))});
 $('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=rate?$('#rv').value.trim():'',pf=$('#pf').value.trim();
 if(rate&&(!st||rv.length<15))return toast('Pick stars and write a real review');if(!pf)return toast('Add proof link');
-await D.collection('subs').add({uid:UID,name:U.name,jid:j.id,title:j.title,type:j.type,reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}}
+const lim=U.plan&&U.exp>Date.now()?U.daily:FREE,day=new Date().toISOString().slice(0,10),dc=await D.collection('subs').where('uid','==',UID).where('day','==',day).get();if(dc.size>=lim)return toast('Daily limit reached ('+lim+'). Upgrade in VIP');await D.collection('subs').add({day,uid:UID,name:U.name,jid:j.id,title:j.title,type:j.type,reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}}
+function slide(){const a=$('.nav a.on'),i=$('#ind');if(!a||!i)return;const l=a.offsetLeft,w=a.offsetWidth;if(pI){i.style.transition='none';i.style.left=pI.l+'px';i.style.width=pI.w+'px';i.offsetWidth}i.style.transition='';i.style.left=l+'px';i.style.width=w+'px';pI={l,w}}
+async function vip(){const act=U.plan&&U.exp>Date.now();$('#v').innerHTML=`<div class="bn"><div><h1>Membership</h1><p style="color:#cfe0ff">${act?'Active: '+E(U.plan)+' until '+new Date(U.exp).toLocaleDateString():'Free plan: '+FREE+' tasks per day'}</p></div>${I('crown','bag')}</div><div id="pl"><div class="sk"></div></div>`;let P=[];
+try{P=(await D.collection('plans').orderBy('price').get()).docs.map(d=>({id:d.id,...d.data()}))}catch(e){}
+$('#pl').innerHTML=P.map((p,i)=>`<div class="card" style="animation:up .5s ${i*.08}s backwards"><div class="top" style="margin:0"><h2>${E(p.name)}</h2><span class="pill" style="font-size:18px">${R(p.price)}</span></div><p class="m" style="margin:6px 0 12px">${p.daily} tasks/day, +${p.bonus}% task rewards, ${p.days} days</p><button class="btn s" data-p="${p.id}">${act&&U.plan==p.name?'Renew':'Choose plan'}</button></div>`).join('')||'<p class="m">No plans yet.</p>';
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>buy(P.find(p=>p.id==b.dataset.p)))}
+function buy(p){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(p.name)} - ${R(p.price)}</h2><p class="m" style="white-space:pre-wrap;margin:8px 0 12px">Send ${R(p.price)} to:\n${E(PAY||'Ask the admin for payment details')}\nThen enter your transaction ID below.</p><input id="ti" placeholder="Transaction ID"><button class="btn" id="sb2">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
+$('#cx').onclick=()=>m.remove();$('#sb2').onclick=async()=>{const t=$('#ti').value.trim();if(t.length<4)return toast('Enter transaction ID');await D.collection('buys').add({uid:UID,name:U.name,pid:p.id,plan:p.name,price:p.price,daily:p.daily,bonus:p.bonus,days:p.days,tid:t,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Sent. Admin will activate your plan')}}
 function team(){const link=location.origin+location.pathname+'?ref='+U.code;$('#v').innerHTML=`<div class="card hero"><span class="m">Your invite code</span><div class="big grad">${U.code}</div><span class="m" id="fc">Friends joined</span></div>
 <div class="row" style="margin-bottom:14px"><button class="btn" id="cp" style="display:flex;gap:8px;justify-content:center">${I('copy')} Copy link</button><button class="btn o" id="wa">WhatsApp</button></div>
 <div class="card"><h2 style="font-size:17px;margin-bottom:10px">Two ways to earn</h2>
