@@ -189,6 +189,7 @@ body:has(.auth) .aur::after{display:none}
 <script>try{var h=localStorage.getItem('ep_snap');if(h)document.getElementById('app').innerHTML=h}catch(e){}</script>
 <script>setTimeout(function(){var s=document.getElementById('sl2');if(s)s.textContent='Slow network, still loading...'},6000);setTimeout(function(){var s=document.getElementById('sl2');if(s)s.innerHTML='Taking too long. <a href="" style="color:#ff2a1f;font-weight:700">Tap to reload</a>'},20000)</script><canvas id="cv"></canvas>
 <script src="firebase.js"></script>
+<script src="quiz.js"></script>
 <script>window.firebase||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"><\/script>')</script>
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
@@ -233,7 +234,7 @@ if(U.status&&U.status!='pending'){const m=U.status=='blocked'?['Account blocked'
 app.innerHTML=`<div class="auth view gp">${LGO()}<div class="card" style="text-align:center"><h2>${m[0]}</h2><p class="m" style="margin:8px 0 14px">${m[1]}</p><button class="btn o" id="lo">Logout</button></div></div>`;$('#lo').onclick=()=>A.signOut();return}
 ub=D.collection('buys').where('uid','==',UID).onSnapshot(q=>{const L=q.docs.map(d=>d.data()).sort((a,b)=>(b.at?b.at.seconds:9e9)-(a.at?a.at.seconds:9e9)),l=L[0],k=(l?l.status+(l.at?l.at.seconds:'x'):'-')+(window._rs?1:0);if(k===_gk&&$('.gp'))return;_gk=k;
 if(l&&l.status=='pending')verV(l);else if(l&&l.status=='rejected'&&!window._rs)rejV(l);else memV(!!(l&&l.status=='rejected'))})}
-function verV(b){app.innerHTML=`<div class="auth view gp">${LGO()}<div class="card vcard"><div class="pulse">${I('shield')}</div><h2>Payment under review</h2><p class="m" style="margin:6px 0 16px">Plan: <b>${E(b.plan)}</b> (${R(b.price)})</p>
+function verV(b){setTimeout(quizPop,800);app.innerHTML=`<div class="auth view gp">${LGO()}<div class="card vcard"><div class="pulse">${I('shield')}</div><h2>Payment under review</h2><p class="m" style="margin:6px 0 16px">Plan: <b>${E(b.plan)}</b> (${R(b.price)})</p>
 <div class="vsteps"><div class="vs done"><i><svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:3.5"><path d="M5 12l5 5 9-10"/></svg></i><span>Payment submitted</span></div><div class="vs act"><i></i><span>Admin is verifying</span></div><div class="vs"><i></i><span>Account opens</span></div></div>
 <p class="m" style="margin:16px 0">This usually takes a few minutes. Tap Refresh to check your status.</p><button class="btn" id="rf">Refresh status</button><button class="btn o" id="hp2" style="margin-top:8px">Contact support</button><a class="lol" id="lo">Logout</a></div></div>`;
 $('#lo').onclick=()=>A.signOut();$('#rf').onclick=function(){refGate(this)};$('#hp2').onclick=openHelp}
