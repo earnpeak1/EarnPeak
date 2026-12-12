@@ -111,7 +111,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:30}
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com",E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,ast="stats",deny=false,FREE=3,PAY="";
+let C2=0,C3=0,C4=0,DIRECT=20,PCT=10,SIGNUP=10,MINW=500,ast="stats",deny=false,FREE=3,PAY="";
 const FA=firebase.initializeApp(cfg,'admin'),A=FA.auth(),D=FA.firestore(),FV=firebase.firestore.FieldValue;D.settings({experimentalAutoDetectLongPolling:true,merge:true});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
@@ -124,7 +124,7 @@ function shell(){app.innerHTML=`<aside class="sb" id="sb">${LG}<nav id="sn"><i c
 $('#lo').onclick=()=>A.signOut();$('#mb').onclick=()=>$('#sb').classList.toggle('open');admin()}
 const tx=(b,uid,t,a)=>b.set(D.collection('tx').doc(),{uid,t,a,at:FV.serverTimestamp()}),av=h=>$('#av').innerHTML=h;
 async function setSt(id,u,st,m){const bt=D.batch(),d={status:st};
-if(st=='approved'&&!u.paid){d.paid=true;if(SIGNUP>0){d.rwallet=FV.increment(SIGNUP);tx(bt,'b_'+id,'Signup bonus',SIGNUP)}if(u.refBy&&DIRECT>0){bt.update(D.doc('users/'+u.refBy),{wallet:FV.increment(DIRECT)});tx(bt,u.refBy,'Referral commission: '+u.name,DIRECT)}}
+if(st=='approved'&&!u.paid){d.paid=true;if(SIGNUP>0){d.rwallet=FV.increment(SIGNUP);tx(bt,'b_'+id,'Signup bonus',SIGNUP)}let up=u.refBy;const seen=[id];for(const [i,amt] of [DIRECT,C2,C3,C4].entries()){if(!up||seen.includes(up))break;seen.push(up);const x=await D.doc('users/'+up).get();if(!x.exists)break;if(amt>0&&x.data().status!='blocked'){bt.update(x.ref,{wallet:FV.increment(amt)});tx(bt,up,'Level '+(i+1)+' commission: '+u.name,amt)}up=x.data().refBy}}
 bt.update(D.doc('users/'+id),d);await bt.commit();toast('Account '+st);if(m)m.remove();admin()}
 async function ued(id){const ref=D.doc('users/'+id),u=(await ref.get()).data();let up='';if(u.refBy){const x=await D.doc('users/'+u.refBy).get();up=x.exists?x.data().code:''}
 const m=document.createElement('div');m.className='md';m.innerHTML=`<div style="max-height:90vh;overflow:auto"><h2>${E(u.name)}</h2><p class="m">${E(u.email)} | ${E(u.phone)} | ${E(u.country)}<br>Code ${E(u.code)} | ${E(u.status)}</p>
@@ -168,8 +168,8 @@ $('#n6').onclick=async()=>{const v=i=>+$('#n'+i).value,nm=$('#n1').value.trim();
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{await D.doc('plans/'+b.dataset.x).delete();admin()});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{await D.doc('buys/'+b.dataset.n).update({status:'rejected'});admin()});
 document.querySelectorAll('[data-y]').forEach(b=>b.onclick=async()=>{const d=bq.docs.find(x=>x.id==b.dataset.y),p=d.data(),bt=D.batch(),us=(await D.doc('users/'+p.uid).get()).data();bt.update(d.ref,{status:'approved'});bt.update(D.doc('users/'+p.uid),{plan:p.plan,daily:p.daily,bonus:p.bonus,exp:Date.now()+p.days*864e5});await bt.commit();if(us.status!='approved')return setSt(p.uid,us,'approved');toast('Plan activated');admin()})},
-set:()=>{av(`<div class="card">${[['direct','Direct referral commission (Rs)',DIRECT],['pct','Daily rating commission (%)',PCT],['signup','Signup bonus to backend wallet (Rs)',SIGNUP],['minw','Minimum withdraw (Rs)',MINW],['free','Free plan tasks per day',FREE]].map(x=>`<span class="m">${x[1]}</span><input id="c_${x[0]}" type="number" value="${x[2]}">`).join('')}<span class="m">Payment name and number shown to users (e.g. JazzCash, Ali Khan, 03xx...)</span><textarea id="c_pay" rows="2">${E(PAY)}</textarea><button class="btn" id="cs2">Save settings</button></div>`);
-$('#cs2').onclick=async()=>{const c={};['direct','pct','signup','minw','free'].forEach(k=>c[k]=+$('#c_'+k).value||0);c.pay=$('#c_pay').value.trim();await D.doc('settings/config').set(c);({direct:DIRECT,pct:PCT,signup:SIGNUP,minw:MINW,free:FREE,pay:PAY}=c);toast('Saved')}}};
+set:()=>{av(`<div class="card">${[['direct','Level 1 (direct) commission (Rs)',DIRECT],['c2','Level 2 commission (Rs)',C2],['c3','Level 3 commission (Rs)',C3],['c4','Level 4 commission (Rs)',C4],['pct','Daily rating commission (%)',PCT],['signup','Signup bonus to backend wallet (Rs)',SIGNUP],['minw','Minimum withdraw (Rs)',MINW],['free','Free plan tasks per day',FREE]].map(x=>`<span class="m">${x[1]}</span><input id="c_${x[0]}" type="number" value="${x[2]}">`).join('')}<span class="m">Payment name and number shown to users (e.g. JazzCash, Ali Khan, 03xx...)</span><textarea id="c_pay" rows="2">${E(PAY)}</textarea><button class="btn" id="cs2">Save settings</button></div>`);
+$('#cs2').onclick=async()=>{const c={};['direct','c2','c3','c4','pct','signup','minw','free'].forEach(k=>c[k]=+$('#c_'+k).value||0);c.pay=$('#c_pay').value.trim();await D.doc('settings/config').set(c);({c2:C2,c3:C3,c4:C4,direct:DIRECT,pct:PCT,signup:SIGNUP,minw:MINW,free:FREE,pay:PAY}=c);toast('Saved')}}};
 const LV=[['Starter',0],['Bronze',5],['Silver',10],['Gold',20],['Platinum',35],['Diamond',50],['Master',75],['Elite',100],['Champion',150],['Legend',200]].map(x=>({name:x[0],need:x[1]}));
 async function lvAdmin(){const d=await D.doc('settings/levels').get(),L=d.exists&&d.data().list||LV;
 av(`<div class="card"><h2>Levels</h2><p class="m">Har level ka rank name aur zaroori approved referrals</p>${L.map((l,i)=>`<span class="m">Level ${i+1}</span><div class="row"><input id="ln${i}" value="${E(l.name)}"><input id="lq${i}" type="number" min="0" value="${l.need}"></div>`).join('')}<button class="btn" id="lsv">Save levels</button></div>`);
@@ -180,6 +180,6 @@ $('#v').innerHTML=`<div class="bn"><div><h1>Welcome Back,<br><span class="rd big
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ast=b.dataset.k;admin()});try{await (ast=='lvl'?lvAdmin:AV[ast])()}catch(e){av('<p class="m">Error: '+E(e.message)+'</p>')}}
 A.onAuthStateChanged(async u=>{if(!u){const d=deny;deny=false;return loginV(d?'This account is not an admin':'')}
 if((u.email||'').toLowerCase()!=ADMIN){deny=true;return A.signOut()}
-D.doc('settings/config').get().then(c=>{if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,free:FREE=3,pay:PAY=''}=c.data())}).catch(()=>{});
+D.doc('settings/config').get().then(c=>{if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,free:FREE=3,pay:PAY='',c2:C2=0,c3:C3=0,c4:C4=0}=c.data())}).catch(()=>{});
 shell()});
 </script></body></html>
