@@ -219,12 +219,13 @@ app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<div><span>Ear
 <div class="card">${mode=='signup'?'<input id="n" placeholder="Username" maxlength="20" autocomplete="off">':''}<input id="e" type="email" placeholder="Email">${mode=='signup'?`<div style="display:flex;gap:8px"><div class="dl" id="dl"></div><input id="ph" type="tel" placeholder="Phone number"></div><div class="cp"><div class="cb" id="cb"></div><div class="cl" id="cl" hidden><input id="cs" placeholder="Search country"><div id="cx2"></div></div></div>`:''}<input id="p" type="password" placeholder="Password (6+)">
 ${mode=='signup'?`<input id="p2" type="password" placeholder="Confirm password"><input id="r" placeholder="Invite code (optional)" value="${ref.toUpperCase()}">`:''}
 <button class="btn" id="go">${mode=='login'?'Login':'Create account'}</button>${mode=='login'?'<button class="btn o" id="fp" style="margin-top:8px">Forgot password</button>':''}</div></div>`;
-if(mode=='signup')cpInit();else $('#fp').onclick=()=>{const e=$('#e').value.trim();if(!e)return toast('Enter your email first');A.sendPasswordResetEmail(e).then(()=>toast('Reset link sent to your email')).catch(x=>toast(x.message.replace('Firebase: ','')))};document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
+if(mode=='signup'){cpInit();window.pfUp&&pfUp()}else $('#fp').onclick=()=>{const e=$('#e').value.trim();if(!e)return toast('Enter your email first');A.sendPasswordResetEmail(e).then(()=>toast('Reset link sent to your email')).catch(x=>toast(x.message.replace('Firebase: ','')))};document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
 $('#go').onclick=async()=>{const e=$('#e').value.trim(),p=$('#p').value;try{
 if(mode=='login')await A.signInWithEmailAndPassword(e,p);else{const n=$('#n').value.trim(),r=$('#r').value.trim().toUpperCase(),ph=$('#ph').value.replace(/\D/g,'').replace(/^0+/,''),p2=$('#p2').value;if(!/^\w{3,20}$/.test(n))return toast('Username: 3-20 letters, numbers or _');if(ph.length<7||ph.length>12)return toast('Enter a valid phone number');if(p.length<6)return toast('Password must be 6+ characters');if(p!==p2)return toast('Passwords do not match');
+if(!window.sPhoto)return toast('Profile picture upload karna lazmi hai');
 const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code=n.toUpperCase();let by=null;{const ex=await D.doc('codes/'+code).get();if(ex.exists){await c.user.delete();return toast('Username already taken, choose another')}}
 if(r){const c=await D.doc('codes/'+r).get();if(c.exists)by=c.data().uid}
-const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:0,status:e.toLowerCase()==ADMIN?'approved':'pending',paid:false,at});b.set(D.doc('codes/'+code),{uid:u});
+const b=D.batch(),at=FV.serverTimestamp();b.set(D.doc('users/'+u),{name:n,email:e,phone:'+'+CC[2]+ph,country:CC[1],cc:CC[0],code,refBy:by,wallet:0,rwallet:0,status:e.toLowerCase()==ADMIN?'approved':'pending',paid:false,photo:sPhoto,at});b.set(D.doc('codes/'+code),{uid:u});
 try{await b.commit()}catch(er){await c.user.delete().catch(()=>{});throw er}history.replaceState(null,'',location.pathname);boom()}}catch(x){toast(x.message.replace('Firebase: ',''))}}}
 let ub=null,selP=null;const LGO=()=>`<div class="lg" style="justify-content:center;margin-bottom:14px">${I('logo')}<div><span>Earn<b class="gd">Peak</b></span><small>Earn • Grow • Win</small></div></div>`;
 let _gk='';
@@ -361,4 +362,5 @@ function glass(){const p=$('#p');if(!p||p.dataset.g)return;p.dataset.g=1;if(!$('
 addEventListener('click',()=>{if(U&&!gated)arm()},true);
 const _g=go;go=function(t,q){if(t!==tab&&!_p&&U&&!gated){arm();history.pushState({t},'')}return _g(t,q)};
 addEventListener('popstate',e=>{const md=document.querySelector('.md');if(md){md.remove();history.pushState({t:tab},'');return}if(!U||gated)return;const s=e.state;if(s&&s.t){_p=1;go(s.t);_p=0}else if(s&&s.b){if(Date.now()<_x){history.back();return}_x=Date.now()+2000;toast('Press back again to exit');history.pushState({t:tab},'')}})}
-</script></body></html>
+</script>
+<script src="team.js"></script></body></html>

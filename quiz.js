@@ -51,21 +51,26 @@ const QZ=`قرآن مجید کس زبان میں نازل ہوا؟|عربی|ار
 function quizPop(){
 if(!U||U.status!='pending'||U.quiz||document.querySelector('.qz'))return;
 const ref=D.doc('users/'+UID),[q,right,...wrong]=QZ[Math.random()*QZ.length|0];
-const opts=[right,...wrong].sort(()=>Math.random()-.5),m=document.createElement('div');
-m.className='qz';m.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.65);display:grid;place-items:center;padding:18px';
-const box=h=>{m.innerHTML=`<div class="card" style="width:100%;max-width:380px;margin:0;text-align:center;background:#fff;color:#1a1a1d">${h}</div>`};
-const end=(t,s)=>{box(`<h2>${t}</h2><p style="margin:10px 0 16px">${s}</p><button class="btn" id="qx">OK</button>`);m.querySelector('#qx').onclick=()=>m.remove()};
-box('<h2>Rs 30 jeetne ka mauqa 🎁</h2><p style="margin:10px 0 16px">Ek sawal, 15 second. Sirf ek hi baar.</p><button class="btn" id="qs">Start</button>');
+const opts=[right,...wrong].sort(()=>Math.random()-.5),m=document.createElement('div');m.className='qz';
+m.innerHTML=`<style>.qz{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:18px;background:rgba(10,0,0,.75);backdrop-filter:blur(6px)}
+.qb{width:100%;max-width:380px;max-height:92vh;overflow:auto;border-radius:26px;background:#fff;color:#1a1a1d;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:qin .35s ease-out}@keyframes qin{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.qh{padding:18px;color:#fff;background:linear-gradient(135deg,#e3101a,#6a0006);font-weight:700}.qc{padding:18px}
+.qt{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center}.qt b{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;color:#c40000}
+.qc h2{font-size:20px;line-height:2;margin-bottom:8px}.qo{display:flex;direction:rtl;align-items:center;gap:12px;width:100%;margin-top:9px;padding:12px 14px;border:1.5px solid #e8d5d5;border-radius:14px;background:#fff;color:#1a1a1d;font:600 16px inherit;text-align:right}.qo i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffe3e3;color:#c40000;display:grid;place-items:center;font-size:13px}.qo.y{border-color:#16a34a;background:#e8f9ee}.qo.n{border-color:#dc2626;background:#fdeaea}</style><div class="qb"></div>`;
+const box=h=>{m.querySelector('.qb').innerHTML=`<div class="qh">EarnPeak Reward Quiz</div><div class="qc">${h}</div>`};
+const end=(ic,t,s)=>{box(`<div style="font-size:56px">${ic}</div><h2>${t}</h2><p style="margin:4px 0 16px">${s}</p><button class="btn" id="qx">Continue</button>`);m.querySelector('#qx').onclick=()=>m.remove()};
 document.body.appendChild(m);
+box('<div style="font-size:56px">🎁</div><h2>Rs 30 jeetne ka mauqa</h2><p style="margin:4px 0 16px">1 sawal • 15 second • sirf ek baar</p><button class="btn" id="qs">Start quiz</button>');
 m.querySelector('#qs').onclick=async e=>{e.target.disabled=true;
-try{await ref.update({quiz:'open',qat:FV.serverTimestamp()});U.quiz='open'}catch(x){return end('Masla aa gaya','Sawal shuru nahi ho saka. Baad mein try karein.')}
-box(`<b id="qt" style="font-size:30px;color:#e3101a">15</b><h2 dir="rtl" style="margin:8px 0 14px;font-size:20px;line-height:1.9">${q}</h2>${opts.map((o,i)=>`<button class="btn o" dir="rtl" data-i="${i}" style="margin-top:8px">${o}</button>`).join('')}`);
+try{await ref.update({quiz:'open',qat:FV.serverTimestamp()});U.quiz='open'}catch(x){return end('⚠️','Masla aa gaya','Sawal shuru nahi ho saka.')}
+box(`<div class="qt"><b>15</b></div><h2 dir="rtl">${q}</h2>${opts.map((o,i)=>`<button class="qo" data-i="${i}"><i>${'ABCD'[i]}</i>${o}</button>`).join('')}`);
 const stop=Date.now()+15000;let done=false;
-const finish=async pick=>{if(done)return;done=true;clearInterval(iv);
-if(pick!==right){ref.update({quiz:'lost'}).catch(()=>{});return end('Bad luck 😔',pick===null?'Waqt khatam ho gaya.':'Jawab ghalat tha.')}
-box('<p>Check ho raha hai...</p>');
-try{const b=D.batch();b.update(ref,{quiz:'won',wallet:FV.increment(30)});b.set(D.doc('tx/quiz_'+UID),{uid:UID,t:'Quiz reward',a:30,at:FV.serverTimestamp()});await b.commit();end('Mubarak ho! ✅','Aapke account mein Rs 30 add kar diye gaye hain.')}
-catch(x){end('Masla aa gaya','Rs 30 add nahi ho sake. Support se rabta karein.')}};
-const iv=setInterval(()=>{const s=Math.ceil((stop-Date.now())/1000),t=m.querySelector('#qt');if(t)t.textContent=Math.max(0,s);if(s<=0)finish(null)},250);
-m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>finish(opts[b.dataset.i]))};
+const finish=async(pick,btn)=>{if(done)return;done=true;clearInterval(iv);const win=pick===right;
+if(btn){btn.classList.add(win?'y':'n');await new Promise(r=>setTimeout(r,900))}
+if(!win){ref.update({quiz:'lost'}).catch(()=>{});return end('😔','Bad luck',pick===null?'Waqt khatam ho gaya.':'Jawab ghalat tha.')}
+try{const b=D.batch();b.update(ref,{quiz:'won',wallet:FV.increment(30)});b.set(D.doc('tx/quiz_'+UID),{uid:UID,t:'Quiz reward',a:30,at:FV.serverTimestamp()});await b.commit();end('🎉','Mubarak ho!','Aapke wallet mein <b>Rs 30</b> add ho gaye hain.')}
+catch(x){end('⚠️','Masla aa gaya','Rs 30 add nahi ho sake. Support se rabta karein.')}};
+const tick=()=>{const left=Math.max(0,stop-Date.now()),c=m.querySelector('.qt');if(c){c.style.background=`conic-gradient(#e3101a ${left/150}%,#f3dada 0)`;c.firstChild.textContent=Math.ceil(left/1000)}if(!left)finish(null)};
+const iv=setInterval(tick,200);tick();
+m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>finish(opts[b.dataset.i],b))};
 }

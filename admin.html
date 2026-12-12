@@ -258,4 +258,5 @@ function glass(){const p=$('#p');if(!p||p.dataset.g)return;p.dataset.g=1;if(!$('
 addEventListener('click',()=>{if(A.currentUser)arm()},true);
 const _a=admin;admin=function(){if(ast!==_l&&!_p){arm();history.pushState({k:ast},'')}_l=ast;return _a()};
 addEventListener('popstate',e=>{const md=document.querySelector('.md');if(md){md.remove();history.pushState({k:ast},'');return}if(!A.currentUser)return;const s=e.state;if(s&&s.k){_p=1;ast=s.k;admin();_p=0}else if(s&&s.b){if(Date.now()<_x){history.back();return}_x=Date.now()+2000;toast('Press back again to exit');history.pushState({k:ast},'')}})}
-</script></body></html>
+</script>
+<script src="teamsync.js"></script></body></html>
