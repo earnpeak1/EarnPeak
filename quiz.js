@@ -52,11 +52,11 @@ function quizPop(){
 if(!U||U.status!='pending'||U.quiz||document.querySelector('.qz'))return;
 const ref=D.doc('users/'+UID),[q,right,...wrong]=QZ[Math.random()*QZ.length|0];
 const opts=[right,...wrong].sort(()=>Math.random()-.5),m=document.createElement('div');m.className='qz';
-m.innerHTML=`<style>.qz{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:18px;background:rgba(10,0,0,.75);backdrop-filter:blur(6px)}
+m.innerHTML=`<style>.qz{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:18px;background:rgba(4,0,10,.75);backdrop-filter:blur(6px)}
 .qb{width:100%;max-width:380px;max-height:92vh;overflow:auto;border-radius:26px;background:#fff;color:#1a1a1d;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:qin .35s ease-out}@keyframes qin{from{opacity:0;transform:translateY(30px) scale(.95)}}
-.qh{padding:18px;color:#fff;background:linear-gradient(135deg,#e3101a,#6a0006);font-weight:700}.qc{padding:18px}
-.qt{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center}.qt b{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;color:#c40000}
-.qc h2{font-size:20px;line-height:2;margin-bottom:8px}.qo{display:flex;direction:rtl;align-items:center;gap:12px;width:100%;margin-top:9px;padding:12px 14px;border:1.5px solid #e8d5d5;border-radius:14px;background:#fff;color:#1a1a1d;font:600 16px inherit;text-align:right}.qo i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#ffe3e3;color:#c40000;display:grid;place-items:center;font-size:13px}.qo.y{border-color:#16a34a;background:#e8f9ee}.qo.n{border-color:#dc2626;background:#fdeaea}</style><div class="qb"></div>`;
+.qh{padding:18px;color:#fff;background:linear-gradient(135deg,#6617cd,#2e0466);font-weight:700}.qc{padding:18px}
+.qt{width:74px;height:74px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center}.qt b{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;color:#5107b1}
+.qc h2{font-size:20px;line-height:2;margin-bottom:8px}.qo{display:flex;direction:rtl;align-items:center;gap:12px;width:100%;margin-top:9px;padding:12px 14px;border:1.5px solid #ddd6e7;border-radius:14px;background:#fff;color:#1a1a1d;font:600 16px inherit;text-align:right}.qo i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#efe4fe;color:#5107b1;display:grid;place-items:center;font-size:13px}.qo.y{border-color:#16a34a;background:#e8f9ee}.qo.n{border-color:#dc2626;background:#fdeaea}</style><div class="qb"></div>`;
 const box=h=>{m.querySelector('.qb').innerHTML=`<div class="qh">EarnPeak Reward Quiz</div><div class="qc">${h}</div>`};
 const end=(ic,t,s)=>{box(`<div style="font-size:56px">${ic}</div><h2>${t}</h2><p style="margin:4px 0 16px">${s}</p><button class="btn" id="qx">Continue</button>`);m.querySelector('#qx').onclick=()=>m.remove()};
 document.body.appendChild(m);
@@ -70,7 +70,7 @@ if(btn){btn.classList.add(win?'y':'n');await new Promise(r=>setTimeout(r,900))}
 if(!win){ref.update({quiz:'lost'}).catch(()=>{});return end('<svg class="sv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16c2-2 6-2 8 0M9 9v.1M15 9v.1"/></svg>','Bad luck',pick===null?'Waqt khatam ho gaya.':'Jawab ghalat tha.')}
 try{const b=D.batch();b.update(ref,{quiz:'won',wallet:FV.increment(30)});b.set(D.doc('tx/quiz_'+UID),{uid:UID,t:'Quiz reward',a:30,at:FV.serverTimestamp()});await b.commit();end('<svg class="sv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>','Mubarak ho!','Aapke wallet mein <b>Rs 30</b> add ho gaye hain.')}
 catch(x){end('<svg class="sv" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17v.1"/></svg>','Masla aa gaya','Rs 30 add nahi ho sake. Support se rabta karein.')}};
-const tick=()=>{const left=Math.max(0,stop-Date.now()),c=m.querySelector('.qt');if(c){c.style.background=`conic-gradient(#e3101a ${left/150}%,#f3dada 0)`;c.firstChild.textContent=Math.ceil(left/1000)}if(!left)finish(null)};
+const tick=()=>{const left=Math.max(0,stop-Date.now()),c=m.querySelector('.qt');if(c){c.style.background=`conic-gradient(#6617cd ${left/150}%,#e5dbf2 0)`;c.firstChild.textContent=Math.ceil(left/1000)}if(!left)finish(null)};
 const iv=setInterval(tick,200);tick();
 m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>finish(opts[b.dataset.i],b))};
 }
