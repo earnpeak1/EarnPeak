@@ -276,32 +276,6 @@ async function backendRequest(path, options = {}) {
 
   return data;
 }
-
-// ADMIN BACKEND CONNECTION TEST
-A.onAuthStateChanged(async user => {
-  if (!user) return;
-
-  if ((user.email || "").toLowerCase() !== ADMIN.toLowerCase()) {
-    return;
-  }
-
-  try {
-    await user.reload();
-    if (!user.emailVerified) {
-      await user.sendEmailVerification();
-      toast("Verification email sent. Check Inbox and Spam, tap the link, then refresh.");
-      return;
-    }
-    await user.getIdToken(true);
-    const result = await backendRequest("/admin/config");
-
-    console.log("EarnPeak Backend Connected:", result);
-    toast("Admin backend connected successfully");
-  } catch (error) {
-    console.error("Backend Error:", error);
-    toast("Backend: " + error.message);
-  }
-});
 D.settings({experimentalAutoDetectLongPolling:true,merge:true});D.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
