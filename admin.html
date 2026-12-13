@@ -116,7 +116,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--r1);background:#fff}o
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com",E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let C2=0,C3=0,C4=0,DIRECT=20,B1=0,B2=0,B3=0,B4=0,PCT=10,SIGNUP=10,STARTIERS="6,4,3,2",STARRESET=true,MINW=500,M1=500,M2=500,M3=1500,RATE=300,ast="stats",deny=false,FREE=3,PAY="";
-const FA=firebase.initializeApp(cfg,'admin'),A=FA.auth(),D=FA.firestore(),FV=firebase.firestore.FieldValue;D.settings({merge:true});
+const FA=firebase.initializeApp(cfg,'admin'),A=FA.auth(),D=FA.firestore(),FV=firebase.firestore.FieldValue;D.settings({merge:true,experimentalAutoDetectLongPolling:true});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
 let _tt;function toast(m){clearTimeout(_tt);let t=$('.tg');if(!t){t=document.createElement('div');t.className='tg';document.body.appendChild(t)}t.textContent=m;_tt=setTimeout(()=>t.remove(),2200)}

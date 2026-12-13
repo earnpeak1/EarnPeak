@@ -34,7 +34,10 @@ AV.be = async () => {
 ${check('bp', 'Payouts paused', cfg.payoutsPaused)}${check('bm', 'Maintenance mode', cfg.maintenance)}
 <span class="m">Announcement</span><textarea id="ba2" rows="3">${E(cfg.announcement || '')}</textarea><button class="btn" id="bs">Save</button></div>`);
   document.getElementById('bs').onclick = async e => {
-    e.target.disabled = true;
+    const btn = e.target, label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Saving...';
+    toast('Saving...');
+    const slow = setTimeout(() => toast('Slow connection, still saving...'), 8000);
     const v = {
       payoutsPaused: document.getElementById('bp').checked,
       maintenance: document.getElementById('bm').checked,
@@ -46,6 +49,7 @@ ${check('bp', 'Payouts paused', cfg.payoutsPaused)}${check('bm', 'Maintenance mo
     } catch (x) {
       toast('Not saved: ' + x.message);
     }
-    e.target.disabled = false;
+    clearTimeout(slow);
+    btn.disabled = false; btn.textContent = label;
   };
 };
