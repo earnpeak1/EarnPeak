@@ -162,7 +162,7 @@ if(st=='approved'&&!u.paid){
 bt.update(D.doc('users/'+id),d);await bt.commit();toast('Account '+st);if(m)m.remove();loadTab(ast)}
 
 async function ued(id){const ref=D.doc('users/'+id),u=(await ref.get()).data();let up='';if(u.refBy){const x=await D.doc('users/'+u.refBy).get();up=x.exists?x.data().code:''}
-const m=document.createElement('div');m.className='md';const bl=u.status=='blocked';
+document.querySelectorAll('.md.ued').forEach(x=>x.remove());const m=document.createElement('div');m.className='md ued';const bl=u.status=='blocked';
 m.innerHTML=`<div><div class="phd"><div class="pav">${E((u.name||'?')[0].toUpperCase())}</div><div><h2 style="font-size:17px">${E(u.name)}</h2><span class="m">${E(u.email)}<br>${E(u.phone)} | Code ${E(u.code)}</span></div><span class="chip ${E(u.status)}">${E(u.status)}</span></div>
 <div class="row" style="margin:10px 0 6px"><div class="wc"><span class="m">Main wallet</span><b>${R(u.wallet)}</b></div><div class="wc"><span class="m">Backend wallet</span><b>${R(u.rwallet)}</b></div></div>
 <p class="m">Logo Quiz step: <b>#${(u.rstep||0)+1}</b> (${E((STARTIERS.split(',')[Math.min(u.rstep||0,STARTIERS.split(',').length-1)]||'0').trim())}% of backend) | Last claim: <b>${E(u.rd||'never')}</b></p><div class="row" style="margin:8px 0"><input id="bsv" type="number" min="0" placeholder="Set backend balance (exact)"><button class="btn o s" id="bsb">Set backend</button></div><button class="btn o s" id="rsb" style="width:100%;margin-bottom:6px">Reset step to 1st (6%)</button>
