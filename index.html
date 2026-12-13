@@ -434,24 +434,46 @@ const show=()=>{cb.innerHTML=`${fl(CC)}<span style="flex:1">${CC[1]}</span><span
 const list=q=>{cx.innerHTML=CT.filter(c=>c[1].toLowerCase().includes(q.toLowerCase())).map(c=>`<div class="co" data-c="${c[0]}">${fl(c)}<span style="flex:1">${c[1]}</span><span class="m">+${c[2]}</span></div>`).join('')};
 show();list('');cb.onclick=()=>{cl.hidden=!cl.hidden;if(!cl.hidden)cs.focus()};cs.oninput=()=>list(cs.value);
 cx.onclick=e=>{const d=e.target.closest('.co');if(!d)return;CC=CT.find(c=>c[0]==d.dataset.c);cl.hidden=true;show()}}
-function ghost(el,txt){const r=el.getBoundingClientRect(),g=document.createElement('div');g.textContent=txt;g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;box-sizing:border-box;z-index:99;pointer-events:none;background:#fff;color:#3b0f8c;border:2px solid #7c3aed;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;padding:0 10px;font-weight:600`;document.body.appendChild(g);return g}
 const wait=m=>new Promise(r=>setTimeout(r,m));
-async function dropAll(){const E1=$('#e'),P=$('#p');if(!E1||!P)return;const all=[];
-const drop=(box,chars,start)=>{const r=box.getBoundingClientRect();box.style.color='transparent';
-const flap=document.createElement('i');flap.style.cssText=`position:fixed;left:${r.left+6}px;top:${r.bottom-3}px;width:${r.width-12}px;height:4px;background:#7c3aed;border-radius:4px;transform-origin:left center;z-index:99;pointer-events:none`;document.body.appendChild(flap);all.push(flap);
-flap.animate([{transform:'rotate(0)'},{transform:'rotate(24deg)',offset:.2},{transform:'rotate(18deg)',offset:.3},{transform:'rotate(22deg)',offset:.85},{transform:'rotate(0)'}],{duration:1700,delay:start,fill:'both'});
-chars.forEach((c,i)=>{const x=document.createElement('span');x.textContent=c;x.style.cssText=`position:fixed;left:${r.left+16+i*Math.min(11,(r.width-32)/chars.length)}px;top:${r.top+r.height/2-11}px;font:700 16px/22px system-ui;color:#4c1d95;z-index:99;pointer-events:none`;document.body.appendChild(x);all.push(x);
-x.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*40-10}px,${innerHeight-r.top}px) rotate(${Math.random()*360-180}deg)`,opacity:.3}],{duration:850,delay:start+200+i*35,easing:'cubic-bezier(.5,0,1,.6)',fill:'forwards'});note(500-i*12,.08,(start+200+i*35)/1000,.08)})};
-drop(P,Array(Math.min(P.value.length,18)).fill('●'),0);drop(E1,[...E1.value].slice(0,28),450);
-await wait(2400);all.forEach(x=>x.remove());P.value='';E1.style.color=P.style.color=''}
-async function collide(){const E1=$('#e'),P=$('#p');if(!E1||!P)return;const a=ghost(E1,E1.value),b=ghost(P,'●'.repeat(Math.min(P.value.length,14)));E1.style.visibility=P.style.visibility='hidden';
-const fly=(g,side)=>{const r=g.getBoundingClientRect(),dx=innerWidth/2-(r.left+r.width/2),dy=innerHeight*.16-r.top,w=r.width*.22;
-return g.animate([{transform:'none'},{transform:`translate(${side*innerWidth*.28}px,${dy}px) scale(.55) rotate(${side*12}deg)`,offset:.55},{transform:`translate(${side*innerWidth*.34}px,${dy}px) scale(.5) rotate(${side*16}deg)`,offset:.7},{transform:`translate(${dx+side*w}px,${dy}px) scale(.45)`}],{duration:1100,easing:'ease-in',fill:'forwards'}).finished};
-await Promise.all([fly(a,-1),fly(b,1)]);[262,392,784,1047].forEach((f,i)=>note(f,.45,i*.04,.2));
-const y=a.getBoundingClientRect().top+a.offsetHeight*.22;
-for(let i=0;i<16;i++){const d=document.createElement('i'),t=i/16*6.283;d.style.cssText=`position:fixed;left:${innerWidth/2}px;top:${y}px;width:9px;height:9px;border-radius:50%;background:${i%2?'#7c3aed':'#fbbf24'};z-index:100;pointer-events:none`;document.body.appendChild(d);d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(t)*110}px,${Math.sin(t)*110}px) scale(.2)`,opacity:0}],{duration:600,fill:'forwards'}).finished.then(()=>d.remove())}
-[a,b].forEach((g,i)=>g.animate([{opacity:1},{opacity:0,translate:`${i?60:-60}px 0`}],{duration:400,fill:'forwards'}));
-await wait(650);a.remove();b.remove()}
+const ico=(d,z=18)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+function el(css,html,par){const d=document.createElement('div');d.style.cssText=css;d.innerHTML=html||'';(par||document.body).appendChild(d);return d}
+const tf=(x,y,r=0,z=1)=>`translate(${x}px,${y}px) rotate(${r}deg) scale(${z})`;
+const run=(n,k,d,o={})=>n.animate(k,{duration:d,fill:'forwards',easing:'cubic-bezier(.3,.8,.3,1)',...o}).finished;
+async function duel(ok){const E1=$('#e'),P=$('#p');if(!E1||!P)return;document.activeElement&&document.activeElement.blur();
+const W=innerWidth,cw=Math.min(160,W*.43),ch=92,my=innerHeight*.36,cx=W/2-cw/2;
+const bg=el('position:fixed;inset:0;z-index:98;background:rgba(18,6,46,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;overflow:hidden');run(bg,[{opacity:0},{opacity:1}],350);
+const make=(inp,label,val,d)=>{const r=inp.getBoundingClientRect();
+const hole=el(`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:99;border-radius:14px;background:linear-gradient(#12032e,#4c1d95);box-shadow:inset 0 6px 14px #000a,0 0 18px #a78bfa;perspective:500px`);
+const lid=el('position:absolute;inset:0;border-radius:14px;background:linear-gradient(135deg,#fff,#ede9fe);border:1.5px solid #a78bfa;box-sizing:border-box;transform-origin:top center','',hole);
+run(lid,[{transform:'rotateX(0)'},{transform:'rotateX(112deg)'}],500);
+const c=el(`position:fixed;left:0;top:0;width:${cw}px;height:${ch}px;box-sizing:border-box;z-index:101;padding:12px;border-radius:18px;color:#fff;background:linear-gradient(145deg,#8b5cf6,#4c1d95);border:1px solid #ffffff55;box-shadow:0 18px 36px #0008,inset 0 1px 0 #fff6`,`<div style="display:flex;align-items:center;gap:8px"><span style="width:32px;height:32px;border-radius:10px;background:#ffffff2b;display:grid;place-items:center">${ico(d)}</span><small style="font-size:12px;opacity:.85">${label}</small></div><div class="cv" style="margin-top:8px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>`);
+c.querySelector('.cv').textContent=val;inp.style.visibility='hidden';
+return{c,hole,lid,from:tf(r.left+r.width/2-cw/2,r.top+r.height/2-ch/2,0,.3)}};
+const a=make(E1,'Email',E1.value,'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/>'),
+b=make(P,'Password','\u2022'.repeat(Math.min(P.value.length,12)),'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>');
+const L=tf(10,my,-6),R=tf(W-cw-10,my,6),IL=tf(W/2-cw+6,my,8),IR=tf(W/2-6,my,-8);
+[a,b].forEach(o=>o.c.style.transform=o.from);
+note(300,.3,0,.12);note(450,.3,.12,.12);
+const out=(o,to,dl)=>run(o.c,[{transform:o.from,opacity:0},{transform:to,opacity:1}],700,{delay:dl,fill:'both',easing:'cubic-bezier(.2,1.3,.4,1)'});
+await Promise.all([out(a,L,250),out(b,R,380)]);await wait(200);
+const hit=(o,home,back,im)=>run(o.c,[{transform:home},{transform:back,offset:.55},{transform:im}],560,{easing:'cubic-bezier(.6,0,.9,.4)'});
+await Promise.all([hit(a,L,tf(-14,my,-16),IL),hit(b,R,tf(W-cw+14,my,16),IR)]);
+const col=ok?'#34d399':'#fb7185',mid=my+ch/2;
+(ok?[784,1047,1319,1568]:[180,140,95]).forEach((f,i)=>note(f,.45,i*.07,.22));navigator.vibrate&&navigator.vibrate(ok?40:[60,40,60]);
+[0,120].forEach(dl=>run(el(`position:fixed;left:${W/2-30}px;top:${mid-30}px;width:60px;height:60px;border-radius:50%;border:3px solid ${col};z-index:100;opacity:0`,'',bg),[{transform:'scale(.3)',opacity:1},{transform:'scale(5)',opacity:0}],700,{delay:dl}));
+for(let i=0;i<22;i++){const t=i/22*6.283,R2=80+Math.random()*90;run(el(`position:fixed;left:${W/2}px;top:${mid}px;width:14px;height:3px;border-radius:3px;background:${i%3?col:'#fff'};z-index:102`,'',bg),[{transform:`rotate(${t}rad) translateX(10px)`,opacity:1},{transform:`rotate(${t}rad) translateX(${R2}px)`,opacity:0}],650)}
+const badge=()=>{const g=el(`position:fixed;left:0;right:0;top:${mid-42}px;z-index:103;text-align:center;color:#fff;font-weight:600`,`<div style="width:84px;height:84px;margin:auto;border-radius:50%;background:${col};box-shadow:0 0 0 10px ${col}33,0 0 40px ${col};display:grid;place-items:center">${ico(ok?'<path class="ck" d="M5 12.5l4.5 4.5L19 7.5"/>':'<path class="ck" d="M7 7l10 10M17 7L7 17"/>',44)}</div><p style="margin:22px 0 0;font-size:17px">${ok?'Login successful':'Wrong email or password'}</p>`);
+run(g,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],450,{easing:'cubic-bezier(.2,1.6,.4,1)'});const k=g.querySelector('.ck');k.style.strokeDasharray=40;run(k,[{strokeDashoffset:40},{strokeDashoffset:0}],500,{delay:150,fill:'both'});return g};
+let g;
+if(ok){await Promise.all([[a,IL],[b,IR]].map(([o,im])=>run(o.c,[{transform:im,opacity:1},{transform:tf(cx,my,0,.1),opacity:0}],300)));g=badge();await wait(1100)}
+else{[a,b].forEach(o=>o.c.style.background='linear-gradient(145deg,#fb7185,#9f1239)');
+const RL=tf(W/2-cw-22,my+6,-14),RR=tf(W/2+22,my+6,14);
+await Promise.all([[a,IL,RL],[b,IR,RR]].map(([o,im,re])=>run(o.c,[{transform:im},{transform:re}],320)));await wait(250);
+await Promise.all([[a,RL,-75,0],[b,RR,75,110]].map(([o,re,rot,dl],i)=>run(o.c,[{transform:re},{transform:tf(i?W/2+50:W/2-cw-50,innerHeight+60,rot)}],750,{delay:dl,easing:'cubic-bezier(.55,0,1,.45)'})));
+g=badge();await wait(1100);run(g,[{opacity:1},{opacity:0}],250);
+await Promise.all([a,b].map(o=>run(o.lid,[{transform:'rotateX(112deg)'},{transform:'rotateX(0)'}],350)));await run(bg,[{opacity:1},{opacity:0}],250);P.value=''}
+[a,b].forEach(o=>{o.c.remove();o.hole.remove()});E1.style.visibility=P.style.visibility='';
+if(ok)run(bg,[{opacity:1},{opacity:0}],400).then(()=>bg.remove());else bg.remove();g.remove()}
 function authView(){const ref=new URLSearchParams(location.search).get('ref')||'';
 app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<div><span>Earn<b class="gd">Peak</b></span><small>Earn • Grow • Win</small></div></div><p class="m" style="text-align:center;margin-bottom:22px">Complete tasks. Rate apps. Reach the peak.</p>
 <div class="seg"><b data-m="login" class="${mode=='login'?'on':''}">Login</b><b data-m="signup" class="${mode=='signup'?'on':''}">Sign up</b></div>
@@ -461,8 +483,8 @@ ${mode=='signup'?`<input id="p2" type="password" placeholder="Confirm password">
 if(mode=='signup'){cpInit();window.pfUp&&pfUp()}else $('#fp').onclick=()=>{const e=$('#e').value.trim();if(!e)return toast('Enter your email first');A.sendPasswordResetEmail(e).then(()=>toast('Reset link sent to your email')).catch(x=>toast(x.message.replace('Firebase: ','')))};document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{mode=b.dataset.m;authView()});
 $('#go').onclick=async()=>{const e=$('#e').value.trim(),p=$('#p').value;try{
 if(mode=='login'){if(window.busy)return;window.busy=1;let done;window.hold=new Promise(r=>done=r);
-try{await A.signInWithEmailAndPassword(e,p);await collide().catch(()=>{})}
-catch(x){if(e&&p&&/wrong-password|user-not-found|invalid-credential|invalid-email|invalid-login|INVALID_LOGIN/.test(x.code+' '+x.message))await dropAll().catch(()=>{});throw x}
+try{await A.signInWithEmailAndPassword(e,p);await duel(true).catch(()=>{})}
+catch(x){if(e&&p&&/wrong-password|user-not-found|invalid-credential|invalid-email|invalid-login|INVALID_LOGIN/.test(x.code+' '+x.message))await duel(false).catch(()=>{});throw x}
 finally{window.hold=null;window.busy=0;done()}}else{const n=$('#n').value.trim(),r=$('#r').value.trim().toUpperCase(),ph=$('#ph').value.replace(/\D/g,'').replace(/^0+/,''),p2=$('#p2').value;if(!/^\w{3,20}$/.test(n))return toast('Username: 3-20 letters, numbers or _');if(ph.length<7||ph.length>12)return toast('Enter a valid phone number');if(p.length<6)return toast('Password must be 6+ characters');if(p!==p2)return toast('Passwords do not match');
 if(!window.sPhoto)return toast('Please upload a profile picture');
 const c=await A.createUserWithEmailAndPassword(e,p),u=c.user.uid,code=n.toUpperCase();let by=null;{const ex=await D.doc('codes/'+code).get();if(ex.exists){await c.user.delete();return toast('Username already taken, choose another')}}
