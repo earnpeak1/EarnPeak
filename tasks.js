@@ -1,13 +1,13 @@
-// 5 star rating task: Complete par task reward + hidden backend wallet (%) release Main wallet mein
+// 5-star rating task: Complete par task reward + hidden backend wallet (%) release Main wallet mein, aur foran next app show
 const baseModal=modal;
 modal=function(j){if(j.type!='rate')return baseModal(j);
 let st=0;const m=document.createElement('div');m.className='md';
-m.innerHTML=`<div style="text-align:center">${j.img?`<img src="${E(j.img)}" alt="" style="width:76px;height:76px;border-radius:20px;object-fit:cover">`:''}<h2 style="margin:8px 0">${E(j.title)}</h2><p class="m">Reward ${R(j.reward)}. Tap 5 stars, then Complete.</p>${/^https?:\/\//.test(j.url||'')?`<a class="btn o" href="${E(j.url)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin:10px 0">Open app</a>`:''}
-<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><button class="btn" id="rc5" disabled style="opacity:.45;width:100%">Complete</button><button class="btn o" id="rcx" style="margin-top:8px;width:100%">Cancel</button></div>`;
+m.innerHTML=`<div style="text-align:center">${j.img?`<img src="${E(j.img)}" alt="" style="width:68px;height:68px;border-radius:18px;object-fit:cover">`:''}<h2 style="margin:8px 0 4px;font-size:18px">${E(j.title)}</h2><p class="m">Reward ${R(j.reward)}. Tap 5 stars, then Complete.</p>${/^https?:\/\//.test(j.url||'')?`<a class="btn o" href="${E(j.url)}" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin:10px 0">Open App</a>`:''}
+<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><button class="btn" id="rc5" disabled>Complete &amp; Next App</button><button class="btn o" id="rcx" style="margin-top:8px">Cancel</button></div>`;
 document.body.appendChild(m);const b=m.querySelector('#rc5'),S=[...m.querySelectorAll('.stars svg')];
-S.forEach(s=>s.onclick=()=>{st=+s.dataset.i;S.forEach(x=>x.classList.toggle('on',+x.dataset.i<=st));b.disabled=st<5;b.style.opacity=st<5?.45:1});
+S.forEach(s=>s.onclick=()=>{st=+s.dataset.i;S.forEach(x=>x.classList.toggle('on',+x.dataset.i<=st));b.disabled=st<5});
 m.querySelector('#rcx').onclick=()=>m.remove();
-b.onclick=async()=>{b.disabled=true;
+b.onclick=async()=>{b.classList.add('ld');b.disabled=true;
 try{
   const cs=await D.doc('settings/config').get();
   const tierStr=(cs.exists&&cs.data().startiers)?String(cs.data().startiers):(window.STARTIERS||'6,4,3,2');
@@ -26,5 +26,5 @@ try{
   bt.update(D.doc('users/'+UID),uUpd);
   bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:totalAdd,at});
   await bt.commit();
-  m.remove();toast(R(totalAdd)+' added to your wallet');boom();earn();
-}catch(e){b.disabled=false;toast('Not added. Daily limit reached or task already done.')}}};
+  m.remove();toast(R(totalAdd)+' added to wallet');boom();earn();
+}catch(e){b.classList.remove('ld');b.disabled=false;toast('Daily limit reached or task already done.')}}};
