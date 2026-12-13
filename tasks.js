@@ -1,4 +1,4 @@
-// 5 star rating task: koi review/submit nahi, Complete par foran Main wallet
+// 5 star rating task: Complete par task reward + hidden backend wallet (%) release Main wallet mein
 const baseModal=modal;
 modal=function(j){if(j.type!='rate')return baseModal(j);
 let st=0;const m=document.createElement('div');m.className='md';
@@ -7,9 +7,24 @@ m.innerHTML=`<div style="text-align:center">${j.img?`<img src="${E(j.img)}" alt=
 document.body.appendChild(m);const b=m.querySelector('#rc5'),S=[...m.querySelectorAll('.stars svg')];
 S.forEach(s=>s.onclick=()=>{st=+s.dataset.i;S.forEach(x=>x.classList.toggle('on',+x.dataset.i<=st));b.disabled=st<5;b.style.opacity=st<5?.45:1});
 m.querySelector('#rcx').onclick=()=>m.remove();
-b.onclick=async()=>{b.disabled=true;const day=DAY(),id=UID+'_'+j.id+'_'+day,at=FV.serverTimestamp(),bt=D.batch();
-bt.set(D.doc('subs/'+id),{day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:5,review:'',proof:'',status:'approved',at});
-bt.update(D.doc('users/'+UID),{wallet:FV.increment(j.reward),lr:id,rd:day,rn:U.rd==day?(U.rn||0)+1:1});
-bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:j.reward,at});
-try{await bt.commit();m.remove();toast(R(j.reward)+' added to your wallet');boom();earn()}
-catch(e){b.disabled=false;toast('Not added. Daily limit reached or task already done.')}}};
+b.onclick=async()=>{b.disabled=true;
+try{
+  const cs=await D.doc('settings/config').get();
+  const tierStr=(cs.exists&&cs.data().startiers)?String(cs.data().startiers):(window.STARTIERS||'6,4,3,2');
+  const tiers=tierStr.split(',').map(x=>+x.trim()).filter(x=>!isNaN(x)&&x>=0&&x<=100);
+  const step=Math.min(U.rstep||0,Math.max(0,tiers.length-1));
+  const pct=tiers.length?tiers[step]:0;
+  const curR=+(U.rwallet||0);
+  const relAmt=curR>0&&pct>0?+Math.min(curR,(curR*pct)/100).toFixed(2):0;
+  const nextStep=tiers.length?Math.min((U.rstep||0)+1,tiers.length-1):0;
+  const totalAdd=+(j.reward+relAmt).toFixed(2);
+
+  const day=DAY(),id=UID+'_'+j.id+'_'+day,at=FV.serverTimestamp(),bt=D.batch();
+  bt.set(D.doc('subs/'+id),{day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:5,review:'',proof:'',status:'approved',at});
+  const uUpd={wallet:FV.increment(totalAdd),lr:id,rd:day,rn:U.rd==day?(U.rn||0)+1:1};
+  if(relAmt>0){uUpd.rwallet=FV.increment(-relAmt);uUpd.rstep=nextStep}
+  bt.update(D.doc('users/'+UID),uUpd);
+  bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:totalAdd,at});
+  await bt.commit();
+  m.remove();toast(R(totalAdd)+' added to your wallet');boom();earn();
+}catch(e){b.disabled=false;toast('Not added. Daily limit reached or task already done.')}}};
