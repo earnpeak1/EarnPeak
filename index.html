@@ -566,9 +566,8 @@ const st=+U.rstep||0,pc=TIERS[Math.min(st,TIERS.length-1)],cr=+U.rwallet||0,ex=c
 m.innerHTML=`<div><h2>Quiz complete</h2><p class="m" style="margin:8px 0">Correct answers: <b>${score} / ${done}</b><br>Your reward: <b>${R(rel)}</b><br>It will be added to your main wallet.</p><button class="btn" id="sb">Claim reward</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;
 $('#cx').onclick=()=>m.remove();
 $('#sb').onclick=async function(){const b=this;b.disabled=true;
-try{const day=DAY(),id=UID+'_'+j.id+'_'+day,at=FV.serverTimestamp(),nr=r2(cr-rel),nw=r2((+U.wallet||0)+rel),bt=D.batch();
+try{const day=DAY(),id=UID+'_lq_'+day,at=FV.serverTimestamp(),nr=r2(cr-rel),nw=r2((+U.wallet||0)+rel),bt=D.batch();
 bt.update(D.doc('users/'+UID),{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
-bt.set(D.doc('subs/'+id),{day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:5,review:'Logo Quiz claim',proof:'',status:'approved',at});
 bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:rel,at});
 await bt.commit();Object.assign(U,{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
 m.remove();boom();toast('Reward added: '+R(rel));if(sub=='rate')earn()}catch(e){b.disabled=false;console.error(e);toast('Claim failed ('+(e.code||'error')+'). Please try again.')}}};
