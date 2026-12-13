@@ -351,7 +351,7 @@ try{localStorage.setItem('ep_hs_'+UID,Date.now())}catch(e){}hdot()}
 A.onAuthStateChanged(async u=>{if(u&&new URLSearchParams(location.search).get('ref')&&!refDone){refDone=true;return A.signOut()}refDone=true;if(unsub)unsub();if(!u){if(hl){hl();hl=null}if(hu){hu();hu=null}const hf=$('#hfab');if(hf)hf.remove();try{localStorage.removeItem('ep_snap')}catch(e){}if(ub){ub();ub=null}delete app.dataset.b;window._rs=0;_gk='';UID=U=null;gated=false;return authView()}UID=u.uid;helpInit();
 D.doc('settings/config').get().then(c=>{if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,minw1:M1=500,minw2:M2=500,minw3:M3=1500,rate:RATE=300,free:FREE=3,pay:PAY=''}=c.data())}).catch(()=>{});
 try{const c=JSON.parse(localStorage.getItem('ep_u_'+u.uid));if(c&&!U){U=c;gated=false;go(tab,1)}}catch(e){}
-unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists){if(Date.now()-new Date(u.metadata.creationTime)>60000){A.signOut();toast('Account deleted by admin')}return}const first=!U,was=gated,nd=s.data(),ng=!(ADM()||nd.status=='approved'),same=!first&&ng===was&&JSON.stringify(nd)===JSON.stringify(U);U=nd;if(same)return;gated=!(ADM()||U.status=='approved');try{gated?localStorage.removeItem('ep_u_'+u.uid):localStorage.setItem('ep_u_'+u.uid,JSON.stringify(U))}catch(e){}if(gated){try{localStorage.removeItem('ep_snap')}catch(e){}return gateV()}if(ub){ub();ub=null}if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
+unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists){if(Date.now()-new Date(u.metadata.creationTime)>60000)D.doc('users/'+u.uid).get({source:'server'}).then(x=>{if(!x.exists&&A.currentUser&&A.currentUser.uid==u.uid){A.signOut();toast('Account deleted by admin')}}).catch(()=>toast('Network problem. Please refresh.'));return}const first=!U,was=gated,nd=s.data(),ng=!(ADM()||nd.status=='approved'),same=!first&&ng===was&&JSON.stringify(nd)===JSON.stringify(U);U=nd;if(same)return;gated=!(ADM()||U.status=='approved');try{gated?localStorage.removeItem('ep_u_'+u.uid):localStorage.setItem('ep_u_'+u.uid,JSON.stringify(U))}catch(e){}if(gated){try{localStorage.removeItem('ep_snap')}catch(e){}return gateV()}if(ub){ub();ub=null}if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
 const LV=[['Starter',0],['Bronze',5],['Silver',10],['Gold',20],['Platinum',35],['Diamond',50],['Master',75],['Elite',100],['Champion',150],['Legend',200]].map(x=>({name:x[0],need:x[1]}));
 let lvU=null,lvN=0,lvL=LV;
 function lvHTML(){let i=0;lvL.forEach((l,k)=>{if(lvN>=l.need)i=k});const ov=U&&(+U.lvl>0||ADM());if(ov)i=Math.min(lvL.length,+U.lvl>0?+U.lvl:lvL.length)-1;const c=lvL[i],n=lvL[i+1],p=n?Math.min(100,(lvN-c.need)/Math.max(1,n.need-c.need)*100):100;
@@ -446,4 +446,5 @@ addEventListener('popstate',e=>{const md=document.querySelector('.md');if(md){md
 </script>
 <script src="team.js"></script>
 <script src="ui.js"></script>
-<script src="tasks.js"></script></body></html>
+<script src="tasks.js"></script>
+<script src="flags.js"></script></body></html>
