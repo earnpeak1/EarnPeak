@@ -60,16 +60,16 @@ m.innerHTML=`<style>.qz{position:fixed;inset:0;z-index:99;display:grid;place-ite
 const box=h=>{m.querySelector('.qb').innerHTML=`<div class="qh">EarnPeak Reward Quiz</div><div class="qc">${h}</div>`};
 const end=(ic,t,s)=>{box(`<div style="font-size:56px">${ic}</div><h2>${t}</h2><p style="margin:4px 0 16px">${s}</p><button class="btn" id="qx">Continue</button>`);m.querySelector('#qx').onclick=()=>m.remove()};
 document.body.appendChild(m);
-box('<div style="font-size:56px">🎁</div><h2>Rs 30 jeetne ka mauqa</h2><p style="margin:4px 0 16px">1 sawal • 15 second • sirf ek baar</p><button class="btn" id="qs">Start quiz</button>');
+box('<div style="font-size:56px"><svg class="sv" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C5 7 7 1 12 7c5-6 7 0 0 0"/></svg></div><h2>Rs 30 jeetne ka mauqa</h2><p style="margin:4px 0 16px">1 sawal • 15 second • sirf ek baar</p><button class="btn" id="qs">Start quiz</button>');
 m.querySelector('#qs').onclick=async e=>{e.target.disabled=true;
-try{await ref.update({quiz:'open',qat:FV.serverTimestamp()});U.quiz='open'}catch(x){return end('⚠️','Masla aa gaya','Sawal shuru nahi ho saka.')}
+try{await ref.update({quiz:'open',qat:FV.serverTimestamp()});U.quiz='open'}catch(x){return end('<svg class="sv" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17v.1"/></svg>','Masla aa gaya','Sawal shuru nahi ho saka.')}
 box(`<div class="qt"><b>15</b></div><h2 dir="rtl">${q}</h2>${opts.map((o,i)=>`<button class="qo" data-i="${i}"><i>${'ABCD'[i]}</i>${o}</button>`).join('')}`);
 const stop=Date.now()+15000;let done=false;
 const finish=async(pick,btn)=>{if(done)return;done=true;clearInterval(iv);const win=pick===right;
 if(btn){btn.classList.add(win?'y':'n');await new Promise(r=>setTimeout(r,900))}
-if(!win){ref.update({quiz:'lost'}).catch(()=>{});return end('😔','Bad luck',pick===null?'Waqt khatam ho gaya.':'Jawab ghalat tha.')}
-try{const b=D.batch();b.update(ref,{quiz:'won',wallet:FV.increment(30)});b.set(D.doc('tx/quiz_'+UID),{uid:UID,t:'Quiz reward',a:30,at:FV.serverTimestamp()});await b.commit();end('🎉','Mubarak ho!','Aapke wallet mein <b>Rs 30</b> add ho gaye hain.')}
-catch(x){end('⚠️','Masla aa gaya','Rs 30 add nahi ho sake. Support se rabta karein.')}};
+if(!win){ref.update({quiz:'lost'}).catch(()=>{});return end('<svg class="sv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 16c2-2 6-2 8 0M9 9v.1M15 9v.1"/></svg>','Bad luck',pick===null?'Waqt khatam ho gaya.':'Jawab ghalat tha.')}
+try{const b=D.batch();b.update(ref,{quiz:'won',wallet:FV.increment(30)});b.set(D.doc('tx/quiz_'+UID),{uid:UID,t:'Quiz reward',a:30,at:FV.serverTimestamp()});await b.commit();end('<svg class="sv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>','Mubarak ho!','Aapke wallet mein <b>Rs 30</b> add ho gaye hain.')}
+catch(x){end('<svg class="sv" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v4M12 17v.1"/></svg>','Masla aa gaya','Rs 30 add nahi ho sake. Support se rabta karein.')}};
 const tick=()=>{const left=Math.max(0,stop-Date.now()),c=m.querySelector('.qt');if(c){c.style.background=`conic-gradient(#e3101a ${left/150}%,#f3dada 0)`;c.firstChild.textContent=Math.ceil(left/1000)}if(!left)finish(null)};
 const iv=setInterval(tick,200);tick();
 m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>finish(opts[b.dataset.i],b))};

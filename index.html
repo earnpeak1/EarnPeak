@@ -156,7 +156,22 @@ body:has(.auth) .aur::after{display:none}
 .mth{display:flex;gap:8px;margin-bottom:12px}.mth b{flex:1;text-align:center;padding:10px 4px;border-radius:14px;border:1px solid var(--b);color:var(--m);font-weight:700;cursor:pointer;transition:.25s}.mth b.on{background:linear-gradient(110deg,var(--r1),var(--r2));color:#fff;border-color:transparent}
 .wr{align-items:center;gap:10px}.wr2{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.st{font-size:11px;font-weight:800;text-transform:uppercase;padding:4px 10px;border-radius:20px}.st.pending{background:#fef3c7;color:#b45309}.st.approved{background:#dcfce7;color:#15803d}.st.rejected{background:#fee2e2;color:#b91c1c}
 .slip{border:1px dashed var(--b);border-radius:20px;overflow:hidden;margin-bottom:14px}.slip .sh{background:linear-gradient(110deg,#ff2a1f,#8a0000);color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}.slip .sh b{font-size:20px}.slip .sr{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--b)}.slip .sr span{color:var(--m)}.slip .sr b{text-align:right;word-break:break-word}
-</style></head><body>
+</style><style id="ui">
+.wrap{padding:14px 14px calc(92px + env(safe-area-inset-bottom,0px))}
+.card,.wl,.iv,.tmh,.tms,.th{margin-bottom:12px}.card{border-radius:20px}.view>:last-child,.view>:last-child>:last-child{margin-bottom:0}
+.nav{left:0;right:0;bottom:0;transform:none;width:100%;max-width:520px;margin:auto;border-radius:22px 22px 0 0;background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 18px rgba(120,0,0,.12)}
+.nav a{min-width:0}.nav .ic{width:24px;height:24px}
+.btn{min-height:48px;border-radius:14px;box-shadow:0 4px 12px rgba(190,0,10,.22)}.btn::after{display:none}.btn.s{min-height:36px;white-space:nowrap}.btn.o{box-shadow:none}
+.hr{display:flex;align-items:center;gap:8px}.top .hb,.hr #hfab{width:42px;height:42px;flex:none}
+.hr #hfab{position:relative;inset:auto;display:grid;place-items:center;border-radius:15px;background:var(--card);border:1px solid var(--b);color:var(--r1);box-shadow:var(--sh);animation:none;cursor:pointer}
+.hr #hfab .ic{width:24px;height:24px;stroke:var(--r1);fill:none}.wrap:has(.hm) .hr #hfab{background:none;border:0;box-shadow:none}
+body>#hfab{display:none}
+.bn.hm{min-height:196px;padding:18px 16px}.hm~.wl>.ic,.hm~.iv>.ic{width:56px;height:56px}.hm~.iv{padding:14px 16px}
+.wl{padding:16px}.job .x,.tx>div:first-child{min-width:0;overflow-wrap:anywhere}
+.sv{width:56px;height:56px;fill:none;stroke:#c40000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:380px){.wrap{padding-left:10px;padding-right:10px}.top .lg small{display:none}.bn.hm h1{font-size:21px}.bn.hm .bal{font-size:27px}.av{width:84px;height:84px}.pw b{font-size:20px}.pw .em{display:none}.tile{font-size:11px}}
+</style>
+</head><body>
 <div class="aur"><i></i><i></i><i></i></div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#9b0000"/></linearGradient><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e2e7"/><stop offset="1" stop-color="#7d7d85"/></linearGradient></defs>
@@ -280,7 +295,7 @@ if(lvU!=UID){lvU=UID;lvN=0;try{const c=JSON.parse(localStorage.getItem(k));if(c)
 try{const [a,q]=await Promise.all([D.doc('settings/levels').get(),D.collection('users').where('refBy','==',UID).get()]);if(a.exists&&a.data().list)lvL=a.data().list;lvN=q.docs.filter(d=>d.data().status=='approved').length;localStorage.setItem(k,JSON.stringify({n:lvN,l:lvL}))}catch(e){lvU=null}}paint()}
 function profile(){const row=(i,t,d,id)=>`<div class="pr" id="${id}"><div class="pi">${I(i)}</div><div class="x"><b>${t}</b><span>${d}</span></div><em>›</em></div>`;
 $('#v').innerHTML=`<div class="pfx"><div class="ph"><div class="lg">${I('logo')}<div>Earn<b>Peak</b></div></div><div class="bell" id="pbl">${I('bell')}<i></i></div></div>
-<div class="pc"><label class="av">${U.photo?`<img src="${E(U.photo)}" alt="">`:E((U.name||'?')[0].toUpperCase())}<u>✎</u><input type="file" accept="image/*" id="pf2" hidden></label><div><h2>${E(U.name)} 👑</h2><span class="mb2">★ ${E(U.plan?U.plan:'Regular Member')}</span><button id="pc">${E(U.code)} ${I('copy')}</button></div></div>
+<div class="pc"><label class="av">${U.photo?`<img src="${E(U.photo)}" alt="">`:E((U.name||'?')[0].toUpperCase())}<u><svg class="ic" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-2px;fill:currentColor;stroke:none"><path d="M3 17v4h4L18 10l-4-4zM15 5l4 4 2-2-4-4z"/></svg></u><input type="file" accept="image/*" id="pf2" hidden></label><div><h2>${E(U.name)} <svg class="ic" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-2px;fill:currentColor;stroke:none"><path d="M2 7l5 4 5-7 5 7 5-4-2 12H4z"/></svg></h2><span class="mb2"><svg class="ic" viewBox="0 0 24 24" style="width:1em;height:1em;vertical-align:-2px;fill:currentColor;stroke:none"><path d="M12 2l3 7 7 .6-5.5 4.8 1.7 7.3L12 18l-6.2 3.7 1.7-7.3L2 9.6 9 9z"/></svg> ${E(U.plan?U.plan:'Regular Member')}</span><button id="pc">${E(U.code)} ${I('copy')}</button></div></div>
 <div class="pw"><span class="em">${I('h-coins')}</span><div><span>Wallet Balance</span><b>${R(U.wallet)}</b></div><button id="pw">Withdraw ›</button></div>
 <div class="pl2">${row('p-gift','My Earnings','Check your total earnings','p1')}${row('team','My Team','View your team members','p2')}${row('p-gear','Account Settings','Manage your account','p4')}${row('p-help','Help & Support','Get help when you need','p5')}${row('p-out','Logout','Securely logout from account','p6')}</div><div id="lv"></div></div>`;
 $('#pbl').onclick=()=>go('home');
@@ -288,7 +303,7 @@ $('#pc').onclick=()=>navigator.clipboard.writeText(U.code).then(()=>toast('Code 
 $('#pf2').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const m=await createImageBitmap(f),c=document.createElement('canvas'),z=Math.min(m.width,m.height);c.width=c.height=192;c.getContext('2d').drawImage(m,(m.width-z)/2,(m.height-z)/2,z,z,0,0,192,192);await D.doc('users/'+UID).update({photo:c.toDataURL('image/jpeg',.8)});toast('Photo saved');if(tab=='profile'){U.photo=c.toDataURL('image/jpeg',.8);go('profile',1)}}catch(x){toast('Photo not saved: '+x.message)}};
 $('#pw').onclick=$('#p1').onclick=()=>go('wallet');$('#p2').onclick=()=>go('team');
 $('#p4').onclick=()=>A.sendPasswordResetEmail(U.email).then(()=>toast('Password reset link sent to your email')).catch(e=>toast(e.message));
-$('#p5').onclick=()=>location.href='mailto:'+ADMIN;$('#p6').onclick=()=>A.signOut()}
+$('#p5').onclick=()=>openHelp();$('#p6').onclick=()=>A.signOut()}
 function nav(){const t=[['home','n-home','Home'],['earn','n-star','Earn'],['team','n-team','Team'],['wallet','n-wallet','Wallet'],['profile','n-user','Profile']];
 return`<div class="nav"><i class="ind" id="ind"></i>${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}">${I(x[1])}${x[2]}</a>`).join('')}</div>`}
 async function SWR(k,f,paint){k='ep_'+k;let c=null,last='';try{c=JSON.parse(localStorage.getItem(k))}catch(e){}if(c){paint(c);last=JSON.stringify(c)}try{const r=await f(),j=JSON.stringify(r);try{localStorage.setItem(k,j)}catch(e){}if(j!==last)paint(r)}catch(e){if(!c)paint(null)}}
@@ -297,7 +312,7 @@ function go(t,quiet){tab=t;const V={home,earn,team,wallet,vip,profile}[t];let v=
 if(!(v&&$('.nav')&&app.dataset.b)){app.innerHTML=`<div class="wrap"><div class="top"><div class="lg">${I('logo')}<div><span>Earn<b class="gd">Peak</b></span><small>Earn • Grow • Win</small></div></div><div class="hr"><div class="hb" id="bl">${I('bell')}<i id="bd" hidden></i></div><div class="hb" id="mn">${I('menu')}</div></div></div><div class="view" id="v"></div></div>${nav()}`;app.dataset.b=1;v=$('#v');
 $('#mn').onclick=menu;$('#bl').onclick=()=>go('home');D.collection('ann').orderBy('at','desc').limit(9).get().then(q=>{const b=$('#bd');if(b&&q.size){b.textContent=q.size;b.hidden=false}}).catch(()=>{});document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
 else{document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));v.innerHTML='';v.style.animation='none';void v.offsetWidth;v.style.animation=''}
-if(quiet)v.style.animation='none';V();if(t=='home'||t=='profile')lvl();if(t=='home')setTimeout(()=>{if(U&&!gated&&tab=='home')try{localStorage.setItem('ep_snap',app.innerHTML.replace(/<div class="(md|tg)[\s\S]*$/,''))}catch(e){}},1200);slide()}
+if(quiet)v.style.animation='none';V();if(t=='home'||t=='profile')lvl();if(t=='home')setTimeout(()=>{if(U&&!gated&&tab=='home')try{localStorage.setItem('ep_snap',app.innerHTML.replace(/<div id="hfab"[\s\S]*?<\/svg><\/div>/,'').replace(/<div class="(md|tg)[\s\S]*$/,''))}catch(e){}},1200);slide()}
 
 function home(){const act=U.plan,lim=act?U.daily:FREE;
 $('#v').innerHTML=`<div class="hh"><div class="hc"><div class="hc1"><div><span class="hl2">Hello, ${E(U.name)}</span><div class="hbal" id="tb">$0.00</div><span class="hl2">Available balance</span></div><div class="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="r0"/><circle cx="22" cy="22" r="18" class="r1" id="rc" stroke-dasharray="0 113"/></svg><div><b id="rt">0/${lim}</b><small>Today</small></div></div></div><div class="hc2"><button class="btn s" onclick="go('wallet')">Withdraw</button><button class="btn s o" onclick="go('earn')">Start earning</button></div></div>
@@ -363,4 +378,5 @@ addEventListener('click',()=>{if(U&&!gated)arm()},true);
 const _g=go;go=function(t,q){if(t!==tab&&!_p&&U&&!gated){arm();history.pushState({t},'')}return _g(t,q)};
 addEventListener('popstate',e=>{const md=document.querySelector('.md');if(md){md.remove();history.pushState({t:tab},'');return}if(!U||gated)return;const s=e.state;if(s&&s.t){_p=1;go(s.t);_p=0}else if(s&&s.b){if(Date.now()<_x){history.back();return}_x=Date.now()+2000;toast('Press back again to exit');history.pushState({t:tab},'')}})}
 </script>
-<script src="team.js"></script></body></html>
+<script src="team.js"></script>
+<script src="ui.js"></script></body></html>
