@@ -373,7 +373,7 @@ async function backendRequest(path, options = {}) {
 D.settings({experimentalAutoDetectLongPolling:true,merge:true});D.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
-let RATE=300;const R=n=>'$'+((+n||0)/RATE).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),app=$('#app'),DAY=()=>new Date(Date.now()+18e6).toISOString().slice(0,10);
+let RATE=300,TIERS=[6,4,2];const R=n=>'$'+((+n||0)/RATE).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),app=$('#app'),DAY=()=>new Date(Date.now()+18e6).toISOString().slice(0,10);
 let U=null,UID=null,tab='home',sub='task',unsub=null,refDone=false,mode=new URLSearchParams(location.search).get('ref')?'signup':'login';
 const CT=[['pk','Pakistan',92],['in','India',91],['bd','Bangladesh',880],['ae','United Arab Emirates',971],['sa','Saudi Arabia',966],['gb','United Kingdom',44],['us','United States',1],['ca','Canada',1],['au','Australia',61],['tr','Turkey',90],['eg','Egypt',20],['ng','Nigeria',234],['id','Indonesia',62],['my','Malaysia',60],['ph','Philippines',63],['lk','Sri Lanka',94],['np','Nepal',977],['af','Afghanistan',93],['qa','Qatar',974],['kw','Kuwait',965],['om','Oman',968],['bh','Bahrain',973],['de','Germany',49],['fr','France',33],['it','Italy',39],['es','Spain',34],['za','South Africa',27],['ke','Kenya',254],['br','Brazil',55],['ru','Russia',7],['cn','China',86],['jp','Japan',81],['kr','South Korea',82],['ir','Iran',98],['iq','Iraq',964],['jo','Jordan',962]];let CC=CT[0];
 const DEMO=[{id:'d1',type:'task',title:'Watch a 30s promo',reward:5,url:''},{id:'d2',type:'task',title:'Follow our channel',reward:8,url:''},
@@ -443,7 +443,7 @@ $('#hs').onclick=send;$('#hin').onkeydown=e=>{if(e.key=='Enter')send()};
 $('#hx').onclick=()=>{if(hu){hu();hu=null}p.remove();try{localStorage.setItem('ep_hs_'+UID,Date.now())}catch(e){}hdot()};
 try{localStorage.setItem('ep_hs_'+UID,Date.now())}catch(e){}hdot()}
 A.onAuthStateChanged(async u=>{if(u&&new URLSearchParams(location.search).get('ref')&&!refDone){refDone=true;return A.signOut()}refDone=true;if(unsub)unsub();if(!u){if(hl){hl();hl=null}if(hu){hu();hu=null}const hf=$('#hfab');if(hf)hf.remove();try{localStorage.removeItem('ep_snap')}catch(e){}if(ub){ub();ub=null}delete app.dataset.b;window._rs=0;_gk='';UID=U=null;gated=false;return authView()}UID=u.uid;helpInit();
-D.doc('settings/config').get().then(c=>{if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,minw1:M1=500,minw2:M2=500,minw3:M3=1500,rate:RATE=300,free:FREE=3,pay:PAY=''}=c.data())}).catch(()=>{});
+D.doc('settings/config').get().then(c=>{if(c.exists)({direct:DIRECT=20,pct:PCT=10,signup:SIGNUP=10,minw:MINW=500,minw1:M1=500,minw2:M2=500,minw3:M3=1500,rate:RATE=300,free:FREE=3,pay:PAY='',tiers:TIERS=[6,4,2]}=c.data());if(!Array.isArray(TIERS)||!TIERS.length)TIERS=[6,4,2]}).catch(()=>{});
 try{const c=JSON.parse(localStorage.getItem('ep_u_'+u.uid));if(c&&!U){U=c;gated=false;go(tab,1)}}catch(e){}
 unsub=D.doc('users/'+u.uid).onSnapshot(s=>{if(!s.exists){if(Date.now()-new Date(u.metadata.creationTime)>60000){A.signOut();toast('Account deleted by admin')}return}const first=!U,was=gated,nd=s.data(),ng=!(ADM()||nd.status=='approved'),same=!first&&ng===was&&JSON.stringify(nd)===JSON.stringify(U);U=nd;if(same)return;gated=!(ADM()||U.status=='approved');try{gated?localStorage.removeItem('ep_u_'+u.uid):localStorage.setItem('ep_u_'+u.uid,JSON.stringify(U))}catch(e){}if(gated){try{localStorage.removeItem('ep_snap')}catch(e){}return gateV()}if(ub){ub();ub=null}if(first||was)go(tab);else if(tab=='home'||tab=='wallet')go(tab,1)})});
 const LV=[['Starter',0],['Bronze',5],['Silver',10],['Gold',20],['Platinum',35],['Diamond',50],['Master',75],['Elite',100],['Champion',150],['Legend',200]].map(x=>({name:x[0],need:x[1]}));
@@ -517,7 +517,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
 <div id="an"><div class="ep-ann-box"><div class="ep-ann-ico">📢</div><div><span class="ep-ann-tag">ANNOUNCEMENT</span><b>today Target</b><p>Ajj AP sab ka 5 Joining ka Target ha</p></div></div></div>
 <div class="ep-card">
   <div class="ep-sec-head"><h2 class="ep-sec-title">How you earn?</h2><a class="sa" onclick="go('earn')">See all ${I('chev')}</a></div>
-  <div class="ep-earn-grid">${[['h-social','5-Star Ratings',"sub='rate';go('earn')"],['h-team','Refer Friends',"go('team')"],['h-wallet','Withdraw',"go('wallet')"]].map(x=>`<div class="ep-earn-tile" onclick="${x[2]}">${I(x[0])}<span>${x[1]}</span></div>`).join('')}</div>
+  <div class="ep-earn-grid">${[['h-social','Logo Quiz',"sub='rate';go('earn')"],['h-team','Refer Friends',"go('team')"],['h-wallet','Withdraw',"go('wallet')"]].map(x=>`<div class="ep-earn-tile" onclick="${x[2]}">${I(x[0])}<span>${x[1]}</span></div>`).join('')}</div>
 </div>
 <div class="ep-stats-3">
   <div><b id="st-dir">${lvN||0}</b><span>Direct</span></div>
@@ -530,18 +530,48 @@ cu($('#tb'),U.wallet);
 D.collection('users').where('refBy','==',UID).get().then(q=>{const n=q.docs.filter(d=>d.data().status=='approved').length;const d1=$('#st-dir'),d3=$('#st-tot');if(d1)d1.textContent=n;if(d3)d3.textContent=n}).catch(()=>{});
 D.collection('subs').where('uid','==',UID).where('day','==',DAY()).get().then(q=>{const n=q.size,r=$('#rc');if(!r)return;$('#rt').textContent=n+'/'+lim;r.setAttribute('stroke-dasharray',Math.min(1,n/Math.max(1,lim))*113+' 113')}).catch(()=>{});
 D.collection('ann').orderBy('at','desc').limit(3).get().then(q=>{const a=$('#an');if(a&&q.size)a.innerHTML=q.docs.map(d=>`<div class="ep-ann-box"><div class="ep-ann-ico">📢</div><div><span class="ep-ann-tag">ANNOUNCEMENT</span><b>${E(d.data().t)}</b><p>${E(d.data().m)}</p></div></div>`).join('')}).catch(()=>{})}
-function earn(){sub='rate';$('#v').innerHTML=`<div class="card" style="margin-bottom:12px"><h2>5-Star App Ratings</h2><p class="m">Rate apps 5 stars with a short review to earn rewards.</p></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;let J=null,dn=new Set();
-const paint=()=>{const el=$('#jl');if(!el||!J)return;const A2=(J.length?J:DEMO).filter(j=>j.type=='rate'),L=A2;el.innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.05}s"><div class="ib"${j.img?' style="padding:0;overflow:hidden"':''}>${j.img?`<img src="${E(j.img)}" style="width:100%;height:100%;object-fit:cover">`:I('star')}</div><div class="x"><b>${E(j.title)}</b>${j.desc?`<span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(j.desc)}</span>`:''}<span class="pill">${R(j.reward)}</span> <span class="m">${dn.has(j.id)?'Done. Resets 12 AM':'Instant to wallet'}</span></div><button class="btn s" data-i="${j.id}"${dn.has(j.id)?' disabled style="opacity:.45"':''}>${dn.has(j.id)?'Done':'Start'}</button></div>`).join('')||'<p class="m">No 5-star rating apps right now.</p>';
+function earn(){sub='rate';const pc=()=>TIERS[Math.min(+U.rstep||0,TIERS.length-1)],est=()=>+((+U.rwallet||0)*pc()/100).toFixed(2),cl=()=>U.rd==DAY();
+$('#v').innerHTML=`<div class="card" style="margin-bottom:12px"><h2>Logo Quiz</h2><p class="m">10 logos pehchano. Quiz ke baad Claim reward dabayen: aapke backend balance ka ${pc()}% aaj main wallet mein aa jayega.</p><p class="m" style="margin-top:6px">Backend balance: <b>${R(U.rwallet)}</b></p></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;let J=null;
+const paint=()=>{const el=$('#jl');if(!el||!J)return;const A2=(J.length?J:DEMO).filter(j=>j.type=='rate'),dn=cl(),emp=!(+U.rwallet>0);el.innerHTML=A2.map((j,i)=>`<div class="card job" style="animation-delay:${i*.05}s"><div class="ib"${j.img?' style="padding:0;overflow:hidden"':''}>${j.img?`<img src="${E(j.img)}" style="width:100%;height:100%;object-fit:cover">`:I('star')}</div><div class="x"><b>${E(j.title)}</b>${j.desc?`<span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(j.desc)}</span>`:''}<span class="pill">${pc()}% = ${R(est())}</span> <span class="m">${dn?'Done. Resets 12 AM':emp?'Backend khali hai':'Logo Quiz'}</span></div><button class="btn s" data-i="${j.id}"${dn||emp?' disabled style="opacity:.45"':''}>${dn?'Done':'Start'}</button></div>`).join('')||'<p class="m">No logo quiz jobs right now.</p>';
 document.querySelectorAll('#jl button').forEach(b=>b.onclick=()=>modal(A2.find(j=>j.id==b.dataset.i)))};
-SWR('jobs',async()=>(await D.collection('jobs').where('on','==',true).get()).docs.map(d=>({id:d.id,...d.data()})),r=>{J=r||[];paint()});
-SWR('dn_'+UID+'_'+DAY(),async()=>(await D.collection('subs').where('uid','==',UID).where('day','==',DAY()).get()).docs.map(d=>d.data().jid),r=>{dn=new Set(r||[]);paint()})}
-function modal(j){let st=0;const m=document.createElement('div');m.className='md';const rate=true;
-m.innerHTML=`<div>${j.img?`<img src="${E(j.img)}" style="width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:10px">`:''}<h2>${E(j.title)}</h2>${j.desc?`<p class="m" style="margin:4px 0">${E(j.desc)}</p>`:''}<p class="m">Reward ${R(j.reward)}. Install the app, give it 5 stars and write a short review. No proof needed.</p>${/^https?:\/\//.test(j.url||'')?`<a class="btn o" href="${E(j.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:8px 0">Open app</a>`:''}
-<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><textarea id="rv" rows="3" placeholder="Your review (min 15 characters)"></textarea><button class="btn" id="sb">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
-m.querySelectorAll('.stars svg').forEach(s=>s.onclick=()=>{st=+s.dataset.i;m.querySelectorAll('.stars svg').forEach(x=>x.classList.toggle('on',+x.dataset.i<=st))});
-$('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=$('#rv').value.trim(),pf='';
-if(st!=5||rv.length<15)return toast('Give 5 stars and write a review (15+ characters)');
-const lim=U.plan?U.daily:FREE,day=DAY(),dc=await D.collection('subs').where('uid','==',UID).where('day','==',day).get();if(dc.size>=lim)return toast('Daily limit reached ('+lim+'). Upgrade in VIP');try{await D.collection('subs').doc(UID+'_'+j.id+'_'+day).set({day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}catch(e){toast('Already submitted today or not allowed')}}}
+SWR('jobs',async()=>(await D.collection('jobs').where('on','==',true).get()).docs.map(d=>({id:d.id,...d.data()})),r=>{J=r||[];paint()})}
+const LOGOS=[['google','Google'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['whatsapp','WhatsApp'],['spotify','Spotify'],['netflix','Netflix'],['apple','Apple'],['tiktok','TikTok'],['snapchat','Snapchat'],['telegram','Telegram'],['pinterest','Pinterest'],['discord','Discord'],['paypal','PayPal'],['nike','Nike'],['adidas','Adidas'],['samsung','Samsung'],['starbucks','Starbucks'],['cocacola','Coca-Cola'],['uber','Uber'],['airbnb','Airbnb'],['github','GitHub'],['reddit','Reddit'],['twitch','Twitch'],['tesla','Tesla'],['bmw','BMW'],['ferrari','Ferrari'],['intel','Intel'],['mcdonalds','McDonald\'s'],['pepsi','Pepsi'],['ebay','eBay'],['sony','Sony'],['puma','Puma']];
+const LQ_TOTAL=10,r2=x=>Math.round(x*100)/100;
+async function lqLoad(){let g={};try{const s=await D.doc('settings/logos').get();if(s.exists)g=s.data()}catch(e){}
+let list=(g.list||[]).filter(x=>x&&x.n&&x.u);if(list.length<4)list=LOGOS.map(x=>({n:x[1],u:'https://cdn.simpleicons.org/'+x[0]}));return list}
+async function modal(j){
+if(U.rd==DAY())return toast('Aaj ka reward le chuke hain. Kal dobara aayen');
+if(!(+U.rwallet>0))return toast('Backend balance khali hai');
+if(!$('#lqcss'))document.head.insertAdjacentHTML('beforeend','<style id="lqcss">.lqb{background:#fff;border-radius:18px;height:150px;display:flex;align-items:center;justify-content:center;margin:10px 0 14px;padding:18px}.lqb img{max-width:100%;max-height:100%;object-fit:contain}.lo{display:block;width:100%;margin-top:8px;text-align:center}.lo.sel{border-color:var(--r1)!important;background:rgba(120,23,245,.28)!important;color:#fff!important}.lo.ok{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}.lo.bad{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}.lqp{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}.lqp i{display:block;height:100%;width:0;background:var(--r1);transition:.3s}</style>');
+const m=document.createElement('div');m.className='md';m.innerHTML='<div><h2>'+E(j.title)+'</h2><p class="m">Loading...</p></div>';document.body.appendChild(m);
+const list=await lqLoad();
+if(list.length<4){m.remove();return toast('Quiz abhi available nahi')}
+const pool=[...list].sort(()=>Math.random()-.5),TOT=Math.min(LQ_TOTAL,pool.length);let qi=0,done=0,score=0,sel=-1,lock=false,cur=null;
+const mk=l=>{const w=list.filter(x=>x.n!=l.n).sort(()=>Math.random()-.5).slice(0,3);return{l,o:[l,...w].sort(()=>Math.random()-.5)}};
+const show=()=>{
+if(done>=TOT||qi>=pool.length)return fin();
+cur=mk(pool[qi++]);sel=-1;lock=false;
+const nx=pool[qi];if(nx){const p=new Image();p.src=nx.u}
+m.innerHTML=`<div><h2>${E(j.title)}</h2><p class="m">Logo ${done+1} / ${TOT} &nbsp;|&nbsp; Sahi: ${score}</p><div class="lqp"><i style="width:${done/TOT*100}%"></i></div><div class="lqb"><img id="lqi" alt="logo"></div><p class="m" style="text-align:center">Ye kis brand ka logo hai?</p>${cur.o.map((o,i)=>`<button class="btn o lo" data-k="${i}">${E(o.n)}</button>`).join('')}<button class="btn" id="sb" style="margin-top:12px">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;
+const im=$('#lqi');im.onerror=()=>{if(!lock)show()};im.src=cur.l.u;
+$('#cx').onclick=()=>m.remove();
+m.querySelectorAll('.lo').forEach(b=>b.onclick=()=>{if(lock)return;sel=+b.dataset.k;m.querySelectorAll('.lo').forEach(x=>x.classList.toggle('sel',x===b))});
+$('#sb').onclick=()=>{if(lock)return;if(sel<0)return toast('Pehle koi option select karein');lock=true;
+if(cur.o[sel].n==cur.l.n)score++;done++;
+m.querySelectorAll('.lo').forEach((x,i)=>{x.classList.remove('sel');if(cur.o[i].n==cur.l.n)x.classList.add('ok');else if(i==sel)x.classList.add('bad')});
+setTimeout(show,750)}};
+const fin=()=>{
+const st=+U.rstep||0,pc=TIERS[Math.min(st,TIERS.length-1)],cr=+U.rwallet||0,ex=cr*pc/100,rel=r2(cr-ex<1?cr:ex);
+m.innerHTML=`<div><h2>Quiz complete</h2><p class="m" style="margin:8px 0">Sahi: <b>${score} / ${done}</b><br>Aaj ka reward: <b>${pc}%</b> backend se = <b>${R(rel)}</b><br>Ye main wallet mein add hoga.</p><button class="btn" id="sb">Claim reward</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;
+$('#cx').onclick=()=>m.remove();
+$('#sb').onclick=async function(){const b=this;b.disabled=true;
+try{const day=DAY(),id=UID+'_'+j.id+'_'+day,at=FV.serverTimestamp(),nr=r2(cr-rel),nw=r2((+U.wallet||0)+rel),bt=D.batch();
+bt.update(D.doc('users/'+UID),{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
+bt.set(D.doc('subs/'+id),{day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:5,review:'Logo Quiz claim',proof:'',status:'approved',at});
+bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:rel,at});
+await bt.commit();Object.assign(U,{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
+m.remove();boom();toast('Reward added: '+R(rel));if(sub=='rate')earn()}catch(e){b.disabled=false;toast('Claim nahi hua. Dobara koshish karein')}}};
+show()}
 function menu(){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(U.name)}</h2><p class="m" style="margin:4px 0 14px">${E(U.email)}<br>Invite code: ${E(U.code)}</p><button class="btn" id="lo2">Logout</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;document.body.appendChild(m);$('#cx').onclick=()=>m.remove();$('#lo2').onclick=()=>{m.remove();A.signOut()}}
 function slide(){const a=$('.nav a.on'),i=$('#ind');if(!a||!i)return;const l=a.offsetLeft,w=a.offsetWidth;if(pI){i.style.transition='none';i.style.left=pI.l+'px';i.style.width=pI.w+'px';i.offsetWidth}i.style.transition='';i.style.left=l+'px';i.style.width=w+'px';pI={l,w}}
 function vip(){const act=U.plan;$('#v').innerHTML=`<div class="bn"><div><h1>Membership</h1><p style="color:#cfe0ff">${act?'Active plan: '+E(U.plan)+' (Lifetime)':'Choose a plan to get started'}</p></div>${I('crown','bag')}</div><div id="pl"><div class="sk"></div></div>`;
