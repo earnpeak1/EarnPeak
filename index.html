@@ -530,37 +530,40 @@ cu($('#tb'),U.wallet);
 D.collection('users').where('refBy','==',UID).get().then(q=>{const n=q.docs.filter(d=>d.data().status=='approved').length;const d1=$('#st-dir'),d3=$('#st-tot');if(d1)d1.textContent=n;if(d3)d3.textContent=n}).catch(()=>{});
 D.collection('subs').where('uid','==',UID).where('day','==',DAY()).get().then(q=>{const n=q.size,r=$('#rc');if(!r)return;$('#rt').textContent=n+'/'+lim;r.setAttribute('stroke-dasharray',Math.min(1,n/Math.max(1,lim))*113+' 113')}).catch(()=>{});
 D.collection('ann').orderBy('at','desc').limit(3).get().then(q=>{const a=$('#an');if(a&&q.size)a.innerHTML=q.docs.map(d=>`<div class="ep-ann-box"><div class="ep-ann-ico">📢</div><div><span class="ep-ann-tag">ANNOUNCEMENT</span><b>${E(d.data().t)}</b><p>${E(d.data().m)}</p></div></div>`).join('')}).catch(()=>{})}
-function earn(){sub='rate';const dn=U.rd==DAY(),emp=!(+U.rwallet>0),j={id:'logoquiz',type:'rate',title:'Logo Quiz',reward:0};
-$('#v').innerHTML=`<div class="card job"><div class="ib">${I('star')}</div><div class="x"><b>Logo Quiz</b><span class="m" style="display:block">Logo pehchano, roz reward pao</span><span class="m">${dn?'Done. Resets 12 AM':emp?'Abhi available nahi':'Daily task'}</span></div><button class="btn s" id="lqs"${dn||emp?' disabled style="opacity:.45"':''}>${dn?'Done':'Start'}</button></div>`;
-$('#lqs').onclick=()=>lqModal(j)}
+function earn(){sub='rate';const dn=U.rd==DAY(),emp=!(+U.rwallet>0),j={id:'logoquiz',type:'rate',title:'Logo Quiz',reward:0},off=dn||emp;
+const stp=[['1','Identify the logo','You will see 10 brand logos, one at a time. Choose the correct brand from 4 options.'],['2','Submit your answer','Tap an option, press Submit, and the next logo appears automatically.'],['3','Claim your reward','Finish all 10 logos and claim your daily reward. It is added to your main wallet instantly.']];
+$('#v').innerHTML=`<div class="bn"><div><h1>Logo Quiz</h1><p style="color:#cfe0ff">Identify brand logos and earn a reward every day.</p></div>${I('crown','bag')}</div>
+<div class="card" style="margin-bottom:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><b style="font-size:16px">Today's quiz</b><span class="m" style="display:block;margin-top:2px">${dn?'Completed. A new quiz is available after 12 AM.':emp?'Not available right now. Please check back later.':'10 logos. One reward per day.'}</span></div><span class="pill" style="white-space:nowrap">${dn?'Completed':emp?'Unavailable':'Available'}</span></div><button class="btn" id="lqs" style="margin-top:14px;width:100%${off?';opacity:.45':''}"${off?' disabled':''}>${dn?'Come back tomorrow':emp?'Unavailable':'Start Quiz'}</button></div>
+<div class="card"><h2 style="font-size:16px;margin-bottom:10px">How it works</h2>${stp.map(x=>`<div class="job" style="margin-bottom:10px"><div class="ib" style="font-weight:800;font-size:18px">${x[0]}</div><div class="x"><b>${x[1]}</b><span class="m" style="display:block">${x[2]}</span></div></div>`).join('')}<p class="m" style="margin-top:4px">You can claim one reward per day. The daily limit resets at 12 AM.</p></div>`;
+if(!off)$('#lqs').onclick=()=>lqModal(j)}
 const LOGOS=[['google','Google'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['whatsapp','WhatsApp'],['spotify','Spotify'],['netflix','Netflix'],['apple','Apple'],['tiktok','TikTok'],['snapchat','Snapchat'],['telegram','Telegram'],['pinterest','Pinterest'],['discord','Discord'],['paypal','PayPal'],['nike','Nike'],['adidas','Adidas'],['samsung','Samsung'],['starbucks','Starbucks'],['cocacola','Coca-Cola'],['uber','Uber'],['airbnb','Airbnb'],['github','GitHub'],['reddit','Reddit'],['twitch','Twitch'],['tesla','Tesla'],['bmw','BMW'],['ferrari','Ferrari'],['intel','Intel'],['mcdonalds','McDonald\'s'],['pepsi','Pepsi'],['ebay','eBay'],['sony','Sony'],['puma','Puma']];
 const LQ_TOTAL=10,r2=x=>Math.round(x*100)/100;
 async function lqLoad(){let g={};try{const s=await D.doc('settings/logos').get();if(s.exists)g=s.data()}catch(e){}
 let list=(g.list||[]).filter(x=>x&&x.n&&x.u);if(list.length<4)list=LOGOS.map(x=>({n:x[1],u:'https://cdn.simpleicons.org/'+x[0]}));return list}
 async function lqModal(j){
-if(U.rd==DAY())return toast('Aaj ka reward le chuke hain. Kal dobara aayen');
-if(!(+U.rwallet>0))return toast('Abhi reward available nahi. Baad mein try karein');
+if(U.rd==DAY())return toast('You have already claimed today\'s reward. Come back tomorrow.');
+if(!(+U.rwallet>0))return toast('Reward is not available right now. Please try again later.');
 if(!$('#lqcss'))document.head.insertAdjacentHTML('beforeend','<style id="lqcss">.lqb{background:#fff;border-radius:18px;height:150px;display:flex;align-items:center;justify-content:center;margin:10px 0 14px;padding:18px}.lqb img{max-width:100%;max-height:100%;object-fit:contain}.lo{display:block;width:100%;margin-top:8px;text-align:center}.lo.sel{border-color:var(--r1)!important;background:rgba(120,23,245,.28)!important;color:#fff!important}.lo.ok{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}.lo.bad{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}.lqp{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0}.lqp i{display:block;height:100%;width:0;background:var(--r1);transition:.3s}</style>');
 const m=document.createElement('div');m.className='md';m.innerHTML='<div><h2>'+E(j.title)+'</h2><p class="m">Loading...</p></div>';document.body.appendChild(m);
 const list=await lqLoad();
-if(list.length<4){m.remove();return toast('Quiz abhi available nahi')}
+if(list.length<4){m.remove();return toast('Quiz is not available right now')}
 const pool=[...list].sort(()=>Math.random()-.5),TOT=Math.min(LQ_TOTAL,pool.length);let qi=0,done=0,score=0,sel=-1,lock=false,cur=null;
 const mk=l=>{const w=list.filter(x=>x.n!=l.n).sort(()=>Math.random()-.5).slice(0,3);return{l,o:[l,...w].sort(()=>Math.random()-.5)}};
 const show=()=>{
 if(done>=TOT||qi>=pool.length)return fin();
 cur=mk(pool[qi++]);sel=-1;lock=false;
 const nx=pool[qi];if(nx){const p=new Image();p.src=nx.u}
-m.innerHTML=`<div><h2>${E(j.title)}</h2><p class="m">Logo ${done+1} / ${TOT} &nbsp;|&nbsp; Sahi: ${score}</p><div class="lqp"><i style="width:${done/TOT*100}%"></i></div><div class="lqb"><img id="lqi" alt="logo"></div><p class="m" style="text-align:center">Ye kis brand ka logo hai?</p>${cur.o.map((o,i)=>`<button class="btn o lo" data-k="${i}">${E(o.n)}</button>`).join('')}<button class="btn" id="sb" style="margin-top:12px">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;
+m.innerHTML=`<div><h2>${E(j.title)}</h2><p class="m">Logo ${done+1} of ${TOT} &nbsp;|&nbsp; Correct: ${score}</p><div class="lqp"><i style="width:${done/TOT*100}%"></i></div><div class="lqb"><img id="lqi" alt="logo"></div><p class="m" style="text-align:center">Which brand is this logo?</p>${cur.o.map((o,i)=>`<button class="btn o lo" data-k="${i}">${E(o.n)}</button>`).join('')}<button class="btn" id="sb" style="margin-top:12px">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;
 const im=$('#lqi');im.onerror=()=>{if(!lock)show()};im.src=cur.l.u;
 $('#cx').onclick=()=>m.remove();
 m.querySelectorAll('.lo').forEach(b=>b.onclick=()=>{if(lock)return;sel=+b.dataset.k;m.querySelectorAll('.lo').forEach(x=>x.classList.toggle('sel',x===b))});
-$('#sb').onclick=()=>{if(lock)return;if(sel<0)return toast('Pehle koi option select karein');lock=true;
+$('#sb').onclick=()=>{if(lock)return;if(sel<0)return toast('Please select an option first');lock=true;
 if(cur.o[sel].n==cur.l.n)score++;done++;
 m.querySelectorAll('.lo').forEach((x,i)=>{x.classList.remove('sel');if(cur.o[i].n==cur.l.n)x.classList.add('ok');else if(i==sel)x.classList.add('bad')});
 setTimeout(show,750)}};
 const fin=()=>{
 const st=+U.rstep||0,pc=TIERS[Math.min(st,TIERS.length-1)],cr=+U.rwallet||0,ex=cr*pc/100,rel=r2(cr-ex<1?cr:ex);
-m.innerHTML=`<div><h2>Quiz complete</h2><p class="m" style="margin:8px 0">Sahi: <b>${score} / ${done}</b><br>Aapka reward: <b>${R(rel)}</b><br>Ye main wallet mein add hoga.</p><button class="btn" id="sb">Claim reward</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;
+m.innerHTML=`<div><h2>Quiz complete</h2><p class="m" style="margin:8px 0">Correct answers: <b>${score} / ${done}</b><br>Your reward: <b>${R(rel)}</b><br>It will be added to your main wallet.</p><button class="btn" id="sb">Claim reward</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;
 $('#cx').onclick=()=>m.remove();
 $('#sb').onclick=async function(){const b=this;b.disabled=true;
 try{const day=DAY(),id=UID+'_'+j.id+'_'+day,at=FV.serverTimestamp(),nr=r2(cr-rel),nw=r2((+U.wallet||0)+rel),bt=D.batch();
@@ -568,7 +571,7 @@ bt.update(D.doc('users/'+UID),{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
 bt.set(D.doc('subs/'+id),{day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:5,review:'Logo Quiz claim',proof:'',status:'approved',at});
 bt.set(D.doc('tx/'+id),{uid:UID,t:'Task reward',a:rel,at});
 await bt.commit();Object.assign(U,{wallet:nw,rwallet:nr,rstep:st+1,lr:id,rd:day});
-m.remove();boom();toast('Reward added: '+R(rel));if(sub=='rate')earn()}catch(e){b.disabled=false;toast('Claim nahi hua. Dobara koshish karein')}}};
+m.remove();boom();toast('Reward added: '+R(rel));if(sub=='rate')earn()}catch(e){b.disabled=false;console.error(e);toast('Claim failed ('+(e.code||'error')+'). Please try again.')}}};
 show()}
 function menu(){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(U.name)}</h2><p class="m" style="margin:4px 0 14px">${E(U.email)}<br>Invite code: ${E(U.code)}</p><button class="btn" id="lo2">Logout</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;document.body.appendChild(m);$('#cx').onclick=()=>m.remove();$('#lo2').onclick=()=>{m.remove();A.signOut()}}
 function slide(){const a=$('.nav a.on'),i=$('#ind');if(!a||!i)return;const l=a.offsetLeft,w=a.offsetWidth;if(pI){i.style.transition='none';i.style.left=pI.l+'px';i.style.width=pI.w+'px';i.offsetWidth}i.style.transition='';i.style.left=l+'px';i.style.width=w+'px';pI={l,w}}
