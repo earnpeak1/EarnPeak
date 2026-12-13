@@ -243,7 +243,58 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com";const ADM=()=>U&&(U.email||"").toLowerCase()==ADMIN,E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,M1=500,M2=500,M3=1500,gated=false,ast="stats",FREE=3,PAY="",pI=null;
-firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;D.settings({experimentalAutoDetectLongPolling:true,merge:true});D.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
+// EARNPEAK BACKEND CONNECTION
+const BACKEND_URL = "https://earnpeak-backend.umardrazofficial13.workers.dev";
+
+async function backendRequest(path, options = {}) {
+  const user = A.currentUser;
+
+  if (!user) {
+    throw new Error("Please login first");
+  }
+
+  const token = await user.getIdToken();
+
+  const response = await fetch(BACKEND_URL + path, {
+    method: options.method || "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer " + token
+    },
+    ...(options.body ? {
+      body: JSON.stringify(options.body)
+    } : {})
+  });
+
+  const data = await response.json();
+
+  if (!response.ok || data.success === false) {
+    throw new Error(data.error || "Backend request failed");
+  }
+
+  return data;
+}
+
+// ADMIN BACKEND CONNECTION TEST
+A.onAuthStateChanged(async user => {
+  if (!user) return;
+
+  if ((user.email || "").toLowerCase() !== ADMIN.toLowerCase()) {
+    return;
+  }
+
+  try {
+    const result = await backendRequest("/admin/config");
+
+    console.log("EarnPeak Backend Connected:", result);
+    toast("Admin backend connected successfully");
+  } catch (error) {
+    console.error("Backend Error:", error);
+    toast("Backend: " + error.message);
+  }
+});
+D.settings({experimentalAutoDetectLongPolling:true,merge:true});D.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 let RATE=300;const R=n=>'$'+((+n||0)/RATE).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),app=$('#app'),DAY=()=>new Date(Date.now()+18e6).toISOString().slice(0,10);
