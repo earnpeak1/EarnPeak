@@ -418,7 +418,7 @@ $('#v').innerHTML=`<div class="ep-prof-wrap">
   <div class="ep-prof-hero">
     <label class="ep-prof-av">${U.photo?`<img src="${E(U.photo)}" alt="">`:E((U.name||'?')[0].toUpperCase())}<u>✎</u><input type="file" accept="image/*" id="pf2" hidden></label>
     <div>
-      <div class="ep-greet-name" style="color:#fff"><span>${E(U.name)}</span>${I('crown')}</div>
+      <div class="ep-greet-name" style="color:#fff"><span>${E(U.name)}</span><span class="real-crown" aria-label="Crown" style="font-size:18px;line-height:1">👑</span></div>
       <div class="ep-prof-badge">★ ${E(U.plan?U.plan:'Regular Member')}</div><br>
       <span class="ep-prof-code" id="pc">${E(U.code)} ${I('copy')}</span>
     </div>
@@ -451,7 +451,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
     <div class="ep-greet-av">${U.photo?`<img src="${E(U.photo)}" alt="">`:E((U.name||'?')[0].toUpperCase())}</div>
     <div>
       <div class="m">Welcome back</div>
-      <div class="ep-greet-name"><span>${E(U.name)}</span>${I('crown')}</div>
+      <div class="ep-greet-name"><span>${E(U.name)}</span><span class="real-crown" aria-label="Crown" style="font-size:18px;line-height:1">👑</span></div>
     </div>
   </div>
   <div class="ep-bal-bar"><span>Available balance</span><b id="tb">$0.00</b></div>
@@ -472,7 +472,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
 <div id="an"><div class="ep-ann-box"><div class="ep-ann-ico">📢</div><div><span class="ep-ann-tag">ANNOUNCEMENT</span><b>today Target</b><p>Ajj AP sab ka 5 Joining ka Target ha</p></div></div></div>
 <div class="ep-card">
   <div class="ep-sec-head"><h2 class="ep-sec-title">How you earn?</h2><a class="sa" onclick="go('earn')">See all ${I('chev')}</a></div>
-  <div class="ep-earn-grid">${[['h-task','Complete Tasks',"sub='task';go('earn')"],['h-social','Rate Apps',"sub='rate';go('earn')"],['h-team','Refer Friends',"go('team')"],['h-wallet','Withdraw',"go('wallet')"]].map(x=>`<div class="ep-earn-tile" onclick="${x[2]}">${I(x[0])}<span>${x[1]}</span></div>`).join('')}</div>
+  <div class="ep-earn-grid">${[['h-social','5-Star Ratings',"sub='rate';go('earn')"],['h-team','Refer Friends',"go('team')"],['h-wallet','Withdraw',"go('wallet')"]].map(x=>`<div class="ep-earn-tile" onclick="${x[2]}">${I(x[0])}<span>${x[1]}</span></div>`).join('')}</div>
 </div>
 <div class="ep-stats-3">
   <div><b id="st-dir">${lvN||0}</b><span>Direct</span></div>
@@ -485,20 +485,18 @@ cu($('#tb'),U.wallet);
 D.collection('users').where('refBy','==',UID).get().then(q=>{const n=q.docs.filter(d=>d.data().status=='approved').length;const d1=$('#st-dir'),d3=$('#st-tot');if(d1)d1.textContent=n;if(d3)d3.textContent=n}).catch(()=>{});
 D.collection('subs').where('uid','==',UID).where('day','==',DAY()).get().then(q=>{const n=q.size,r=$('#rc');if(!r)return;$('#rt').textContent=n+'/'+lim;r.setAttribute('stroke-dasharray',Math.min(1,n/Math.max(1,lim))*113+' 113')}).catch(()=>{});
 D.collection('ann').orderBy('at','desc').limit(3).get().then(q=>{const a=$('#an');if(a&&q.size)a.innerHTML=q.docs.map(d=>`<div class="ep-ann-box"><div class="ep-ann-ico">📢</div><div><span class="ep-ann-tag">ANNOUNCEMENT</span><b>${E(d.data().t)}</b><p>${E(d.data().m)}</p></div></div>`).join('')}).catch(()=>{})}
-function earn(){$('#v').innerHTML=`<div class="seg"><b data-s="task" class="${sub=='task'?'on':''}">Tasks</b><b data-s="rate" class="${sub=='rate'?'on':''}">Rate Apps</b></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;
-document.querySelectorAll('.seg b').forEach(b=>b.onclick=()=>{sub=b.dataset.s;earn()});let J=null,dn=new Set();
-const paint=()=>{const el=$('#jl');if(!el||!J)return;const A2=J.length?J:DEMO,L=A2.filter(j=>j.type==sub);el.innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.05}s"><div class="ib"${j.img?' style="padding:0;overflow:hidden"':''}>${j.img?`<img src="${E(j.img)}" style="width:100%;height:100%;object-fit:cover">`:I(sub=='rate'?'star':'task')}</div><div class="x"><b>${E(j.title)}</b>${j.desc?`<span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(j.desc)}</span>`:''}<span class="pill">${R(j.reward)}</span> <span class="m">${dn.has(j.id)?'Done. Resets 12 AM':(sub=='rate'?'Instant to wallet':'Main wallet')}</span></div><button class="btn s" data-i="${j.id}"${dn.has(j.id)?' disabled style="opacity:.45"':''}>${dn.has(j.id)?'Done':'Start'}</button></div>`).join('')||'<p class="m">No jobs right now.</p>';
+function earn(){sub='rate';$('#v').innerHTML=`<div class="card" style="margin-bottom:12px"><h2>5-Star App Ratings</h2><p class="m">Rate apps 5 stars with a short review to earn rewards.</p></div><div id="jl"><div class="sk"></div><div class="sk"></div></div>`;let J=null,dn=new Set();
+const paint=()=>{const el=$('#jl');if(!el||!J)return;const A2=(J.length?J:DEMO).filter(j=>j.type=='rate'),L=A2;el.innerHTML=L.map((j,i)=>`<div class="card job" style="animation-delay:${i*.05}s"><div class="ib"${j.img?' style="padding:0;overflow:hidden"':''}>${j.img?`<img src="${E(j.img)}" style="width:100%;height:100%;object-fit:cover">`:I('star')}</div><div class="x"><b>${E(j.title)}</b>${j.desc?`<span class="m" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${E(j.desc)}</span>`:''}<span class="pill">${R(j.reward)}</span> <span class="m">${dn.has(j.id)?'Done. Resets 12 AM':'Instant to wallet'}</span></div><button class="btn s" data-i="${j.id}"${dn.has(j.id)?' disabled style="opacity:.45"':''}>${dn.has(j.id)?'Done':'Start'}</button></div>`).join('')||'<p class="m">No 5-star rating apps right now.</p>';
 document.querySelectorAll('#jl button').forEach(b=>b.onclick=()=>modal(A2.find(j=>j.id==b.dataset.i)))};
 SWR('jobs',async()=>(await D.collection('jobs').where('on','==',true).get()).docs.map(d=>({id:d.id,...d.data()})),r=>{J=r||[];paint()});
 SWR('dn_'+UID+'_'+DAY(),async()=>(await D.collection('subs').where('uid','==',UID).where('day','==',DAY()).get()).docs.map(d=>d.data().jid),r=>{dn=new Set(r||[]);paint()})}
-function modal(j){let st=0;const m=document.createElement('div');m.className='md';const rate=j.type=='rate';
-m.innerHTML=`<div>${j.img?`<img src="${E(j.img)}" style="width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:10px">`:''}<h2>${E(j.title)}</h2>${j.desc?`<p class="m" style="margin:4px 0">${E(j.desc)}</p>`:''}<p class="m">Reward ${R(j.reward)}. ${rate?'Install the app, give it 5 stars and write a short review. No proof needed.':'Complete the task and add proof.'}</p>${/^https?:\/\//.test(j.url||'')?`<a class="btn o" href="${E(j.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:8px 0">Open app</a>`:''}
-${rate?`<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><textarea id="rv" rows="3" placeholder="Your review (min 15 characters)"></textarea>`:'<div style="height:10px"></div>'}
-${rate?'':'<input id="pf" placeholder="Proof screenshot link">'}<button class="btn" id="sb">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
+function modal(j){let st=0;const m=document.createElement('div');m.className='md';const rate=true;
+m.innerHTML=`<div>${j.img?`<img src="${E(j.img)}" style="width:72px;height:72px;border-radius:18px;object-fit:cover;margin-bottom:10px">`:''}<h2>${E(j.title)}</h2>${j.desc?`<p class="m" style="margin:4px 0">${E(j.desc)}</p>`:''}<p class="m">Reward ${R(j.reward)}. Install the app, give it 5 stars and write a short review. No proof needed.</p>${/^https?:\/\//.test(j.url||'')?`<a class="btn o" href="${E(j.url)}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin:8px 0">Open app</a>`:''}
+<div class="stars">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-i="${i}"><use href="#i-star"/></svg>`).join('')}</div><textarea id="rv" rows="3" placeholder="Your review (min 15 characters)"></textarea><button class="btn" id="sb">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
 m.querySelectorAll('.stars svg').forEach(s=>s.onclick=()=>{st=+s.dataset.i;m.querySelectorAll('.stars svg').forEach(x=>x.classList.toggle('on',+x.dataset.i<=st))});
-$('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=rate?$('#rv').value.trim():'',pf=rate?'':$('#pf').value.trim();
-if(rate&&(st!=5||rv.length<15))return toast('Give 5 stars and write a review (15+ characters)');if(!rate&&!pf)return toast('Add proof link');
-const lim=U.plan?U.daily:FREE,day=DAY(),dc=await D.collection('subs').where('uid','==',UID).where('day','==',day).get();if(dc.size>=lim)return toast('Daily limit reached ('+lim+'). Upgrade in VIP');try{await D.collection('subs').doc(UID+'_'+j.id+'_'+day).set({day,uid:UID,name:U.name,jid:j.id,title:j.title,type:j.type,reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}catch(e){toast('Already submitted today or not allowed')}}}
+$('#cx').onclick=()=>m.remove();$('#sb').onclick=async()=>{const rv=$('#rv').value.trim(),pf='';
+if(st!=5||rv.length<15)return toast('Give 5 stars and write a review (15+ characters)');
+const lim=U.plan?U.daily:FREE,day=DAY(),dc=await D.collection('subs').where('uid','==',UID).where('day','==',day).get();if(dc.size>=lim)return toast('Daily limit reached ('+lim+'). Upgrade in VIP');try{await D.collection('subs').doc(UID+'_'+j.id+'_'+day).set({day,uid:UID,name:U.name,jid:j.id,title:j.title,type:'rate',reward:j.reward,stars:st,review:rv,proof:pf,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Submitted for review')}catch(e){toast('Already submitted today or not allowed')}}}
 function menu(){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(U.name)}</h2><p class="m" style="margin:4px 0 14px">${E(U.email)}<br>Invite code: ${E(U.code)}</p><button class="btn" id="lo2">Logout</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;document.body.appendChild(m);$('#cx').onclick=()=>m.remove();$('#lo2').onclick=()=>{m.remove();A.signOut()}}
 function slide(){const a=$('.nav a.on'),i=$('#ind');if(!a||!i)return;const l=a.offsetLeft,w=a.offsetWidth;if(pI){i.style.transition='none';i.style.left=pI.l+'px';i.style.width=pI.w+'px';i.offsetWidth}i.style.transition='';i.style.left=l+'px';i.style.width=w+'px';pI={l,w}}
 function vip(){const act=U.plan;$('#v').innerHTML=`<div class="bn"><div><h1>Membership</h1><p style="color:#cfe0ff">${act?'Active plan: '+E(U.plan)+' (Lifetime)':'Choose a plan to get started'}</p></div>${I('crown','bag')}</div><div id="pl"><div class="sk"></div></div>`;
