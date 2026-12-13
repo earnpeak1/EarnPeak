@@ -254,6 +254,51 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 .ep-prof-wallet b { font-size: 26px; font-weight: 800; }
 .ep-prof-wallet button { background: #fff; color: var(--r2); border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 14px; cursor: pointer; }
 </style>
+<style id="polish-v2">
+/* 1. Home: How you earn - equal tiles */
+.ep-earn-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;align-items:stretch}
+.ep-earn-tile{min-height:92px;justify-content:center;padding:14px 6px!important;border-radius:18px!important;font-size:12.5px!important;line-height:1.25;background:var(--tile);border:1px solid var(--b)}
+.ep-earn-tile .ic{width:30px!important;height:30px!important;flex:none}
+.ep-earn-tile span{display:block;width:100%;text-align:center}
+/* 3. Signup: compact + professional */
+.auth{justify-content:flex-start!important;padding:28px 18px 24px!important;min-height:100vh;min-height:100dvh}
+.auth .lg{font-size:26px!important;margin-bottom:2px!important}
+.auth .lg svg{width:44px!important;height:44px!important}
+.auth>p.m{margin-bottom:14px!important;font-size:13.5px}
+.auth .seg{margin-bottom:12px!important;padding:4px!important;border-radius:16px!important;background:rgba(255,255,255,.85)}
+.auth .seg b{padding:10px 8px!important;font-size:14.5px;letter-spacing:.2px}
+.auth>.card{padding:18px 16px!important;border-radius:22px!important;background:#fff!important;border:1px solid #e9dff7!important;box-shadow:0 14px 34px rgba(81,7,177,.10)!important;position:relative}
+.auth>.card::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7817f5,#a56bff,#5107b1)}
+.auth input{height:46px!important;font-size:14.5px;border-radius:12px!important;margin-bottom:10px!important}
+.auth .cb,.auth .dl{min-height:46px!important;padding:0 14px!important;border-radius:12px!important;font-size:14.5px}
+.auth .dl{margin-bottom:10px!important}
+.auth .cp{margin-bottom:10px!important}
+.auth .btn{height:48px!important;font-size:15.5px!important;border-radius:14px!important;margin-top:6px!important;letter-spacing:.3px}
+/* 4. Membership cards (choose plan page) */
+.pcard{border:1.5px solid #e6dcf5!important;border-radius:18px!important;padding:16px 16px 16px 20px!important;position:relative;overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(81,7,177,.06)!important;gap:14px!important}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#7817f5,#5107b1);opacity:.28;transition:.25s}
+.pcard.sel{transform:none!important;border-color:var(--r1)!important;background:linear-gradient(135deg,#f8f2ff,var(--card))!important;box-shadow:0 10px 26px rgba(120,23,245,.16)!important}
+.pcard.sel::before{opacity:1}
+.pck{width:26px!important;height:26px!important}
+.pci b{font-size:16px!important;text-transform:none!important;font-weight:800;letter-spacing:0!important}
+.pks{margin:6px 0 0!important}
+.pk{font-size:11.5px!important;font-weight:700;padding:3px 10px!important;background:#f1e8ff!important;color:var(--r2)!important}
+.pk.g{background:#fff6dc!important;color:#8a5a00!important;border:1px solid #f1d98c}
+.pcp{font-size:19px!important;font-weight:800;color:var(--r2)!important;background:#f3ebff;padding:7px 12px;border-radius:12px;white-space:nowrap}
+/* Membership tab cards */
+.plc{border-radius:20px!important;padding:18px 18px 18px 22px!important;position:relative;overflow:hidden;border:1px solid #e6dcf5!important;box-shadow:0 6px 18px rgba(81,7,177,.08)!important}
+.plc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#7817f5,#5107b1)}
+.plc h2{font-size:18px!important;font-weight:800}
+.plc .pill{font-size:17px!important;background:#f3ebff!important;color:var(--r2)!important;padding:6px 12px!important;border-radius:12px!important}
+.plc .pks{margin:10px 0 14px!important}
+.plc .btn{width:100%;height:46px;border-radius:14px}
+/* 5. Payment / admin number box */
+.payc{background:var(--card)!important;color:var(--t)!important;border:1px solid #e6dcf5!important;border-radius:20px!important;padding:16px!important;box-shadow:0 8px 22px rgba(81,7,177,.09);position:relative;overflow:hidden}
+.payc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#7817f5,#a56bff,#5107b1)}
+.payc span{color:var(--m)!important;font-size:12px!important;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+.payc pre{background:var(--tile);border:1.5px dashed #cdb6f2;border-radius:14px;padding:13px 14px;font:800 17px/1.5 inherit!important;font-family:inherit;color:var(--r2);margin:10px 0 12px!important;letter-spacing:.4px}
+.payc .btn{width:100%;justify-content:center!important;height:44px;border-radius:12px}
+</style>
 </head><body>
 <div class="aur"><i></i><i></i><i></i></div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -500,7 +545,7 @@ const lim=U.plan?U.daily:FREE,day=DAY(),dc=await D.collection('subs').where('uid
 function menu(){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(U.name)}</h2><p class="m" style="margin:4px 0 14px">${E(U.email)}<br>Invite code: ${E(U.code)}</p><button class="btn" id="lo2">Logout</button><button class="btn o" style="margin-top:8px" id="cx">Close</button></div>`;document.body.appendChild(m);$('#cx').onclick=()=>m.remove();$('#lo2').onclick=()=>{m.remove();A.signOut()}}
 function slide(){const a=$('.nav a.on'),i=$('#ind');if(!a||!i)return;const l=a.offsetLeft,w=a.offsetWidth;if(pI){i.style.transition='none';i.style.left=pI.l+'px';i.style.width=pI.w+'px';i.offsetWidth}i.style.transition='';i.style.left=l+'px';i.style.width=w+'px';pI={l,w}}
 function vip(){const act=U.plan;$('#v').innerHTML=`<div class="bn"><div><h1>Membership</h1><p style="color:#cfe0ff">${act?'Active plan: '+E(U.plan)+' (Lifetime)':'Choose a plan to get started'}</p></div>${I('crown','bag')}</div><div id="pl"><div class="sk"></div></div>`;
-SWR('plans',async()=>(await D.collection('plans').orderBy('price').get()).docs.map(d=>({id:d.id,...d.data()})),P=>{const el=$('#pl');if(!el)return;P=P||[];el.innerHTML=P.map((p,i)=>`<div class="card" style="animation:up .5s ${i*.06}s backwards"><div class="top" style="margin:0"><h2>${E(p.name)}</h2><span class="pill" style="font-size:18px">${R(p.price)}</span></div><div class="pks"><span class="pk g">Lifetime</span>${p.desc?`<span class="pk">${E(p.desc)}</span>`:''}</div><button class="btn s" data-p="${p.id}"${act&&U.plan==p.name?' disabled':''}>${act&&U.plan==p.name?'Current plan':'Choose plan'}</button></div>`).join('')||'<p class="m">No plans yet.</p>';
+SWR('plans',async()=>(await D.collection('plans').orderBy('price').get()).docs.map(d=>({id:d.id,...d.data()})),P=>{const el=$('#pl');if(!el)return;P=P||[];el.innerHTML=P.map((p,i)=>`<div class="card plc" style="animation:up .5s ${i*.06}s backwards"><div class="top" style="margin:0"><h2>${E(p.name)}</h2><span class="pill" style="font-size:18px">${R(p.price)}</span></div><div class="pks"><span class="pk g">Lifetime</span>${p.desc?`<span class="pk">${E(p.desc)}</span>`:''}</div><button class="btn s" data-p="${p.id}"${act&&U.plan==p.name?' disabled':''}>${act&&U.plan==p.name?'Current plan':'Choose plan'}</button></div>`).join('')||'<p class="m">No plans yet.</p>';
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>buy(P.find(p=>p.id==b.dataset.p)))})}
 function buy(p){const m=document.createElement('div');m.className='md';m.innerHTML=`<div><h2>${E(p.name)} - ${R(p.price)}</h2><p class="m" style="white-space:pre-wrap;margin:8px 0 12px">Send ${R(p.price)} to:\n${E(PAY||'Ask the admin for payment details')}\nThen enter your transaction ID below.</p><input id="ti" placeholder="Transaction ID"><input id="sn2" placeholder="Sender name / account number"><button class="btn" id="sb2">Submit</button><button class="btn o" style="margin-top:8px" id="cx">Cancel</button></div>`;document.body.appendChild(m);
 $('#cx').onclick=()=>m.remove();$('#sb2').onclick=async()=>{const t=$('#ti').value.trim();const sd=$('#sn2').value.trim();if(t.length<4||!sd)return toast('Enter transaction ID and sender');await D.collection('buys').add({uid:UID,name:U.name,pid:p.id,plan:p.name,price:p.price,daily:p.daily,bonus:p.bonus,days:p.days,tid:t,sender:sd,status:'pending',at:FV.serverTimestamp()});m.remove();boom();toast('Sent. Admin will activate your plan')}}
@@ -541,4 +586,15 @@ addEventListener('popstate',e=>{const md=document.querySelector('.md');if(md){md
 </script>
 <script src="team.js"></script>
 <script src="ui.js"></script>
-<script src="tasks.js"></script></body></html>
+<script src="tasks.js"></script><script>/* hide duplicate Direct/Indirect/Total team box */
+(function(){var q=0;function dd(){q=0;var v=document.getElementById('v');if(!v)return;
+var re=/^\d+\s*Direct\s*\d+\s*Indirect\s*\d+\s*Total team$/i;
+var m=[].filter.call(v.querySelectorAll('div'),function(d){return re.test((d.textContent||'').replace(/\s+/g,' ').trim())});
+m=m.filter(function(d){return !(d.parentElement&&m.indexOf(d.parentElement)>-1)});
+if(m.length<2)return;
+var keep=m.filter(function(d){return d.classList.contains('ep-stats-3')})[0]||m[0];
+m.forEach(function(d){if(d!==keep)d.style.display='none'})}
+function sch(){if(!q){q=1;requestAnimationFrame(dd)}}
+new MutationObserver(sch).observe(document.body,{childList:true,subtree:true});window.addEventListener('load',sch)})();
+</script>
+</body></html>
