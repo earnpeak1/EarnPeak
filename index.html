@@ -204,6 +204,7 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 #an .card b{display:block;font-size:17px;line-height:1.35}#an .card b::before{content:"ANNOUNCEMENT";display:table;margin-bottom:6px;padding:3px 10px;border-radius:20px;background:#fff;color:#5b21b6;font-size:10px;font-weight:800;letter-spacing:1.5px}
 #an .card .m{color:#efe6ff!important;margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
 @keyframes anw{0%,70%,100%{transform:rotate(0)}76%,88%{transform:rotate(-12deg)}82%,94%{transform:rotate(12deg)}}@keyframes anin{from{opacity:0;transform:translateY(12px)}}</style>
+<style id="navfix">.nav{top:auto;height:auto;align-items:flex-start}.nav .ind{bottom:auto;height:56px}</style>
 </head><body>
 <div class="aur"><i></i><i></i><i></i></div>
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -285,6 +286,13 @@ A.onAuthStateChanged(async user => {
   }
 
   try {
+    await user.reload();
+    if (!user.emailVerified) {
+      await user.sendEmailVerification();
+      toast("Verification email sent. Check Inbox and Spam, tap the link, then refresh.");
+      return;
+    }
+    await user.getIdToken(true);
     const result = await backendRequest("/admin/config");
 
     console.log("EarnPeak Backend Connected:", result);
