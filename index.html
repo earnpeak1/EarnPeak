@@ -470,12 +470,17 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 <script>setTimeout(function(){var s=document.getElementById('sl2');if(s)s.textContent='Slow network, still loading...'},6000);setTimeout(function(){var s=document.getElementById('sl2');if(s)s.innerHTML='Taking too long. <a href="" style="color:#7817f5;font-weight:700">Tap to reload</a>'},20000)</script><canvas id="cv"></canvas>
 <script src="firebase.js"></script>
 <script src="quiz.js"></script>
-<script>window.firebase||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"><\/script>')</script>
+<script>window.firebase||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"><\/script>')</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script>(window.firebase&&firebase.appCheck)||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><\/script>')</script>
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com";const ADM=()=>U&&(U.email||"").toLowerCase()==ADMIN,E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let DIRECT=20,PCT=10,SIGNUP=10,MINW=500,M1=500,M2=500,M3=1500,gated=false,ast="stats",FREE=3,PAY="",pI=null;
-firebase.initializeApp(cfg);const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
+firebase.initializeApp(cfg);
+// App Check: Fraud Defense (reCAPTCHA Enterprise) ki website key ID yahan paste karein
+const APPCHECK_KEY='6LdbrkcuAAAAAK0GRAHA1_1clCj9sI6dHfgYVzAl';
+if(APPCHECK_KEY&&firebase.appCheck)firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
+const A=firebase.auth(),D=firebase.firestore(),FV=firebase.firestore.FieldValue;
 // EARNPEAK BACKEND CONNECTION
 const BACKEND_URL = "https://earnpeak-backend.umardrazofficial13.workers.dev";
 
