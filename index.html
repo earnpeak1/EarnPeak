@@ -247,6 +247,22 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 .nav .ni-rank{color:inherit}.nav a.tap .ni-rank{animation:niflip .6s ease-in-out}
 @media(prefers-reduced-motion:reduce){.rk *,.rk-hero::after{animation:none!important}}
 </style>
+<style id="balart">
+.ep-bal-bar{position:relative;overflow:hidden;background:linear-gradient(125deg,#3b0f8c,#5b21b6 55%,#7c3aed)}
+.ep-bal-bar>span,.ep-bal-bar>b,.ep-bal-bar>small{position:relative;z-index:1}
+.ep-art{position:absolute;right:8px;bottom:6px;width:44%;height:calc(100% - 12px);pointer-events:none}
+.ep-art .br{transform-box:fill-box;transform-origin:bottom;animation:abar .7s ease-out backwards}
+.ep-art .ln{stroke-dasharray:100;animation:aline 4s ease-in-out infinite}
+.ep-art .hd{animation:ahead 4s ease-in-out infinite}
+.ep-art .c1{animation:afl 3s ease-in-out infinite}.ep-art .c2{animation:afl 2.400s -.8s ease-in-out infinite}.ep-art .c3{animation:afl 2.800s -1.5s ease-in-out infinite}
+.ep-bal-bar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:50px;background:linear-gradient(90deg,#0000,#ffffff26,#0000);transform:translateX(-100px) skewX(-18deg);animation:ashine 4s ease-in-out infinite}
+@keyframes abar{from{transform:scaleY(0)}}
+@keyframes aline{0%{stroke-dashoffset:100}35%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ahead{0%,30%{opacity:0}40%,90%{opacity:1}100%{opacity:0}}
+@keyframes afl{50%{transform:translateY(-6px)}}
+@keyframes ashine{55%,100%{transform:translateX(520px) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){.ep-art *,.ep-bal-bar::after{animation:none!important}}
+</style>
 <style id="navicons">
 .nav .ni{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .nav .ni *{transform-box:fill-box;transform-origin:center}
@@ -682,7 +698,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
       <div class="ep-greet-name"><span>${E(U.name)}</span><svg class="real-crown" viewBox="0 0 24 24" width="20" height="20" aria-label="Crown" style="flex:none"><path fill="#fbbf24" stroke="#b45309" stroke-width="1.200" stroke-linejoin="round" d="M3 8l4.500 3.500L12 5l4.500 6.500L21 8l-2 11H5z"/></svg></div>
     </div>
   </div>
-  <div class="ep-bal-bar"><span>Available balance</span><b id="tb">$0.00</b><small>Min withdraw: ${R(WM()[1])}</small></div>
+  <div class="ep-bal-bar"><svg class="ep-art" viewBox="0 -4 134 100" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><rect class="br" x="14" y="68" width="15" height="24" rx="4" fill="#ffffff" fill-opacity="0.16" style="animation-delay:0.0s"/><rect class="br" x="38" y="56" width="15" height="36" rx="4" fill="#ffffff" fill-opacity="0.23" style="animation-delay:0.12s"/><rect class="br" x="62" y="44" width="15" height="48" rx="4" fill="#ffffff" fill-opacity="0.30000000000000004" style="animation-delay:0.24s"/><rect class="br" x="86" y="26" width="15" height="66" rx="4" fill="#ffffff" fill-opacity="0.37" style="animation-delay:0.36s"/><path class="ln" pathLength="100" d="M10 70L38 54 58 60 104 20" fill="none" stroke="#86efac" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><path class="hd" d="M92 18h14v14" fill="none" stroke="#86efac" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/><g class="c1"><circle cx="30" cy="26" r="12" fill="#fbbf24" stroke="#fde68a" stroke-width="1.500"/><text x="30" y="30.560000000000002" text-anchor="middle" font-size="13.799999999999999" font-weight="800" fill="#78350f" font-family="sans-serif">$</text></g><g class="c2"><circle cx="66" cy="14" r="8" fill="#fbbf24" stroke="#fde68a" stroke-width="1.500"/><text x="66" y="17.04" text-anchor="middle" font-size="9.2" font-weight="800" fill="#78350f" font-family="sans-serif">$</text></g><g class="c3"><circle cx="119" cy="48" r="9" fill="#fbbf24" stroke="#fde68a" stroke-width="1.500"/><text x="119" y="51.42" text-anchor="middle" font-size="10.35" font-weight="800" fill="#78350f" font-family="sans-serif">$</text></g></svg><span>Available balance</span><b id="tb">$0.00</b><small>Min withdraw: ${R(WM()[1])}</small></div>
   <svg style="display:none"><circle id="rc"/></svg><b id="rt" hidden></b>
   <div class="ep-btn-row">
     <button class="btn" onclick="go('wallet')">Withdraw</button>
