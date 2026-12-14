@@ -1,12 +1,1 @@
-(function(){
-  if(window.__flagsBooted)return;
-  window.__flagsBooted=true;
-  const run=()=>{
-    if(!window.firebase||!firebase.apps||!firebase.apps.length)return;
-    firebase.firestore().doc('settings/app').get().then(s=>{
-      if(s.exists&&typeof window.applyAppFlags==='function')window.applyAppFlags(s.data());
-    }).catch(()=>{});
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);
-  else run();
-})();
+!function(){if(window.__flagsBooted)return;window.__flagsBooted=!0;const e=()=>{window.firebase&&firebase.apps&&firebase.apps.length&&firebase.firestore().doc("settings/app").get().then((e=>{e.exists&&"function"==typeof window.applyAppFlags&&window.applyAppFlags(e.data())})).catch((()=>{}))};"loading"===document.readyState?document.addEventListener("DOMContentLoaded",e):e()}();
