@@ -137,7 +137,7 @@ async function setSt(id,u,st,m,amts,bamts,planRBonus){if(window._bz)return;windo
 async function _setSt(id,u,st,m,amts,bamts,planRBonus){
   const bt=D.batch(),d={status:st};
   if(st=='approved'&&!u.paid){
-    d.paid=true;
+    d.paid=true;d.approvedAt=FV.serverTimestamp();
     let pl=null,buyRef=null;
     const planName=u.plan||(await (async()=>{
       try{
@@ -207,8 +207,10 @@ $('#hs').onclick=send;$('#hin').onkeydown=e=>{if(e.key=='Enter')send()};$('#hx')
 const AV={
 stats:async()=>{const us=(await D.collection('users').get()).docs.map(d=>d.data()),sum=f=>us.reduce((a,u)=>a+(u[f]||0),0),[s1,w1]=await Promise.all([D.collection('subs').where('status','==','pending').get(),D.collection('withdraws').where('status','==','pending').get()]);
 av(`<div class="gr">${[['Total Users',us.length,'team'],['Pending Accounts',us.filter(u=>u.status=='pending').length,'clock'],['Pending Tasks',s1.size,'task'],['Pending Withdrawals',w1.size,'bank'],['Main Wallets',R(sum('wallet')),'wallet'],['Backend Wallets',R(sum('rwallet')),'bank']].map(x=>`<div class="sc"><div class="ico">${I(x[2])}</div><div><span>${x[0]}</span><b>${x[1]}</b></div></div>`).join('')}</div>`)},
-users:async()=>{const ds=(await D.collection('users').orderBy('at','desc').limit(200).get()).docs;av(`<input id="us" placeholder="Search name, email, phone or code"><div id="ul"></div>`);
-const L=t=>{$('#ul').innerHTML=ds.filter(x=>!window.uF||x.data().status==window.uF).filter(d=>JSON.stringify([d.data().name,d.data().email,d.data().phone,d.data().code]).toLowerCase().includes(t.toLowerCase())).map(d=>{const u=d.data();return`<div class="ur" data-u="${d.id}"><div class="pav s">${E((u.name||"?")[0].toUpperCase())}</div><div class="x"><b>${E(u.name)}</b><span class="m">${E(u.email)}</span></div><div class="rt"><span class="pill">${R(u.wallet)}</span><span class="m" style="font-size:11px">Backend ${R(u.rwallet)}</span><span class="chip ${E(u.status)}">${E(u.status)}</span></div></div>`}).join('')||'<p class="m">No users</p>';document.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>ued(c.dataset.u))};L('');$('#us').oninput=e=>L(e.target.value)},
+users:async()=>{const ds=(await D.collection('users').orderBy('at','desc').limit(200).get()).docs;av(`<input id="us" placeholder="Search name, email, phone or code"><div class="xf"><button type="button" data-f="approved">Approved</button><button type="button" data-f="blocked">Blocked</button><span id="xc"></span></div><div id="ul"></div>`);
+const L=t=>{const f=window.uF=='blocked'?'blocked':'approved',list=ds.filter(x=>x.data().status==f).filter(d=>JSON.stringify([d.data().name,d.data().email,d.data().phone,d.data().code]).toLowerCase().includes(t.toLowerCase()));
+document.querySelectorAll('[data-f]').forEach(c=>{c.className=c.dataset.f==f?'on':'';c.onclick=()=>{window.uF=c.dataset.f;L($('#us').value)}});$('#xc').textContent=list.length+' users';
+$('#ul').innerHTML=list.map(d=>{const u=d.data();return`<div class="xu" data-u="${d.id}"><div class="xu-t"><i>${E((u.name||'?')[0].toUpperCase())}</i><div><b>${E(u.name)}</b><small>${E(u.email)}</small><small>${E(u.phone||'')}${u.code?' &middot; '+E(u.code):''}</small></div><em class="${f}">${f}</em></div><div class="xu-b"><div><small>Main wallet</small><b>${R(u.wallet)}</b></div><div><small>Backend</small><b>${R(u.rwallet)}</b></div><span>Manage &rsaquo;</span></div></div>`}).join('')||'<p class="m">No users found</p>';document.querySelectorAll('[data-u]').forEach(c=>c.onclick=()=>ued(c.dataset.u))};L('');$('#us').oninput=e=>L(e.target.value)},
 acc:async()=>{const [q,bq]=await Promise.all([D.collection('users').where('status','==','pending').get(),D.collection('buys').where('status','==','pending').get()]);const bm={};bq.docs.forEach(d=>{const b=d.data();bm[b.uid]=b});const rm=await rqUsers(q.docs.map(d=>d.data().refBy));av(q.docs.map(d=>{const u=d.data(),b=bm[d.id]||{};return rqCard({name:u.name,email:u.email,sub:E(u.phone||'')+(u.country?' • '+E(u.country):''),plan:b.plan,tid:b.tid,sender:b.sender,price:b.price,ref:rqRef(u,rm),btns:`<button class="btn s" data-y="${d.id}">Approve</button><button class="btn o s" data-n="${d.id}">Reject</button>`})}).join('')||'<p class="m">No pending accounts.</p>');
 document.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{b.disabled=true;setSt(b.dataset.y,q.docs.find(x=>x.id==b.dataset.y).data(),'approved')});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{b.disabled=true;setSt(b.dataset.n,{},'rejected')})},
@@ -323,15 +325,45 @@ shell()});
 </script>
 <script src="teamsync.js"></script>
 <script src="adminx.js"></script>
-<script src="backend.js"></script><script>
-/* WhatsApp group link box */
-(function(){function add(){var av=document.getElementById('av');if(!av||document.getElementById('wabox'))return;
-var d=document.createElement('div');d.id='wabox';d.className='card';d.style.margin='0 0 12px';
-d.innerHTML='<b style="display:block;margin-bottom:4px">WhatsApp Group Link</b><p class="m" style="margin:0 0 8px">Shown on the user home page. Leave empty to hide.</p><input id="waurl" type="url" placeholder="https://chat.whatsapp.com/..."><button class="btn" id="wasave" type="button">Save link</button><p class="m" id="wamsg" style="margin:6px 0 0"></p>';
-av.parentNode.insertBefore(d,av);var i=d.querySelector('#waurl'),b=d.querySelector('#wasave'),m=d.querySelector('#wamsg'),ref=firebase.firestore().doc('settings/config');
-ref.get().then(function(c){if(c.exists&&c.data().wa&&!i.value)i.value=c.data().wa}).catch(function(){});
-b.onclick=function(){var u=i.value.trim();if(u&&!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|wa\.me)\//.test(u)){m.textContent='Please paste a valid WhatsApp link starting with https://';return}
-b.disabled=true;ref.set({wa:u},{merge:true}).then(function(){m.textContent=u?'Saved':'Removed'}).catch(function(){m.textContent='Could not save. Try again.'}).then(function(){b.disabled=false})}}
+<script src="backend.js"></script><style>
+.xf{display:flex;align-items:center;gap:8px;margin:10px 0}.xf button{border:1px solid #d8c8f5;background:#fff;color:#4c1d95;border-radius:20px;padding:7px 16px;font:600 12px inherit;font-family:inherit}.xf button.on{background:#4c1d95;color:#fff}.xf span{margin-left:auto;font-size:12px;color:#6b6b76}
+.xu{background:#fff;border:1px solid #ece4fb;border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 4px 14px rgba(46,16,101,.07);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.xu-t{display:flex;align-items:center;gap:12px;padding:12px}.xu-t>i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:linear-gradient(135deg,#7c3aed,#3b0f8c)}.xu-t>div{flex:1;min-width:0}.xu-t b{display:block;font-size:14px;color:#1a1a1d}.xu-t small{display:block;font-size:11px;color:#6b6b76;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xu-t em{align-self:flex-start;font-style:normal;font-size:10px;font-weight:700;text-transform:capitalize;padding:3px 9px;border-radius:20px;background:#dcfce7;color:#15803d}.xu-t em.blocked{background:#fee2e2;color:#b91c1c}
+.xu-b{display:flex;align-items:center;gap:22px;padding:9px 12px;background:#faf8ff;border-top:1px solid #f0eafb}.xu-b small{display:block;font-size:10px;color:#6b6b76}.xu-b b{font-size:13px;color:#4c1d95}.xu-b span{margin-left:auto;font-size:12px;font-weight:600;color:#6d28d9}
+#wabox,#rwbox{position:relative;z-index:5}.xt{display:flex;gap:8px;margin-bottom:8px;align-items:center}.xt input{flex:1;min-width:0;margin:0}.xt span{font-size:12px;color:#6b6b76}
+</style>
+<script>
+/* WhatsApp link + Daily reward (admin) */
+(function(){var settled=false;
+function fs(){return firebase.firestore()}
+function $i(i){return document.getElementById(i)}
+function day(ms){return new Date(ms+18000000).toISOString().slice(0,10)}
+function save(data,msg,btn){msg.textContent='Saving...';btn.disabled=true;var done=false;
+var t=setTimeout(function(){if(!done){msg.textContent='No response yet. Check your internet and try again.';btn.disabled=false}},10000);
+fs().doc('settings/config').set(data,{merge:true}).then(function(){msg.textContent='Saved successfully'}).catch(function(e){msg.textContent='Not saved: '+(e.code||e.message)}).then(function(){done=true;clearTimeout(t);btn.disabled=false})}
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#wasave,#rwsave');if(!b)return;e.preventDefault();e.stopPropagation();
+if(b.id=='wasave'){var u=$i('waurl').value.trim(),m=$i('wamsg');if(u&&!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|wa\.me)\//i.test(u)){m.textContent='Paste a valid WhatsApp link starting with https://';return}save({wa:u},m,b);return}
+var tiers=[];for(var i=0;i<4;i++){var n=+$i('rn'+i).value,d=+$i('rd'+i).value;if(n>0&&d>0)tiers.push({n:n,usd:d})}
+tiers.sort(function(a,c){return a.n-c.n});var on=$i('rwon').checked,old=window._rw||{};
+window._rw={on:on,tiers:tiers,since:on&&old.on&&old.since?old.since:day(Date.now())};save({reward:window._rw},$i('rwmsg'),b)},true);
+function settle(){if(settled)return;settled=true;var D=fs();
+D.doc('settings/config').get().then(function(c){var cf=c.data()||{},r=cf.reward,rate=+cf.rate||300;if(!r||!r.on||!r.tiers||!r.tiers.length)return;
+var today=day(Date.now()),from=new Date(Date.now()-8*864e5);
+return D.collection('users').where('approvedAt','>=',from).get().then(function(q){var g={};q.docs.forEach(function(x){var u=x.data();if(!u.refBy||!u.approvedAt)return;var k=day(u.approvedAt.toMillis());if(k>=today||k<r.since)return;g[u.refBy+'|'+k]=(g[u.refBy+'|'+k]||0)+1});
+return Promise.all(Object.keys(g).map(function(key){var p=key.split('|'),uid=p[0],k=p[1],tier=null;r.tiers.forEach(function(t){if(g[key]>=t.n)tier=t});if(!tier)return 0;
+var amt=Math.round(tier.usd*rate*100)/100,ur=D.doc('users/'+uid),tr=D.doc('tx/rw_'+uid+'_'+k);
+return D.runTransaction(function(T){return T.get(tr).then(function(done){if(done.exists)return 0;return T.get(ur).then(function(us){if(!us.exists||us.data().status!='approved')return 0;
+T.set(tr,{uid:uid,t:'Daily reward: '+g[key]+' joinings ('+k+')',a:amt,at:firebase.firestore.FieldValue.serverTimestamp()});T.update(ur,{wallet:firebase.firestore.FieldValue.increment(amt)});return 1})})})})).then(function(n){var c=n.reduce(function(a,v){return a+(v||0)},0);if(c)alert(c+' daily reward(s) added to user wallets')})})}).catch(function(e){settled=false;alert('Daily rewards could not be processed: '+(e.code||e.message))})}
+function add(){var av=$i('av');if(!av||$i('wabox'))return;
+var w=document.createElement('div');w.id='wabox';w.className='card';w.style.margin='0 0 12px';
+w.innerHTML='<b style="display:block;margin-bottom:4px">WhatsApp Group Link</b><p class="m" style="margin:0 0 8px">Shown on the user home page. Leave empty to hide.</p><input id="waurl" type="url" placeholder="https://chat.whatsapp.com/..."><button class="btn" id="wasave" type="button">Save link</button><p class="m" id="wamsg" style="margin:6px 0 0"></p>';
+var rows='',df=[[3,1],[5,2],[7,4],[10,7]];for(var i=0;i<4;i++)rows+='<div class="xt"><input id="rn'+i+'" type="number" min="1" value="'+df[i][0]+'"><span>joinings = $</span><input id="rd'+i+'" type="number" min="0" step="0.01" value="'+df[i][1]+'"></div>';
+var r=document.createElement('details');r.id='rwbox';r.className='card';r.style.margin='0 0 12px';
+r.innerHTML='<summary style="font-weight:700">Daily Reward Settings</summary><label style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" id="rwon" style="width:auto;margin:0">Reward is active</label>'+rows+'<p class="m" style="margin:0 0 8px">Only the highest target reached is paid. Day ends at 12:00 AM Pakistan time. Rewards are added when you open this panel after midnight.</p><button class="btn" id="rwsave" type="button">Save reward</button><p class="m" id="rwmsg" style="margin:6px 0 0"></p>';
+av.parentNode.insertBefore(w,av);av.parentNode.insertBefore(r,av);
+fs().doc('settings/config').get().then(function(c){var x=c.data()||{};if(x.wa&&!$i('waurl').value)$i('waurl').value=x.wa;var rw=x.reward;if(rw){window._rw=rw;$i('rwon').checked=!!rw.on;for(var i=0;i<4;i++){var t=(rw.tiers||[])[i];$i('rn'+i).value=t?t.n:'';$i('rd'+i).value=t?t.usd:''}}}).catch(function(){});
+settle()}
 new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();
 </script>
 </body></html>

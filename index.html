@@ -284,6 +284,16 @@ h2 em{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow
 .x-mi i{width:36px;height:36px;border-radius:11px;background:#f1eafd;color:#5b21b6;display:grid;place-items:center}.x-mi.out{color:#dc2626;margin-top:8px;border-top:1px solid var(--b);border-radius:0;padding-top:14px}.x-mi.out i{background:#fee2e2;color:#dc2626}
 .x-nt{text-align:left;border-left:3px solid;padding:8px 10px;margin-bottom:8px;background:var(--card);border-radius:8px;box-shadow:0 1px 6px #0001;color:var(--t)}.x-nt b{font-size:13px;text-transform:capitalize}.x-nt p{margin:2px 0;font-size:12px;white-space:pre-line;overflow-wrap:anywhere}.x-nt small{font-size:10px;color:var(--m)}
 </style>
+<style id="x-reward">
+.rw-home{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:0;border-radius:18px;color:#fff;text-align:left;font-family:inherit;background:linear-gradient(120deg,#b45309,#f59e0b);box-shadow:0 10px 22px rgba(180,83,9,.25)}.rw-home[hidden]{display:none}
+.rw-home i{width:44px;height:44px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center}.rw-home span{flex:1}.rw-home b{display:block;font-size:15px}.rw-home small{font-size:11px}.rw-home em{font-style:normal;font-weight:700;font-size:13px;background:#fff;color:#92400e;padding:7px 16px;border-radius:20px}
+.rw-hero{text-align:center;color:#fff;padding:18px 14px;border-radius:22px;background:radial-gradient(circle at 50% 0,#7c3aed,#2e1065 72%);box-shadow:0 12px 28px rgba(46,16,101,.3);margin-bottom:14px}.rw-hero>i{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:18px;background:#fbbf24;color:#451a03;animation:rwf 2.500s ease-in-out infinite}.rw-hero h2{margin:10px 0 0}.rw-hero p{margin:6px 0;font-size:13px}
+.rw-s{display:flex;gap:10px;margin:10px 0}.rw-s div{flex:1;background:#ffffff1c;border-radius:14px;padding:10px}.rw-s b{display:block;font-size:22px}.rw-s small{font-size:11px;opacity:.8}
+.rw-row{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:10px;border-radius:16px;background:var(--card);border:1px solid var(--b);color:var(--t);animation:rwin .4s var(--d) ease-out backwards}.rw-row.ok{border-color:#22c55e;box-shadow:0 6px 16px #22c55e33}
+.rw-a{width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;font-weight:800;background:#fef3c7;color:#92400e}.ok .rw-a{background:#16a34a;color:#fff}.rw-i{flex:1}.rw-i b{font-size:14px}.rw-i small{font-size:11px;color:var(--m)}.rw-bar{height:7px;border-radius:7px;background:var(--b);margin:5px 0;overflow:hidden}.rw-bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#f59e0b)}.rw-row em{font-style:normal;font-size:11px;font-weight:700;color:var(--m)}.rw-row.ok em{color:#16a34a}
+.rw-note{font-size:11px;color:var(--m);text-align:center}
+@keyframes rwf{50%{transform:translateY(-5px)}}@keyframes rwin{from{opacity:0;transform:translateY(14px)}}
+</style>
 <style id="navicons">
 .nav .ni{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .nav .ni *{transform-box:fill-box;transform-origin:center}
@@ -595,6 +605,16 @@ q('#cpb').onclick=async function(){const o=q('#cp0').value,n=q('#cp1').value,c=q
 if(!o||!n||!c)return say('Please fill all fields');if(n.length<6)return say('New password needs at least 6 characters');if(n!==c)return say('New password and confirm do not match');if(n===o)return say('New password must be different');
 this.disabled=true;say('');try{const u=A.currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));await u.updatePassword(n);m.remove();toast('Password changed')}
 catch(x){this.disabled=false;say(/wrong-password|invalid-credential|invalid-login|INVALID_LOGIN/.test(x.code+' '+x.message)?'Old password is wrong':/too-many/.test(x.code)?'Too many attempts. Try later.':'Could not change password. Check your connection.')}}}
+const GIFT='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 2 4 5 8 7M12 7c3-5 8-2 4 0"/></svg>';
+function rewardCfg(){return D.doc('settings/config').get().then(c=>{const r=(c.data()||{}).reward;return r&&r.on&&r.tiers&&r.tiers.length?r:null})}
+function rewardBox(){rewardCfg().then(r=>{const b=$('#rwb');if(!b)return;b.hidden=!r;if(r)b.innerHTML=`<i>${GIFT}</i><span><b>Daily Reward</b><small>Win up to $${Math.max(...r.tiers.map(t=>+t.usd))} today</small></span><em>Open</em>`}).catch(()=>{})}
+function reward(){$('#v').innerHTML='<div id="rwp" class="rw"><p class="m">Loading...</p></div>';const day=ms=>new Date(ms+18000000).toISOString().slice(0,10),today=day(Date.now());
+Promise.all([rewardCfg(),D.collection('users').where('refBy','==',UID).get()]).then(([r,q])=>{const e=$('#rwp');if(!e)return;if(!r){e.innerHTML='<p class="m">No reward is active right now.</p>';return}
+const n=q.docs.map(d=>d.data()).filter(u=>u.status=='approved'&&u.approvedAt&&day(u.approvedAt.toMillis())==today).length,got=r.tiers.filter(t=>n>=t.n).pop(),next=r.tiers.find(t=>n<t.n);
+e.innerHTML=`<div class="rw-hero"><i>${GIFT}</i><h2>Daily Reward</h2><p>Ends in <b id="rwt">--:--:--</b></p><div class="rw-s"><div><b>${n}</b><small>Joinings today</small></div><div><b>$${got?got.usd:0}</b><small>Reward earned</small></div></div><p>${next?`${next.n-n} more joining(s) to unlock $${+next.usd}`:'All targets completed!'}</p></div>
+${r.tiers.map((t,k)=>`<div class="rw-row ${n>=t.n?'ok':''}" style="--d:${k*80}ms"><div class="rw-a">$${+t.usd}</div><div class="rw-i"><b>${+t.n} joinings</b><div class="rw-bar"><i style="width:${Math.min(100,n/t.n*100)}%"></i></div><small>${Math.min(n,t.n)}/${+t.n} completed</small></div><em>${n>=t.n?'Done':'Locked'}</em></div>`).join('')}
+<p class="rw-note">Only approved joinings count. The highest completed target is paid to your main wallet after 12:00 AM, once processed by admin.</p>`;
+const tick=()=>{const x=$('#rwt');if(!x)return clearInterval(iv);if(day(Date.now())!=today){clearInterval(iv);return reward()}const l=86400-Math.floor((Date.now()+18000000)/1000)%86400;x.textContent=[l/3600,l/60%60,l%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')},iv=setInterval(tick,1000);tick()}).catch(()=>{const e=$('#rwp');if(e)e.innerHTML='<p class="m">Could not load. Check your connection.</p>'})}
 function authView(){const ref=new URLSearchParams(location.search).get('ref')||'';
 app.innerHTML=`<div class="auth view"><div class="lg">${I('logo')}<div><span>Earn<b class="gd">Peak</b></span><small>Earn • Grow • Win</small></div></div><p class="m" style="text-align:center;margin-bottom:22px">Complete tasks. Rate apps. Reach the peak.</p>
 <div class="seg"><b data-m="login" class="${mode=='login'?'on':''}">Login</b><b data-m="signup" class="${mode=='signup'?'on':''}">Sign up</b></div>
@@ -713,7 +733,7 @@ function nav(){const t=[['home','n-home','Home'],['earn','n-star','Earn'],['team
 return`<div class="nav"><i class="ind" id="ind"></i>${t.map(x=>`<a data-t="${x[0]}" class="${tab==x[0]?'on':''}"><svg class="ni ni-${x[0]}" viewBox="0 0 24 24" aria-hidden="true">${NI[x[0]]}</svg><span>${x[2]}</span></a>`).join('')}</div>`}
 async function SWR(k,f,paint){k='ep_'+k;let c=null,last='';try{c=JSON.parse(localStorage.getItem(k))}catch(e){}if(c){paint(c);last=JSON.stringify(c)}try{const r=await f(),j=JSON.stringify(r);try{localStorage.setItem(k,j)}catch(e){}if(j!==last)paint(r)}catch(e){if(!c)paint(null)}}
 const fmtD=s=>new Date(s*1000).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-function go(t,quiet){tab=t;const V={home,earn,team,wallet,vip,profile,rank}[t];let v=$('#v');
+function go(t,quiet){tab=t;const V={home,earn,team,wallet,vip,profile,rank,reward}[t];let v=$('#v');
 if(!(v&&$('.nav')&&app.dataset.b)){app.innerHTML=`<div class="wrap"><div class="top"><div class="lg">${I('logo')}<div><span>Earn<b class="gd">Peak</b></span><small>Earn • Grow • Win</small></div></div><div class="hr"><div class="hb" id="bl">${I('bell')}<i id="bd" hidden></i></div><div class="hb" id="mn">${I('menu')}</div></div></div><div class="view" id="v"></div></div>${nav()}`;app.dataset.b=1;v=$('#v');
 $('#mn').onclick=menu;$('#bl').onclick=notif;D.collection('ann').orderBy('at','desc').limit(9).get().then(q=>{const b=$('#bd');const seen=+localStorage.getItem('ep_seen')||0,c=q.docs.filter(d=>((d.data().at||{}).seconds||0)>seen).length;if(b&&c){b.textContent=c;b.hidden=false}}).catch(()=>{});document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>go(a.dataset.t))}
 else{document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==t));v.innerHTML='';v.style.animation='none';void v.offsetWidth;v.style.animation=''}
@@ -736,6 +756,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
     <button class="btn o" onclick="go('earn')">Start earning</button>
   </div>
 </div>
+<button type="button" class="rw-home" id="rwb" onclick="go('reward')" hidden></button>
 <div id="lv"></div>
 <div class="x-team" onclick="go('team')"><div class="x-team-h"><b>My Team</b><span>View all</span></div><div class="ep-stats-3">
   <div><b id="st-dir">${lvN||0}</b><span>Direct</span></div>
@@ -752,7 +773,7 @@ $('#v').innerHTML=`<div class="ep-home-wrap">
 </div>
 
 </div>`;
-cu($('#tb'),U.wallet);waBox();
+cu($('#tb'),U.wallet);waBox();rewardBox();
 {const k='ep_te_'+UID,show=v=>{const e=$('#te');if(e)e.textContent=R(v)};const c=localStorage.getItem(k);if(c!=null)show(+c);
 D.collection('tx').where('uid','==',UID).get().then(q=>{let t=0;q.docs.forEach(d=>{const x=d.data();if(+x.a>0&&!/withdraw|refund|return|reject/i.test(x.t||''))t+=+x.a});show(t);localStorage.setItem(k,t)}).catch(()=>{if(c==null){const e=$('#te');if(e)e.textContent='-'}})}
 D.collection('users').where('refBy','==',UID).get().then(q=>{const n=q.docs.filter(d=>d.data().status=='approved').length;const d1=$('#st-dir'),d3=$('#st-tot');if(d1)d1.textContent=n;if(d3)d3.textContent=n}).catch(()=>{});
