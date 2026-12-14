@@ -259,7 +259,7 @@ set:()=>{av(`<div class="card">
 ${[['pct','Rating commission %',PCT],['signup','Default backend bonus (Rs)',SIGNUP],['minw1','1st min withdraw (Rs)',M1],['minw2','2nd min withdraw (Rs)',M2],['minw3','3rd+ min withdraw (Rs)',M3],['rate','1 USD = PKR',RATE],['free','Free daily tasks',FREE]].map(x=>`<span class="m">${x[1]}</span><input id="c_${x[0]}" type="number" value="${x[2]}">`).join('')}
 <span class="m">Payment account details</span><textarea id="c_pay" rows="2">${E(PAY)}</textarea></div>
 <button class="btn" id="cs2">Save Settings</button></div>`);
-$('#cs2').onclick=async()=>{const c={};['direct','c2','c3','c4','b1','b2','b3','b4','pct','signup','minw1','minw2','minw3','rate','free'].forEach(k=>c[k]=+$('#c_'+k).value||0);c.startiers=$('#c_startiers').value.trim()||'6,4,3,2';c.tiers=c.startiers.split(',').map(x=>+x.trim()).filter(x=>x>0&&x<=100);if(!c.tiers.length)c.tiers=[6,4,2];c.starreset=$('#c_starreset').checked;c.pay=$('#c_pay').value.trim();c.rate=c.rate||300;await D.doc('settings/config').set(c);({c2:C2,c3:C3,c4:C4,direct:DIRECT,b1:B1,b2:B2,b3:B3,b4:B4,startiers:STARTIERS,starreset:STARRESET,pct:PCT,signup:SIGNUP,minw1:M1,minw2:M2,minw3:M3,rate:RATE,free:FREE,pay:PAY}=c);toast('Settings saved')}}};
+$('#cs2').onclick=async()=>{const c={};['direct','c2','c3','c4','b1','b2','b3','b4','pct','signup','minw1','minw2','minw3','rate','free'].forEach(k=>c[k]=+$('#c_'+k).value||0);c.startiers=$('#c_startiers').value.trim()||'6,4,3,2';c.tiers=c.startiers.split(',').map(x=>+x.trim()).filter(x=>x>0&&x<=100);if(!c.tiers.length)c.tiers=[6,4,2];c.starreset=$('#c_starreset').checked;c.pay=$('#c_pay').value.trim();c.rate=c.rate||300;await D.doc('settings/config').set(c,{merge:true});({c2:C2,c3:C3,c4:C4,direct:DIRECT,b1:B1,b2:B2,b3:B3,b4:B4,startiers:STARTIERS,starreset:STARRESET,pct:PCT,signup:SIGNUP,minw1:M1,minw2:M2,minw3:M3,rate:RATE,free:FREE,pay:PAY}=c);toast('Settings saved')}}};
 
 const LV=[['Starter',0],['Bronze',5],['Silver',10],['Gold',20],['Platinum',35],['Diamond',50],['Master',75],['Elite',100],['Champion',150],['Legend',200]].map(x=>({name:x[0],need:x[1]}));
 async function lvAdmin(){const d=await D.doc('settings/levels').get(),L=d.exists&&d.data().list||LV;
@@ -279,4 +279,15 @@ shell()});
 </script>
 <script src="teamsync.js"></script>
 <script src="adminx.js"></script>
-<script src="backend.js"></script></body></html>
+<script src="backend.js"></script><script>
+/* WhatsApp group link box */
+(function(){function add(){var av=document.getElementById('av');if(!av||document.getElementById('wabox'))return;
+var d=document.createElement('div');d.id='wabox';d.className='card';d.style.margin='0 0 12px';
+d.innerHTML='<b style="display:block;margin-bottom:4px">WhatsApp Group Link</b><p class="m" style="margin:0 0 8px">Shown on the user home page. Leave empty to hide.</p><input id="waurl" type="url" placeholder="https://chat.whatsapp.com/..."><button class="btn" id="wasave" type="button">Save link</button><p class="m" id="wamsg" style="margin:6px 0 0"></p>';
+av.parentNode.insertBefore(d,av);var i=d.querySelector('#waurl'),b=d.querySelector('#wasave'),m=d.querySelector('#wamsg'),ref=firebase.firestore().doc('settings/config');
+ref.get().then(function(c){if(c.exists&&c.data().wa&&!i.value)i.value=c.data().wa}).catch(function(){});
+b.onclick=function(){var u=i.value.trim();if(u&&!/^https:\/\/(chat\.whatsapp\.com|whatsapp\.com|wa\.me)\//.test(u)){m.textContent='Please paste a valid WhatsApp link starting with https://';return}
+b.disabled=true;ref.set({wa:u},{merge:true}).then(function(){m.textContent=u?'Saved':'Removed'}).catch(function(){m.textContent='Could not save. Try again.'}).then(function(){b.disabled=false})}}
+new MutationObserver(add).observe(document.body,{childList:true,subtree:true});add()})();
+</script>
+</body></html>
