@@ -111,12 +111,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--r1);background:#fff}o
 </svg>
 <div id="app"><div class="auth"><div class="lg"><svg class="ic"><use href="#i-logo"/></svg><div><span>Earn<b class="gd">Peak</b></span><small>Admin Control</small></div></div><div class="spin"></div></div></div>
 <script src="firebase.js"></script>
-<script>window.firebase||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"><\/script>')</script>
+<script>window.firebase||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"><\/script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"><\/script>')</script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script>(window.firebase&&firebase.appCheck)||document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"><\/script>')</script>
 <script>
 const cfg={apiKey:"AIzaSyDVa45lbeOgNETu87bZhgkvR9CyvSzySpw",authDomain:"earnpeak-4e43a.firebaseapp.com",projectId:"earnpeak-4e43a",storageBucket:"earnpeak-4e43a.firebasestorage.app",messagingSenderId:"294979802895",appId:"1:294979802895:web:ea6fd8590808de4f10107a"};
 const ADMIN="umardrazofficial01@gmail.com",E=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let C2=0,C3=0,C4=0,DIRECT=20,B1=0,B2=0,B3=0,B4=0,PCT=10,SIGNUP=10,STARTIERS="6,4,3,2",STARRESET=true,MINW=500,M1=500,M2=500,M3=1500,RATE=300,ast="stats",deny=false,FREE=3,PAY="";
-const FA=firebase.initializeApp(cfg,'admin'),A=FA.auth(),D=FA.firestore(),FV=firebase.firestore.FieldValue;D.settings({merge:true,experimentalAutoDetectLongPolling:true});
+// App Check: Fraud Defense (reCAPTCHA Enterprise) ki website key ID yahan paste karein
+const APPCHECK_KEY='6LdbrkcuAAAAAK0GRAHA1_1clCj9sI6dHfgYVzAl';
+const FA=firebase.initializeApp(cfg,'admin');
+if(APPCHECK_KEY&&firebase.appCheck)FA.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APPCHECK_KEY),true);
+const A=FA.auth(),D=FA.firestore(),FV=firebase.firestore.FieldValue;D.settings({merge:true,experimentalAutoDetectLongPolling:true});
 const $=s=>document.querySelector(s),I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const R=n=>'Rs '+(+n||0).toLocaleString(),app=$('#app');
 let _tt;function toast(m){clearTimeout(_tt);let t=$('.tg');if(!t){t=document.createElement('div');t.className='tg';document.body.appendChild(t)}t.textContent=m;_tt=setTimeout(()=>t.remove(),2200)}
