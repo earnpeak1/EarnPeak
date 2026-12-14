@@ -134,32 +134,49 @@ const rqCard=o=>{const nt='<span class="rqn">Not submitted yet</span>',f=(l,v)=>
 return`<div class="card rq"><div class="rqh"><div class="pav">${E((o.name||'?')[0].toUpperCase())}</div><div class="x"><b>${E(o.name)}</b><span class="m">${o.sub||''}</span></div>${o.price!=null?`<span class="rqp">${R(o.price)}</span>`:'<span class="rqs">Pending</span>'}</div><div class="rqg">${f('Username',E(o.name))}${f('Plan',o.plan?E(o.plan):'<span class="rqn">Not selected yet</span>')}${f('Email',E(o.email))}${f('Transaction ID',o.tid?E(o.tid):nt)}${f('Sender name',o.sender?E(o.sender):nt)}${f('Referred by (link)',o.ref)}</div><div class="row">${o.btns}</div></div>`};
 
 async function setSt(id,u,st,m,amts,bamts,planRBonus){if(window._bz)return;window._bz=1;try{const f=await D.doc('users/'+id).get();if(f.exists)u={...u,...f.data()};await _setSt(id,u,st,m,amts,bamts,planRBonus)}catch(e){toast(e.message)}finally{window._bz=0}}
-async function _setSt(id,u,st,m,amts,bamts,planRBonus){const bt=D.batch(),d={status:st};
-if(st=='approved'&&!u.paid){
-  d.paid=true;
-  let extraR=planRBonus!=null?+planRBonus:null;
-  if(extraR==null&&u.plan){
-    const pq=await D.collection('plans').where('name','==',u.plan).limit(1).get();
-    if(!pq.empty&&pq.docs[0].data().rbonus!=null)extraR=+pq.docs[0].data().rbonus||0;
-  }
-  const initR=(SIGNUP||0)+(extraR||0);
-  if(initR>0){d.rwallet=FV.increment(initR);tx(bt,'b_'+id,'Signup / Plan backend bonus',initR)}
-  let up=u.refBy;const seen=[id];
-  const mList=amts||[DIRECT,C2,C3,C4],rList=bamts||[B1,B2,B3,B4];
-  for(let i=0;i<4;i++){
-    if(!up||seen.includes(up))break;seen.push(up);
-    const x=await D.doc('users/'+up).get();if(!x.exists)break;
-    const xd=x.data(),upd={};
-    if(xd.status!='blocked'){
-      if((mList[i]||0)>0){upd.wallet=FV.increment(mList[i]);tx(bt,up,'Level '+(i+1)+' commission: '+u.name,mList[i])}
-      if((rList[i]||0)>0){upd.rwallet=FV.increment(rList[i]);tx(bt,'b_'+up,'Backend L'+(i+1)+' commission: '+u.name,rList[i])}
+async function _setSt(id,u,st,m,amts,bamts,planRBonus){
+  const bt=D.batch(),d={status:st};
+  if(st=='approved'&&!u.paid){
+    d.paid=true;
+    let pl=null,buyRef=null;
+    const planName=u.plan||(await (async()=>{
+      try{
+        const bq=await D.collection('buys').where('uid','==',id).where('status','==','pending').limit(1).get();
+        if(bq.empty)return null;
+        buyRef=bq.docs[0].ref;
+        return bq.docs[0].data().plan;
+      }catch(e){return null}
+    })());
+    if(buyRef)bt.update(buyRef,{paidc:true});
+    if(planName){
+      d.plan=planName;
+      try{
+        const pq=await D.collection('plans').where('name','==',planName).limit(1).get();
+        if(!pq.empty)pl=pq.docs[0].data();
+      }catch(e){}
     }
-    if(i===0&&STARRESET)upd.rstep=0;
-    if(Object.keys(upd).length)bt.update(x.ref,upd);
-    up=xd.refBy;
+    const extraR=planRBonus!=null?+planRBonus:(pl&&pl.rbonus!=null?+pl.rbonus:0);
+    const initR=(SIGNUP||0)+(extraR||0);
+    if(initR>0){d.rwallet=FV.increment(initR);tx(bt,'b_'+id,'Signup / Plan backend bonus',initR)}
+    let up=u.refBy;const seen=[id];
+    const defM=[DIRECT,C2,C3,C4],defR=[B1,B2,B3,B4];
+    const mList=amts||(pl?[pl.c1,pl.c2,pl.c3,pl.c4].map((x,i)=>x==null?defM[i]:+x):defM);
+    const rList=bamts||(pl?[pl.bc1,pl.bc2,pl.bc3,pl.bc4].map((x,i)=>x==null?defR[i]:+x):defR);
+    for(let i=0;i<4;i++){
+      if(!up||seen.includes(up))break;seen.push(up);
+      const x=await D.doc('users/'+up).get();if(!x.exists)break;
+      const xd=x.data(),upd={};
+      if(xd.status!='blocked'){
+        if((+mList[i]||0)>0){upd.wallet=FV.increment(+mList[i]);tx(bt,up,'Level '+(i+1)+' commission: '+u.name,+mList[i])}
+        if((+rList[i]||0)>0){upd.rwallet=FV.increment(+rList[i]);tx(bt,'b_'+up,'Backend L'+(i+1)+' commission: '+u.name,+rList[i])}
+      }
+      if(i===0&&STARRESET)upd.rstep=0;
+      if(Object.keys(upd).length)bt.update(x.ref,upd);
+      up=xd.refBy;
+    }
   }
+  bt.update(D.doc('users/'+id),d);await bt.commit();toast('Account '+st);if(m)m.remove();loadTab(ast);
 }
-bt.update(D.doc('users/'+id),d);await bt.commit();toast('Account '+st);if(m)m.remove();loadTab(ast)}
 
 async function ued(id){const ref=D.doc('users/'+id),u=(await ref.get()).data();let up='';if(u.refBy){const x=await D.doc('users/'+u.refBy).get();up=x.exists?x.data().code:''}
 document.querySelectorAll('.md.ued').forEach(x=>x.remove());const m=document.createElement('div');m.className='md ued';const bl=u.status=='blocked';
@@ -246,9 +263,36 @@ $('#n6').onclick=async()=>{const v=x=>+$(x).value,o=x=>$(x).value.trim()===''?nu
 const data={name:nm,price:v('#n2'),daily:v('#n3'),bonus:v('#n4')||0,days:36500,desc:$('#n5').value.trim(),rbonus:o('#n8'),c1:o('#k1'),c2:o('#k2'),c3:o('#k3'),c4:o('#k4'),bc1:o('#bk1'),bc2:o('#bk2'),bc3:o('#bk3'),bc4:o('#bk4'),cp:o('#n7')};try{if(eid)await D.doc('plans/'+eid).update(data);else await D.collection('plans').add(data);toast('Plan saved');loadTab('mem')}catch(e){toast(e.message)}};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{await D.doc('plans/'+b.dataset.x).delete();loadTab('mem')});
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=async()=>{await D.doc('buys/'+b.dataset.n).update({status:'rejected'});loadTab('mem')});
-document.querySelectorAll('[data-y]').forEach(b=>b.onclick=async()=>{b.disabled=true;const d=bq.docs.find(x=>x.id==b.dataset.y),p=d.data(),bt=D.batch(),us=(await D.doc('users/'+p.uid).get()).data(),pl=(await D.doc('plans/'+p.pid).get()).data()||{};
-bt.update(d.ref,{status:'approved'});bt.update(D.doc('users/'+p.uid),{plan:p.plan,daily:pl.daily!=null?pl.daily:p.daily,bonus:pl.bonus!=null?pl.bonus:p.bonus,cp:pl.cp==null?null:pl.cp,exp:4102444800000});await bt.commit();
-if(us.status!='approved')return setSt(p.uid,{...us,plan:p.plan},'approved',null,[pl.c1,pl.c2,pl.c3,pl.c4].map((x,i)=>x==null?[DIRECT,C2,C3,C4][i]:x),[pl.bc1,pl.bc2,pl.bc3,pl.bc4].map((x,i)=>x==null?[B1,B2,B3,B4][i]:x),pl.rbonus!=null?pl.rbonus:0);toast('Plan activated');loadTab('mem')})},
+document.querySelectorAll('[data-y]').forEach(b=>b.onclick=async()=>{
+  b.disabled=true;
+  const d=bq.docs.find(x=>x.id==b.dataset.y),p=d.data(),bt=D.batch(),us=(await D.doc('users/'+p.uid).get()).data()||{},pl=(await D.doc('plans/'+p.pid).get()).data()||{};
+  const mA=[pl.c1,pl.c2,pl.c3,pl.c4].map((x,i)=>x==null?[DIRECT,C2,C3,C4][i]:+x);
+  const bA=[pl.bc1,pl.bc2,pl.bc3,pl.bc4].map((x,i)=>x==null?[B1,B2,B3,B4][i]:+x);
+  const rb=pl.rbonus!=null?+pl.rbonus:0;
+  bt.update(d.ref,{status:'approved'});
+  bt.update(D.doc('users/'+p.uid),{plan:p.plan,daily:pl.daily!=null?pl.daily:p.daily,bonus:pl.bonus!=null?pl.bonus:p.bonus,cp:pl.cp==null?null:pl.cp,exp:4102444800000});
+  await bt.commit();
+  if(us.status!='approved'){
+    return setSt(p.uid,{...us,plan:p.plan},'approved',null,mA,bA,rb);
+  }
+  if(p.paidc){toast('Plan activated');return loadTab('mem')}
+  const ubt=D.batch();
+  if(rb>0){ubt.update(D.doc('users/'+p.uid),{rwallet:FV.increment(rb)});tx(ubt,'b_'+p.uid,'Plan backend bonus: '+p.plan,rb)}
+  let up=us.refBy;const seen=[p.uid];
+  for(let i=0;i<4;i++){
+    if(!up||seen.includes(up))break;seen.push(up);
+    const x=await D.doc('users/'+up).get();if(!x.exists)break;
+    const xd=x.data(),upd={};
+    if(xd.status!='blocked'){
+      if(mA[i]>0){upd.wallet=FV.increment(mA[i]);tx(ubt,up,'Level '+(i+1)+' commission: '+us.name,mA[i])}
+      if(bA[i]>0){upd.rwallet=FV.increment(bA[i]);tx(ubt,'b_'+up,'Backend L'+(i+1)+' commission: '+us.name,bA[i])}
+    }
+    if(i===0&&STARRESET)upd.rstep=0;
+    if(Object.keys(upd).length)ubt.update(x.ref,upd);
+    up=xd.refBy;
+  }
+  await ubt.commit();toast('Plan activated');loadTab('mem');
+})},
 help:async()=>{const q=await D.collection('support').orderBy('at','desc').limit(60).get();av(q.docs.map(d=>{const t=d.data();return`<div class="card job" data-h="${d.id}" data-nm="${E(t.name)}" style="cursor:pointer"><div class="x"><b>${E(t.name)}</b><span class="m">${E(t.last)}</span></div>${t.fu?'<span class="chip approved">NEW</span>':''}</div>`}).join('')||'<p class="m">No support messages.</p>');
 document.querySelectorAll('[data-h]').forEach(c=>c.onclick=()=>chatAd(c.dataset.h,c.dataset.nm))},
 set:()=>{av(`<div class="card">
